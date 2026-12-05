@@ -143,6 +143,7 @@ export default defineConfig({
 			files: ['src/logger.ts'],
 			rules: {
 				'node/no-process-env': 'off',
+				'typescript/no-unsafe-class-instance-assignment': 'off',
 			},
 		},
 		{
