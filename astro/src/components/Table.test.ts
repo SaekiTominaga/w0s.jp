@@ -29,6 +29,7 @@ describe('attribute', () => {
 				id: 'id',
 				full: true,
 				scroll: true,
+				stickyColumn: true,
 				font: 'small',
 			},
 			slots: {
@@ -41,7 +42,7 @@ describe('attribute', () => {
 		const $wrapper = $root.querySelector('.table-wrapper');
 
 		expect($wrapper?.getAttribute('id')).toBe('id');
-		expect($wrapper?.getAttribute('class')).match(/table-wrapper -full -scroll -font-small astro-[a-z0-9]+/u);
+		expect($wrapper?.getAttribute('class')).match(/table-wrapper -full -scroll -sticky-column -font-small astro-[a-z0-9]+/u);
 	});
 });
 
