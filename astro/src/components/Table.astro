@@ -5,10 +5,11 @@ interface Props {
 	id?: string;
 	full?: boolean;
 	scroll?: boolean;
+	stickyColumn?: boolean; // 最初の列を固定
 	font?: 'small';
 }
 
-const { id, full, scroll, font } = Astro.props;
+const { id, full, scroll, stickyColumn, font } = Astro.props;
 
 const $root = parse(await Astro.slots.render('default'));
 const $caption = $root.querySelector('caption');
@@ -17,7 +18,7 @@ const $$tbody = $root.querySelectorAll('tbody');
 const $tfoot = $root.querySelector('tfoot');
 ---
 
-<div id={id} class:list={['table-wrapper', { '-full': full }, { '-scroll': scroll }, { '-font-small': font === 'small' }]}>
+<div id={id} class:list={['table-wrapper', { '-full': full }, { '-scroll': scroll }, { '-sticky-column': stickyColumn }, { '-font-small': font === 'small' }]}>
 	<table class="js-thead-sticky-table">
 		{
 			$caption !== null && (
@@ -58,7 +59,7 @@ const $tfoot = $root.querySelector('tfoot');
 					--_text-wrap-mode: nowrap;
 
 					padding-block-end: 2px; /* 横スクロールバー上部の空き */
-					overflow-x: auto;
+					overflow: auto clip;
 				}
 			}
 
@@ -119,6 +120,16 @@ const $tfoot = $root.querySelector('tfoot');
 
 			& > :global(table > tbody th) {
 				--_bg-color: var(--bgcolor-light);
+			}
+
+			/* 最初の列を固定 */
+			&.-scroll.-sticky-column {
+				@media not print {
+					& > :global(table > tbody th:first-child) {
+						position: sticky;
+						inset-inline-start: 0;
+					}
+				}
 			}
 
 			& > :global(table > :is(tbody, tfoot) :target) {
