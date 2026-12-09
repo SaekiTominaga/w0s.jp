@@ -1,78 +1,55 @@
 ---
 interface Props {
-	name: string;
+	label: string;
 	current?: boolean;
 	hidden?: boolean;
-	jsClassName?: string;
+	jsClass?: string[];
 }
 
-const { name, current, hidden, jsClassName } = Astro.props;
+const { label, current, hidden, jsClass } = Astro.props;
 ---
 
-<li class={jsClassName} hidden={hidden}>
-	{!current && <span class="text">{name}</span>}
-	{current && <em class:list={['text', '-current']}>{name}</em>}
+<li class:list={['item', { '-current': current }, jsClass]} hidden={hidden}>
+	{!current && <>{label}</>}
+	{current && <em>{label}</em>}
 </li>
 
 <style>
 	@layer component {
-		li {
-			--_step-arrow-color: var(--color-white); /* 矢印の色 */
-			--_step-arrow-inline-size: 2px; /* 矢印の幅 */
-			--_step-arrow-block-size: 1em; /* 矢印の高さ */
-			--_step-arrow-inclination: 0.6; /* 矢印の傾斜度（高さに対する割合、 1 = 45°） */
+		.item {
+			--_bg-color: oklch(from var(--color-white) calc(l - 1 / 8) c h);
+			--_color: var(--color-black);
+			--_arrow-size: 0.75em;
 
-			position: relative;
 			flex-grow: 1;
-			margin-inline-end: var(--_step-arrow-inline-size);
+			border: 1px solid var(--_bg-color);
+			background-color: var(--_bg-color);
+			padding-block: 0.75em;
+			padding-inline: 0.5em;
+			line-height: var(--line-height-nowrap);
+			color: var(--_color);
 			font-size: calc(100% * pow(var(--font-ratio), 1));
 
-			&:not(:first-child) {
-				& .text {
-					padding-inline-start: 1.5em;
-				}
+			@supports (border-shape: none) {
+				margin-inline-start: -0.5em;
+				border-shape: shape(from top left, hline to calc(100% - var(--_arrow-size)), line to right center, line to calc(100% - var(--_arrow-size)) bottom, hline to left, line to var(--_arrow-size) center, close);
 			}
 
-			&:not(:last-child) {
-				&::after {
-					position: absolute;
-					inset-block-start: calc(50% - var(--_step-arrow-block-size) - var(--_step-arrow-inline-size));
-					inset-inline-start: 100%;
-					transform: translateX(var(--_step-arrow-inline-size));
-					z-index: 1;
-					border-block: calc(var(--_step-arrow-block-size) + var(--_step-arrow-inline-size)) solid transparent;
-					border-inline-start: calc(var(--_step-arrow-block-size) * var(--_step-arrow-inclination)) solid var(--_step-arrow-color);
-					content: '';
+			&:not([hidden]) {
+				display: block grid;
+				place-content: center;
+
+				&:not(&:not([hidden]) ~ li) {
+					@supports (border-shape: none) {
+						margin-inline-start: unset;
+						border-shape: shape(from top left, hline to calc(100% - var(--_arrow-size)), line to right center, line to calc(100% - var(--_arrow-size)) bottom, hline to left, close);
+					}
 				}
-			}
-		}
-
-		.text {
-			--_color: var(--color-black);
-			--_bg-color: oklch(from var(--color-white) calc(l - 1 / 8) c h);
-
-			display: block grid;
-			justify-content: center;
-			background-color: var(--_bg-color);
-			padding: 0.5em;
-			color: var(--_color);
-
-			li:not(:last-child) &::after {
-				position: absolute;
-				inset-block-start: calc(50% - var(--_step-arrow-block-size) - var(--_step-arrow-inline-size));
-				inset-inline-start: 100%;
-				z-index: 2;
-				border-block: calc(var(--_step-arrow-block-size) + var(--_step-arrow-inline-size)) solid transparent;
-				border-inline-start: calc(var(--_step-arrow-block-size) * var(--_step-arrow-inclination)) solid;
-				border-inline-start-color: var(--_bg-color);
-				content: '';
 			}
 
 			&.-current {
-				--_color: var(--color-darkgray);
 				--_bg-color: oklch(from var(--color-pink) calc(l + 0.1) c h);
-
-				font-weight: var(--font-weight-bold);
+				--_color: var(--color-darkgray);
 			}
 		}
 	}
