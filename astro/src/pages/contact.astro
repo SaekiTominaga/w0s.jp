@@ -54,11 +54,11 @@ if (actionResult !== undefined) {
 
 <Layout astroFilePath={Astro.self.moduleId} structuredData={structuredData} contentFooter={false} pageSidebar={false} ad={false}>
 	<Step>
-		<StepItem name="入力" current={true} jsClassName="js-screen-input" />
-		<StepItem name="入力" hidden={true} jsClassName="js-screen-confirm" />
-		<StepItem name="確認" hidden={true} jsClassName="js-screen-input" />
-		<StepItem name="確認" current={true} hidden={true} jsClassName="js-screen-confirm" />
-		<StepItem name="完了" />
+		<StepItem label="入力" current={true} jsClass={['js-screen-input']} />
+		<StepItem label="入力" hidden={true} jsClass={['js-screen-confirm']} />
+		<StepItem label="確認" hidden={true} jsClass={['js-screen-input']} />
+		<StepItem label="確認" current={true} hidden={true} jsClass={['js-screen-confirm']} />
+		<StepItem label="完了" />
 	</Step>
 
 	<form action={actions.contact.post} method="post" novalidate="" class="js-submit-overlay" id="contact-form" data-overlayed-by="form-submit-overlay">
