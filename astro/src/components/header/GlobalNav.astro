@@ -39,7 +39,11 @@ const { pagePath, data } = Astro.props;
 			--_border-width: 1px;
 
 			display: block flex;
-			flex-wrap: wrap;
+			flex-wrap: wrap balance;
+
+			@supports not (flex-wrap: balance) {
+				flex-wrap: wrap;
+			}
 
 			@supports (rule: 0) {
 				gap: var(--_border-width);
