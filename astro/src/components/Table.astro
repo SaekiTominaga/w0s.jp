@@ -29,9 +29,9 @@ const $tfoot = $root.querySelector('tfoot');
 				</caption>
 			)
 		}
-		<Fragment set:html={$thead} />
-		<Fragment set:html={$$tbody} />
-		<Fragment set:html={$tfoot} />
+		<Fragment set:html={$thead?.outerHTML} />
+		<Fragment set:html={$$tbody.map(($tbody) => $tbody.outerHTML).join('')} />
+		<Fragment set:html={$tfoot?.outerHTML} />
 	</table>
 </div>
 
