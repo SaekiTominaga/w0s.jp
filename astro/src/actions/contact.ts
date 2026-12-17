@@ -9,7 +9,7 @@ import configContact from '@config/contact.ts';
 /**
  * いわゆるルート相対パス部分を取得する
  *
- * @param urlStr URL 文字列
+ * @param urlStr - URL 文字列
  *
  * @returns ルート相対パス
  */
