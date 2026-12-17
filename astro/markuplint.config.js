@@ -10,13 +10,13 @@ export default {
 	excludeFiles: [
 		'src/components/EmbeddedYouTube.astro', // style 属性値の中に '/' が含まれているためパースエラーになる
 
-		/* markuplint@5.0.0 + @markuplint/astro-parser@5.0.0 で巨大なファイルはエラーが出るため暫定的に除外 */
-		'src/pages/madoka/yomoyama/namae.astro', // 285 KB
-		'src/pages/kumeta/manga/subtitle.astro', // 276 KB
-		'src/pages/kumeta/manga/comment.astro', // 250 KB
+		/* markuplint@5.6.1 + @markuplint/astro-parser@5.6.1 で巨大なファイルはエラーが出るため暫定的に除外 */
+		'src/pages/madoka/yomoyama/namae.astro', // 284 KB
+		'src/pages/kumeta/manga/subtitle.astro', // 275 KB
+		'src/pages/kumeta/manga/comment.astro', // 254 KB
 		'src/pages/madoka/library/magazine.astro', // 201 KB
-		'src/pages/kumeta/library/manga.astro', // 189 KB
-		'src/pages/kumeta/library/book.astro', // 175 KB
+		'src/pages/kumeta/library/manga.astro', // 188 KB
+		'src/pages/kumeta/library/book.astro', // 179 KB
 	],
 	rules: {
 		'no-restricted-element': restrictedElements,
@@ -47,16 +47,14 @@ export default {
 				'no-aria-on-presentational-children': false,
 			},
 		},
+	],
+	childNodeRules: [
 		{
-			selector: 'summary',
+			/* Customizable Select */
+			selector: '.search.astro-bixpznoh',
+			inheritance: true,
 			rules: {
-				'permitted-contents': false,
-			},
-		},
-		{
-			selector: '.item-container .link > a[aria-labelledby]',
-			rules: {
-				'no-redundant-accessible-name': false,
+				'no-unescaped-char': false,
 			},
 		},
 	],
@@ -115,8 +113,30 @@ export default {
 	overrides: {
 		'dist/client/**/*.html': {
 			rules: {
+				'permitted-contents': false, // Customizable Select
 				'class-naming': false,
 			},
+		},
+		'dist/client/madoka/slide/**/*.html': {
+			rules: {
+				'no-empty-palpable-content': false,
+				'no-broken-fragment-link': false,
+				'require-accessible-name': false,
+			},
+			nodeRules: [
+				{
+					selector: 'div',
+					rules: {
+						'require-attr': false,
+					},
+				},
+				{
+					selector: 'thead th',
+					rules: {
+						'require-attr': false,
+					},
+				},
+			],
 		},
 		'src/**/*.astro': {
 			rules: {
