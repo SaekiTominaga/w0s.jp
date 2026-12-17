@@ -74,7 +74,8 @@ if (isbn !== undefined && !new IsbnVerify(isbn, { strict: true }).isValid()) {
 					<EmbeddedLink href={`https://www.amazon.co.jp/dp/${amazonAsin}/ref=nosim?tag=w0s.jp-22`} title="Amazon 商品ページ" slot="embedded">
 						<Fragment slot="media">
 							{amazonImageId !== undefined && amazonImageWidth !== undefined && amazonImageHeight !== undefined && <ImageAmazon src={`https://m.media-amazon.com/images/I/${amazonImageId}._SL160_.jpg`} alt="表紙" width={amazonImageWidth} height={amazonImageHeight} />}
-							{(amazonImageId === undefined || amazonImageWidth === undefined || amazonImageHeight === undefined) && <img src="/assets/image/amazon-noimage.svg" alt="表紙画像なし" width="113" height="160" />}
+							{(amazonImageId === undefined || amazonImageWidth === undefined || amazonImageHeight === undefined) && <img src="/assets/image/amazon-noimage.svg" alt={String('表紙画像なし')} width="113" height="160" />}
+							{/* TODO: Markuplint v5.7 以降で `require-accessible-name` エラーが発生するための暫定措置として `String()` を使用する */}
 						</Fragment>
 					</EmbeddedLink>
 
