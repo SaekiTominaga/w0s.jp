@@ -1,7 +1,7 @@
 import { loadEnvFile } from 'node:process';
+import URLSearchParamsCustomSeparator from '@w0s/urlsearchparams-custom-separator';
 import { defineMiddleware } from 'astro:middleware';
 import { parse } from 'node-html-parser';
-import URLSearchParamsCustomSeparator from '@w0s/urlsearchparams-custom-separator';
 import { getLogger } from '../logger.ts';
 import { removeImageDefaultAttribute } from './image.ts';
 import { adjustLinkStylesheetPosition } from './stylesheet.ts';

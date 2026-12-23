@@ -15,21 +15,19 @@ interface Props {
 const { data, pagePath } = Astro.props;
 ---
 
-{
-	data !== undefined && (
-		<nav aria-label={data.label}>
-			<ul class="local-nav">
-				{data.items.map((localNavItem) => (
-					<li>
-						<Anchor href={localNavItem.path !== pagePath ? localNavItem.path : undefined} bullet={true}>
-							{localNavItem.name}
-						</Anchor>
-					</li>
-				))}
-			</ul>
-		</nav>
-	)
-}
+{data !== undefined && (
+	<nav aria-label={data.label}>
+		<ul class="local-nav">
+			{data.items.map((localNavItem) => (
+				<li>
+					<Anchor href={localNavItem.path !== pagePath ? localNavItem.path : undefined} bullet={true}>
+						{localNavItem.name}
+					</Anchor>
+				</li>
+			))}
+		</ul>
+	</nav>
+)}
 
 <style>
 	@layer component {

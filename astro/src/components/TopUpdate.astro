@@ -1,8 +1,8 @@
 ---
+import AnchorButton from '@components/+phrasing/AnchorButton.astro';
 import type { getCollection } from 'astro:content';
 import { HtmlRenderer, Parser } from 'commonmark';
 import dayjs from 'dayjs';
-import AnchorButton from '@components/+phrasing/AnchorButton.astro';
 
 interface Props {
 	id: string;
@@ -61,27 +61,23 @@ const updateEntries = collection
 	</header>
 	<div class="main">
 		<ul class="list">
-			{
-				updateEntries.map(({ updated, content }) => (
-					<li>
-						<div class="date">
-							<time datetime={updated.format('YYYY-MM-DD')}>{updated.format('YYYY年M月D日')}</time>
-						</div>
-						<div class="info" set:html={content} />
-					</li>
-				))
-			}
+			{updateEntries.map(({ updated, content }) => (
+				<li>
+					<div class="date">
+						<time datetime={updated.format('YYYY-MM-DD')}>{updated.format('YYYY年M月D日')}</time>
+					</div>
+					<div class="info" set:html={content} />
+				</li>
+			))}
 		</ul>
 	</div>
-	{
-		updateHref !== undefined && (
-			<footer>
-				<p class="more-link">
-					<a href={updateHref}>これ以前の更新履歴</a>
-				</p>
-			</footer>
-		)
-	}
+	{updateHref !== undefined && (
+		<footer>
+			<p class="more-link">
+				<a href={updateHref}>これ以前の更新履歴</a>
+			</p>
+		</footer>
+	)}
 </section>
 
 <style>

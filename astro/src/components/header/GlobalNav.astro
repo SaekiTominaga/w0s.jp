@@ -9,27 +9,25 @@ const { pagePath, data } = Astro.props;
 
 <nav aria-label="サイト">
 	<ul class="global-nav">
-		{
-			data.map((page) => (
-				<li>
-					{page.path === pagePath && (
-						<a aria-current="page" class="link">
-							{page.name}
-						</a>
-					)}
-					{page.path !== pagePath && pagePath.startsWith(page.path) && (
-						<a href={page.path} aria-current="true" class="link">
-							{page.name}
-						</a>
-					)}
-					{page.path !== pagePath && !pagePath.startsWith(page.path) && (
-						<a href={page.path} class="link">
-							{page.name}
-						</a>
-					)}
-				</li>
-			))
-		}
+		{data.map((page) => (
+			<li>
+				{page.path === pagePath && (
+					<a aria-current="page" class="link">
+						{page.name}
+					</a>
+				)}
+				{page.path !== pagePath && pagePath.startsWith(page.path) && (
+					<a href={page.path} aria-current="true" class="link">
+						{page.name}
+					</a>
+				)}
+				{page.path !== pagePath && !pagePath.startsWith(page.path) && (
+					<a href={page.path} class="link">
+						{page.name}
+					</a>
+				)}
+			</li>
+		))}
 	</ul>
 </nav>
 

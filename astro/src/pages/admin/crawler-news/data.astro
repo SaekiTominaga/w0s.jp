@@ -1,12 +1,12 @@
 ---
-import dayjs from 'dayjs';
-import { actions } from 'astro:actions';
-import { env } from '@w0s/env-value-type';
-import Layout from '@layouts/Admin.astro';
-import Table from '@components/Table.astro';
 import SubmitButton from '@components/+phrasing/SubmitButton.astro';
+import Table from '@components/Table.astro';
 import CrawlerNewsDataDao from '@db/CrawlerNewsData.ts';
+import Layout from '@layouts/Admin.astro';
 import { response303, response400 } from '@util/httpResponse.ts';
+import { env } from '@w0s/env-value-type';
+import { actions } from 'astro:actions';
+import dayjs from 'dayjs';
 import type { StructuredData } from '../../../../@types/util.d.ts';
 
 export const prerender = false;
@@ -42,15 +42,13 @@ const [news, newsDataList] = await Promise.all([
 ---
 
 <Layout astroFilePath={Astro.self.moduleId} structuredData={structuredData}>
-	{
-		news !== undefined && (
-			<p>
-				<a href={news.url} referrerpolicy="no-referrer">
-					{news.title} &lt;<code>{news.url}</code>&gt;
-				</a>
-			</p>
-		)
-	}
+	{news !== undefined && (
+		<p>
+			<a href={news.url} referrerpolicy="no-referrer">
+				{news.title} &lt;<code>{news.url}</code>&gt;
+			</a>
+		</p>
+	)}
 
 	<Table>
 		<thead>
@@ -61,29 +59,27 @@ const [news, newsDataList] = await Promise.all([
 			</tr>
 		</thead>
 		<tbody>
-			{
-				(newsDataList ?? []).map((newsData) => (
-					<tr>
-						<td>
-							<form method="post">
-								<p>
-									<SubmitButton formaction={actions.crawlernews.newsdatadelete} buttonStyle="compact" class="js-button-confirm" data-message="削除しますか?">
-										削除
-									</SubmitButton>
-									<input type="hidden" name="newsid" value={requestParamNewsId} />
-									<input type="hidden" name="id" value={newsData.random_id} />
-								</p>
-							</form>
-						</td>
-						<td>{newsData.date !== undefined && <time datetime={dayjs(newsData.date).format('YYYY-MM-DD')}>{dayjs(newsData.date).format('YYYY年M月D日')}</time>}</td>
-						<td>
-							<a href={newsData.refer_url} referrerpolicy="no-referrer">
-								{newsData.content}
-							</a>
-						</td>
-					</tr>
-				))
-			}
+			{(newsDataList ?? []).map((newsData) => (
+				<tr>
+					<td>
+						<form method="post">
+							<p>
+								<SubmitButton formaction={actions.crawlernews.newsdatadelete} buttonStyle="compact" class="js-button-confirm" data-message="削除しますか?">
+									削除
+								</SubmitButton>
+								<input type="hidden" name="newsid" value={requestParamNewsId} />
+								<input type="hidden" name="id" value={newsData.random_id} />
+							</p>
+						</form>
+					</td>
+					<td>{newsData.date !== undefined && <time datetime={dayjs(newsData.date).format('YYYY-MM-DD')}>{dayjs(newsData.date).format('YYYY年M月D日')}</time>}</td>
+					<td>
+						<a href={newsData.refer_url} referrerpolicy="no-referrer">
+							{newsData.content}
+						</a>
+					</td>
+				</tr>
+			))}
 		</tbody>
 	</Table>
 </Layout>

@@ -1,9 +1,9 @@
 ---
-import Layout from '@layouts/Tokyu.astro';
+import Note from '@components/Note.astro';
+import AnnoucePhrase from '@components/tokyu/+phrasing/AnnoucePhrase.astro';
 import Announce from '@components/tokyu/Announce.astro';
 import AnnounceStation from '@components/tokyu/AnnounceStation.astro';
-import AnnoucePhrase from '@components/tokyu/+phrasing/AnnoucePhrase.astro';
-import Note from '@components/Note.astro';
+import Layout from '@layouts/Tokyu.astro';
 import type { StructuredData } from '../../../../@types/util.d.ts';
 
 const structuredData: StructuredData = {
@@ -30,7 +30,9 @@ const structuredData: StructuredData = {
 		<AnnounceStation>
 			<section>
 				<h2>三沢発車</h2>
-				<p>本日は三沢発、十和田市行き列車にご乗車くださいまして、誠にありがとうございます。<AnnoucePhrase type="oneman">この列車はワンマン運転をしておりますので、ご用の際には直接、運転士へお申しつけくださいますよう、お願いいたします。</AnnoucePhrase>次の停車は大曲でございます。</p>
+				<p>
+					本日は三沢発、十和田市行き列車にご乗車くださいまして、誠にありがとうございます。<AnnoucePhrase type="oneman">この列車はワンマン運転をしておりますので、ご用の際には直接、運転士へお申しつけくださいますよう、お願いいたします。</AnnoucePhrase>次の停車は大曲でございます。
+				</p>
 			</section>
 			<section>
 				<h2>大曲到着</h2>

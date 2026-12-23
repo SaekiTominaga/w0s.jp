@@ -8,25 +8,23 @@ interface Props {
 const { data } = Astro.props;
 ---
 
-{
-	data !== undefined && (
-		<nav class="breadcrumb" aria-label="現在位置">
-			{data.map((breadcrumbItem, index) => (
-				<>
-					{index === 0 && <a href={breadcrumbItem.path}>ホーム</a>}
-					{index >= 1 && (
-						<>
-							<span class="separator">&gt;</span>
-							<a href={breadcrumbItem.path}>{breadcrumbItem.name}</a>
-						</>
-					)}
-				</>
-			))}
-			<span class="separator">&gt;</span>
-			<a aria-current="page">現在のページ</a>
-		</nav>
-	)
-}
+{data !== undefined && (
+	<nav class="breadcrumb" aria-label="現在位置">
+		{data.map((breadcrumbItem, index) => (
+			<>
+				{index === 0 && <a href={breadcrumbItem.path}>ホーム</a>}
+				{index >= 1 && (
+					<>
+						<span class="separator">&gt;</span>
+						<a href={breadcrumbItem.path}>{breadcrumbItem.name}</a>
+					</>
+				)}
+			</>
+		))}
+		<span class="separator">&gt;</span>
+		<a aria-current="page">現在のページ</a>
+	</nav>
+)}
 
 <style>
 	@layer component {

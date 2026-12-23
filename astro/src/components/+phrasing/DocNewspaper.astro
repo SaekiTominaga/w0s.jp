@@ -18,19 +18,15 @@ const pageDisplay = endPage !== undefined ? `${startPage}–${endPage}面` : `${
 	<span class="name">{name}</span>
 	<DateWareki value={dateStr} class="date" />
 	<span class="pages">{pageDisplay}</span>
-	<span class="article"><cite>{article}</cite></span>
+	<span class="article">
+		<cite>{article}</cite>
+	</span>
 </span>
 
 <style>
 	@layer component {
-		.doc {
-			--_space-width: 0.25em;
-		}
-
 		/* 記事タイトル */
 		.article {
-			margin-inline: calc(0px - var(--_space-width));
-
 			&::before {
 				content: '「';
 			}

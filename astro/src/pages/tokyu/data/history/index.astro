@@ -1,21 +1,21 @@
 ---
-import GithubSlugger from 'github-slugger';
-import { env } from '@w0s/env-value-type';
-import Layout from '@layouts/Tokyu.astro';
-import Box from '@components/Box.astro';
-import FormGrid from '@components/FormGrid.astro';
-import FormButtons from '@components/FormButtons.astro';
-import FormInvalid from '@components/FormInvalid.astro';
-import FormGridGroup from '@components/FormGridGroup.astro';
-import Section from '@components/Section.astro';
+import type { ResponseJson as APIResponseJson } from '@api/tokyu/car-history.ts';
 import Button from '@components/+phrasing/Button.astro';
 import FormCtrlInput from '@components/+phrasing/FormCtrlInput.astro';
 import Label from '@components/+phrasing/Label.astro';
 import SubmitButton from '@components/+phrasing/SubmitButton.astro';
 import TableSortButton from '@components/+phrasing/TableSortButton.astro';
+import Box from '@components/Box.astro';
+import FormButtons from '@components/FormButtons.astro';
+import FormGrid from '@components/FormGrid.astro';
+import FormGridGroup from '@components/FormGridGroup.astro';
+import FormInvalid from '@components/FormInvalid.astro';
+import Section from '@components/Section.astro';
 import HistoryTable from '@components/tokyu/HistoryTable.astro';
 import TokyuCarHistoryDao from '@db/TokyuCarHistory.js';
-import type { ResponseJson as APIResponseJson } from '@api/tokyu/car-history.ts';
+import Layout from '@layouts/Tokyu.astro';
+import { env } from '@w0s/env-value-type';
+import GithubSlugger from 'github-slugger';
 import type { StructuredData } from '../../../../../@types/util.d.ts';
 
 export const prerender = false;
@@ -90,10 +90,24 @@ const slugger = new GithubSlugger();
 		<form>
 			<FormGrid complex={true}>
 				<FormGridGroup>
-					<Fragment slot="legend"><label for="fc-num">番号</label></Fragment>
+					<Fragment slot="legend">
+						<label for="fc-num">番号</label>
+					</Fragment>
 
 					<Fragment slot="contents">
-						<FormCtrlInput size="4em"><input name="num" value={requestParamNumber} maxlength={4} pattern="[0-37-9０-３７-９yYｙＹ\.．\*＊][0-9０-９\.．\*＊]{0,2}[0-9０-９aAａＡbBｂＢ\.．\*＊]?" id="fc-num" aria-describedby="input-description-num" aria-errormessage="input-validate-num" class="js-convert-tokyu-car-histroy-num js-validation" title="検索対象の車種は旧7000系から新3000系までです。" /></FormCtrlInput>
+						<FormCtrlInput size="4em">
+							<input
+								name="num"
+								value={requestParamNumber}
+								maxlength={4}
+								pattern="[0-37-9０-３７-９yYｙＹ\.．\*＊][0-9０-９\.．\*＊]{0,2}[0-9０-９aAａＡbBｂＢ\.．\*＊]?"
+								id="fc-num"
+								aria-describedby="input-description-num"
+								aria-errormessage="input-validate-num"
+								class="js-convert-tokyu-car-histroy-num js-validation"
+								title="検索対象の車種は旧7000系から新3000系までです。"
+							/>
+						</FormCtrlInput>
 
 						<Label label="旧番号を含む（車種変更を伴わない改番のみ）">
 							<input type="checkbox" name="old" checked={requestParamNumberOld} />
@@ -118,13 +132,11 @@ const slugger = new GithubSlugger();
 					<Fragment slot="legend">車種</Fragment>
 
 					<Fragment slot="contents">
-						{
-							carSeries.map((car) => (
-								<Label label={car.series}>
-									<input type="checkbox" name="series" value={car.id} checked={requestParamSeries.includes(car.id)} />
-								</Label>
-							))
-						}
+						{carSeries.map((car) => (
+							<Label label={car.series}>
+								<input type="checkbox" name="series" value={car.id} checked={requestParamSeries.includes(car.id)} />
+							</Label>
+						))}
 						<p>
 							<Button class="js-button-checkboxes" data-course="check" data-controls-name="series">全車種を選択</Button>
 							<Button class="js-button-checkboxes" data-course="uncheck" data-controls-name="series">すべての選択を解除</Button>
@@ -136,10 +148,39 @@ const slugger = new GithubSlugger();
 
 					<Fragment slot="contents">
 						<Label label="開始日">
-							<FormCtrlInput size="10em"><input type="date" name="regist-start" value={requestParamRegistStart} min="1962-01-25" max="2001-03-24" class="js-validation js-input-date-to-text" aria-errormessage="input-validate-registarstart" title="「開始日」は YYYY-MM-DD 形式で入力してください。" data-validation-noexist="「開始日」が存在しない日付です。" data-validation-min="「開始日」は1962年1月25日以降を入力してください。旧7000系〜新3000系、300系でそれ以前に入籍した車両は存在しません。" data-validation-max="「開始日」は2001年3月24日以前を入力してください。旧7000系〜新3000系、300系でそれ以降に入籍した車両は存在しません。" /></FormCtrlInput>
+							<FormCtrlInput size="10em">
+								<input
+									type="date"
+									name="regist-start"
+									value={requestParamRegistStart}
+									min="1962-01-25"
+									max="2001-03-24"
+									class="js-validation js-input-date-to-text"
+									aria-errormessage="input-validate-registarstart"
+									title="「開始日」は YYYY-MM-DD 形式で入力してください。"
+									data-validation-noexist="「開始日」が存在しない日付です。"
+									data-validation-min="「開始日」は1962年1月25日以降を入力してください。旧7000系〜新3000系、300系でそれ以前に入籍した車両は存在しません。"
+									data-validation-max="「開始日」は2001年3月24日以前を入力してください。旧7000系〜新3000系、300系でそれ以降に入籍した車両は存在しません。"
+								/>
+							</FormCtrlInput>
 						</Label>
 						<Label label="終了日">
-							<FormCtrlInput size="10em"><input type="date" name="regist-end" value={requestParamRegistEnd} min="1962-01-25" max="2001-03-24" style="--inline-size: 8em" class="js-validation js-input-date-to-text" aria-errormessage="input-validate-registarend" title="「終了日」は YYYY-MM-DD 形式で入力してください。" data-validation-noexist="「終了日」が存在しない日付です。" data-validation-min="「終了日」は1962年1月25日以降を入力してください。旧7000系〜新3000系、300系でそれ以前に入籍した車両は存在しません。" data-validation-max="「終了日」は2001年3月24日以前を入力してください。旧7000系〜新3000系、300系でそれ以降に入籍した車両は存在しません。" /></FormCtrlInput>
+							<FormCtrlInput size="10em">
+								<input
+									type="date"
+									name="regist-end"
+									value={requestParamRegistEnd}
+									min="1962-01-25"
+									max="2001-03-24"
+									style="--inline-size: 8em"
+									class="js-validation js-input-date-to-text"
+									aria-errormessage="input-validate-registarend"
+									title="「終了日」は YYYY-MM-DD 形式で入力してください。"
+									data-validation-noexist="「終了日」が存在しない日付です。"
+									data-validation-min="「終了日」は1962年1月25日以降を入力してください。旧7000系〜新3000系、300系でそれ以前に入籍した車両は存在しません。"
+									data-validation-max="「終了日」は2001年3月24日以前を入力してください。旧7000系〜新3000系、300系でそれ以降に入籍した車両は存在しません。"
+								/>
+							</FormCtrlInput>
 						</Label>
 					</Fragment>
 
@@ -150,158 +191,170 @@ const slugger = new GithubSlugger();
 					</Fragment>
 				</FormGridGroup>
 				<FormGridGroup ctrlType="radio">
-					<Fragment slot="legend"><span id="label-sort">ソート</span></Fragment>
+					<Fragment slot="legend">
+						<span id="label-sort">ソート</span>
+					</Fragment>
 
 					<Fragment slot="contents">
 						<div role="radiogroup" aria-labelledby="label-sort" aria-describedby="input-description-sort">
-							{
-								Object.entries({ num: '番号', type: '形式', annual: '呼称', regist: '入籍日' }).map(([name, value]) => (
-									<Label label={value}>
-										<input type="radio" name="sort" value={name} checked={((requestParamSort === undefined || requestParamSort === '') && name === 'regist') || requestParamSort === name} />
-									</Label>
-								))
-							}
+							{Object.entries({ num: '番号', type: '形式', annual: '呼称', regist: '入籍日' }).map(([name, value]) => (
+								<Label label={value}>
+									<input type="radio" name="sort" value={name} checked={((requestParamSort === undefined || requestParamSort === '') && name === 'regist') || requestParamSort === name} />
+								</Label>
+							))}
 						</div>
 					</Fragment>
 
 					<Fragment slot="note">
-						<p id="input-description-sort"><q>入籍日</q>以外は車種内でのソートとなります。</p>
+						<p id="input-description-sort">
+							<q>入籍日</q>以外は車種内でのソートとなります。
+						</p>
 					</Fragment>
 				</FormGridGroup>
 				<FormGridGroup ctrlType="radio">
-					<Fragment slot="legend"><span id="label-era">年表記</span></Fragment>
+					<Fragment slot="legend">
+						<span id="label-era">年表記</span>
+					</Fragment>
 
 					<Fragment slot="contents">
 						<div role="radiogroup" aria-labelledby="label-era">
-							{
-								Object.entries({ ad: '西暦', ja: '和暦' }).map(([name, value], index) => (
-									<Label label={value}>
-										<input type="radio" name="era" value={name} checked={((requestParamEra === undefined || requestParamEra === '') && index === 0) || requestParamEra === name} />
-									</Label>
-								))
-							}
+							{Object.entries({ ad: '西暦', ja: '和暦' }).map(([name, value], index) => (
+								<Label label={value}>
+									<input type="radio" name="era" value={name} checked={((requestParamEra === undefined || requestParamEra === '') && index === 0) || requestParamEra === name} />
+								</Label>
+							))}
 						</div>
 					</Fragment>
 				</FormGridGroup>
 			</FormGrid>
 
 			<FormButtons>
-				<p><SubmitButton>検索</SubmitButton></p>
+				<p>
+					<SubmitButton>検索</SubmitButton>
+				</p>
 			</FormButtons>
 		</form>
 	</Section>
 
-	{
-		cars !== undefined && (
-			<Section id={slugger} autofocus={true} class="js-scroll-into-view">
-				<Fragment slot="heading">検索結果</Fragment>
+	{cars !== undefined && (
+		<Section id={slugger} autofocus={true} class="js-scroll-into-view">
+			<Fragment slot="heading">検索結果</Fragment>
 
-				{hitLength >= 1 && (
-					<>
+			{hitLength >= 1 && (
+				<>
+					<p>
+						<data value={hitLength}>{hitLength}件</data>ヒットしました。なお入籍日、改番日の参考資料は<a href="/tokyu/data/history/ref">出典一覧</a>に記しています。
+					</p>
+
+					{hitLength >= 2 && (
 						<p>
-							<data value={hitLength}>{hitLength}件</data>ヒットしました。なお入籍日、改番日の参考資料は<a href="/tokyu/data/history/ref">出典一覧</a>に記しています。
+							<Label label="直上と同じ内容のセルを「〃」で表示">
+								<input-switch checked storage-key="tokyu-history-ditto" class="js-button-ditto" data-ditto-for="result-table" />
+							</Label>
 						</p>
+					)}
 
-						{hitLength >= 2 && (
-							<p>
-								<Label label="直上と同じ内容のセルを「〃」で表示">
-									<input-switch checked storage-key="tokyu-history-ditto" class="js-button-ditto" data-ditto-for="result-table" />
-								</Label>
-							</p>
-						)}
-
-						<form id="form-sort">
-							<p>
-								<input type="hidden" name="num" value={requestParamNumber} />
-								{requestParamNumberOld && <input type="hidden" name="old" value="on" />}
-								{requestParamSeries.map((value) => (
-									<input type="hidden" name="series" value={value} />
-								))}
-								<input type="hidden" name="regist-start" value={requestParamRegistStart} />
-								<input type="hidden" name="regist-end" value={requestParamRegistEnd} />
-								<input type="hidden" name="era" value={requestParamEra} />
-							</p>
-						</form>
-
-						<HistoryTable class="js-result-table" id="result-table">
-							<thead>
-								<tr>
-									<th scope="col">
-										番号
-										{hitLength >= 2 && requestParamSort !== 'num' && <TableSortButton form="form-sort" name="sort" value="num" />}
-									</th>
-									<th scope="col">車種</th>
-									<th scope="col">
-										形式
-										{hitLength >= 2 && requestParamSort !== 'type' && <TableSortButton form="form-sort" name="sort" value="type" />}
-									</th>
-									<th scope="col">
-										呼称
-										{hitLength >= 2 && requestParamSort !== 'annual' && <TableSortButton form="form-sort" name="sort" value="annual" />}
-									</th>
-									<th scope="col">
-										入籍日
-										{hitLength >= 2 && requestParamSort !== 'regist' && <TableSortButton form="form-sort" name="sort" value="regist" />}
-									</th>
-									<th scope="col">旧番号</th>
-									<th scope="col">改番日</th>
-									<th scope="col">更新</th>
-									<th scope="col">新番号、譲渡番号</th>
-									<th scope="col">車齢</th>
-								</tr>
-							</thead>
-							{cars.map((carOfSeries) => (
-								<tbody>
-									{carOfSeries.map((car) => (
-										<>
-											<tr>
-												{/* prettier-ignore */}
-												<td rowspan={car.changes.length >= 2 ? car.changes.length : undefined} class="u-cell -center">{car.sign}{car.number}</td>
-												{/* prettier-ignore */}
-												<td rowspan={car.changes.length >= 2 ? car.changes.length : undefined} class="u-cell -center">{car.series}</td>
-												{/* prettier-ignore */}
-												<td rowspan={car.changes.length >= 2 ? car.changes.length : undefined} class="u-cell -center">{car.type}</td>
-												{/* prettier-ignore */}
-												<td rowspan={car.changes.length >= 2 ? car.changes.length : undefined} class="u-cell -center">{car.annual}</td>
-												{/* prettier-ignore */}
-												<td rowspan={car.changes.length >= 2 ? car.changes.length : undefined} class="u-cell -center">{car.register}</td>
-												{/* prettier-ignore */}
-												<td class="u-cell -center">{car.changes.at(0)?.sign}{car.changes.at(0)?.number}</td>
-												<td class="u-cell -center">{car.changes.at(0)?.date}</td>
-												{/* prettier-ignore */}
-												<td rowspan={car.changes.length >= 2 ? car.changes.length : undefined}>{car.renewal}</td>
-												{/* prettier-ignore */}
-												<td rowspan={car.changes.length >= 2 ? car.changes.length : undefined}>{car.transfer}</td>
-												{/* prettier-ignore */}
-												<td rowspan={car.changes.length >= 2 ? car.changes.length : undefined} class="u-cell -center">{car.scrap && <>解体</>}{!car.scrap && <>{car.age}年</>}</td>
-											</tr>
-											{car.changes.map((change, index) => (
-												<>
-													{index >= 1 && (
-														<tr>
-															{/* prettier-ignore */}
-															<td class="u-cell -center">{change.sign}{change.number}</td>
-															<td class="u-cell -center">{change.date}</td>
-														</tr>
-													)}
-												</>
-											))}
-										</>
-									))}
-								</tbody>
+					<form id="form-sort">
+						<p>
+							<input type="hidden" name="num" value={requestParamNumber} />
+							{requestParamNumberOld && <input type="hidden" name="old" value="on" />}
+							{requestParamSeries.map((value) => (
+								<input type="hidden" name="series" value={value} />
 							))}
-						</HistoryTable>
-					</>
-				)}
-
-				{hitLength === 0 && (
-					<Box>
-						<p>
-							<strong>該当する車両が存在しないか、登録されていません。</strong>
+							<input type="hidden" name="regist-start" value={requestParamRegistStart} />
+							<input type="hidden" name="regist-end" value={requestParamRegistEnd} />
+							<input type="hidden" name="era" value={requestParamEra} />
 						</p>
-					</Box>
-				)}
-			</Section>
-		)
-	}
+					</form>
+
+					<HistoryTable class="js-result-table" id="result-table">
+						<thead>
+							<tr>
+								<th scope="col">
+									番号
+									{hitLength >= 2 && requestParamSort !== 'num' && <TableSortButton form="form-sort" name="sort" value="num" />}
+								</th>
+								<th scope="col">車種</th>
+								<th scope="col">
+									形式
+									{hitLength >= 2 && requestParamSort !== 'type' && <TableSortButton form="form-sort" name="sort" value="type" />}
+								</th>
+								<th scope="col">
+									呼称
+									{hitLength >= 2 && requestParamSort !== 'annual' && <TableSortButton form="form-sort" name="sort" value="annual" />}
+								</th>
+								<th scope="col">
+									入籍日
+									{hitLength >= 2 && requestParamSort !== 'regist' && <TableSortButton form="form-sort" name="sort" value="regist" />}
+								</th>
+								<th scope="col">旧番号</th>
+								<th scope="col">改番日</th>
+								<th scope="col">更新</th>
+								<th scope="col">新番号、譲渡番号</th>
+								<th scope="col">車齢</th>
+							</tr>
+						</thead>
+						{cars.map((carOfSeries) => (
+							<tbody>
+								{carOfSeries.map((car) => (
+									<>
+										<tr>
+											<td rowspan={car.changes.length >= 2 ? car.changes.length : undefined} class="u-cell -center">
+												{car.sign}
+												{car.number}
+											</td>
+											<td rowspan={car.changes.length >= 2 ? car.changes.length : undefined} class="u-cell -center">
+												{car.series}
+											</td>
+											<td rowspan={car.changes.length >= 2 ? car.changes.length : undefined} class="u-cell -center">
+												{car.type}
+											</td>
+											<td rowspan={car.changes.length >= 2 ? car.changes.length : undefined} class="u-cell -center">
+												{car.annual}
+											</td>
+											<td rowspan={car.changes.length >= 2 ? car.changes.length : undefined} class="u-cell -center">
+												{car.register}
+											</td>
+											<td class="u-cell -center">
+												{car.changes.at(0)?.sign}
+												{car.changes.at(0)?.number}
+											</td>
+											<td class="u-cell -center">{car.changes.at(0)?.date}</td>
+											<td rowspan={car.changes.length >= 2 ? car.changes.length : undefined}>{car.renewal}</td>
+											<td rowspan={car.changes.length >= 2 ? car.changes.length : undefined}>{car.transfer}</td>
+											<td rowspan={car.changes.length >= 2 ? car.changes.length : undefined} class="u-cell -center">
+												{car.scrap && <>解体</>}
+												{!car.scrap && <>{car.age}年</>}
+											</td>
+										</tr>
+										{car.changes.map((change, index) => (
+											<>
+												{index >= 1 && (
+													<tr>
+														<td class="u-cell -center">
+															{change.sign}
+															{change.number}
+														</td>
+														<td class="u-cell -center">{change.date}</td>
+													</tr>
+												)}
+											</>
+										))}
+									</>
+								))}
+							</tbody>
+						))}
+					</HistoryTable>
+				</>
+			)}
+
+			{hitLength === 0 && (
+				<Box>
+					<p>
+						<strong>該当する車両が存在しないか、登録されていません。</strong>
+					</p>
+				</Box>
+			)}
+		</Section>
+	)}
 </Layout>

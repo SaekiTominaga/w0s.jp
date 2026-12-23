@@ -9,24 +9,20 @@ interface Props {
 const { top, href, name, summary } = Astro.props;
 ---
 
-{
-	top && (
-		<hgroup class="site">
-			<h1 class="name">{name}</h1>
-			<p class="summary">{summary}</p>
-		</hgroup>
-	)
-}
-{
-	!top && (
-		<div class="site">
-			<div class="name">
-				<a href={href}>{name}</a>
-			</div>
-			<p class="summary">{summary}</p>
+{top && (
+	<hgroup class="site">
+		<h1 class="name">{name}</h1>
+		<p class="summary">{summary}</p>
+	</hgroup>
+)}
+{!top && (
+	<div class="site">
+		<div class="name">
+			<a href={href}>{name}</a>
 		</div>
-	)
-}
+		<p class="summary">{summary}</p>
+	</div>
+)}
 
 <style>
 	@layer component {

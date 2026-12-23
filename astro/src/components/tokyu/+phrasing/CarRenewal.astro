@@ -7,7 +7,9 @@ interface Props {
 const { type, shintama } = Astro.props;
 ---
 
-<span class:list={['renewal', type !== undefined ? `-${type}` : undefined, { '-shintama': shintama }]}><slot /></span>
+<span class:list={['renewal', type !== undefined ? `-${type}` : undefined, { '-shintama': shintama }]}>
+	<slot />
+</span>
 
 <style>
 	@layer component {

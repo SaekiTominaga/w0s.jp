@@ -1,10 +1,10 @@
-import { ActionError, defineAction } from 'astro:actions';
+import configContact from '@config/contact.ts';
+import { env } from '@w0s/env-value-type';
 import { z } from 'astro/zod';
+import { ActionError, defineAction } from 'astro:actions';
 import ejs from 'ejs';
 import { createTransport } from 'nodemailer';
 import type SMTPTransport from 'nodemailer/lib/smtp-transport';
-import { env } from '@w0s/env-value-type';
-import configContact from '@config/contact.ts';
 
 /**
  * いわゆるルート相対パス部分を取得する

@@ -13,7 +13,9 @@ interface Props {
 const { type, formaction, formmethod, name, value, id, buttonStyle, class: className } = Astro.props;
 ---
 
-<button type={type} formaction={formaction} formmethod={formmethod} name={name} value={value} id={id} class:list={['submit', buttonStyle !== undefined ? `-${buttonStyle}` : undefined, className]} {...Astro.props}><slot /></button>
+<button type={type} formaction={formaction} formmethod={formmethod} name={name} value={value} id={id} class:list={['submit', buttonStyle !== undefined ? `-${buttonStyle}` : undefined, className]} {...Astro.props}>
+	<slot />
+</button>
 
 <style>
 	@layer component {

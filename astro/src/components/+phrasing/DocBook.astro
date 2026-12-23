@@ -31,79 +31,75 @@ if (startPage !== undefined && endPage !== undefined) {
 ---
 
 <span class="doc">
-	{
-		url !== undefined && linkScope === 'name' && (
-			<>
-				<Anchor href={url}>
-					{/* prettier-ignore */}
-					<cite class="name" lang={lang}>{name}</cite>
-					<span class="meta">
-						{/* prettier-ignore */}
-						<span class="author" lang={lang}>{authorsDisplay}</span>
-						{/* prettier-ignore */}
-						<time datetime={String(year)} class="date">{year}年</time>
-					</span>
-				</Anchor>
-				{article !== undefined && (
-					<>
-						{/* prettier-ignore */}
-						<span class="article" lang={lang}>{articleDisplay}</span>
-					</>
-				)}
-				<span class="pages">{pageDisplay}</span>
-			</>
-		)
-	}
-	{
-		url !== undefined && linkScope === 'page' && (
+	{url !== undefined && linkScope === 'name' && (
+		<>
 			<Anchor href={url}>
-				{/* prettier-ignore */}
-				<cite class="name" lang={lang}>{name}</cite>
+				<cite class="name" lang={lang}>
+					{name}
+				</cite>
 				<span class="meta">
-					{/* prettier-ignore */}
-					<span class="author" lang={lang}>{authorsDisplay}</span>
-					{/* prettier-ignore */}
-					<time datetime={String(year)} class="date">{year}年</time>
+					<span class="author" lang={lang}>
+						{authorsDisplay}
+					</span>
+					<time datetime={String(year)} class="date">
+						{year}年
+					</time>
 				</span>
-				{article !== undefined && (
-					<>
-						{/* prettier-ignore */}
-						<span class="article" lang={lang}>{articleDisplay}</span>
-					</>
-				)}
-				{pageDisplay !== undefined && <span class="pages">{pageDisplay}</span>}
 			</Anchor>
-		)
-	}
-	{
-		url === undefined && (
-			<>
-				{/* prettier-ignore */}
-				<cite class="name" lang={lang}>{name}</cite>
-				<span class="meta">
-					{/* prettier-ignore */}
-					<span class="author" lang={lang}>{authorsDisplay}</span>
-					{/* prettier-ignore */}
-					<time datetime={String(year)} class="date">{year}年</time>
+			{article !== undefined && (
+				<span class="article" lang={lang}>
+					{articleDisplay}
 				</span>
-				{article !== undefined && (
-					<>
-						{/* prettier-ignore */}
-						<span class="article" lang={lang}>{articleDisplay}</span>
-					</>
-				)}
-				{pageDisplay !== undefined && <span class="pages">{pageDisplay}</span>}
-			</>
-		)
-	}
+			)}
+			<span class="pages">{pageDisplay}</span>
+		</>
+	)}
+	{url !== undefined && linkScope === 'page' && (
+		<Anchor href={url}>
+			<cite class="name" lang={lang}>
+				{name}
+			</cite>
+			<span class="meta">
+				<span class="author" lang={lang}>
+					{authorsDisplay}
+				</span>
+				<time datetime={String(year)} class="date">
+					{year}年
+				</time>
+			</span>
+			{article !== undefined && (
+				<span class="article" lang={lang}>
+					{articleDisplay}
+				</span>
+			)}
+			{pageDisplay !== undefined && <span class="pages">{pageDisplay}</span>}
+		</Anchor>
+	)}
+	{url === undefined && (
+		<>
+			<cite class="name" lang={lang}>
+				{name}
+			</cite>
+			<span class="meta">
+				<span class="author" lang={lang}>
+					{authorsDisplay}
+				</span>
+				<time datetime={String(year)} class="date">
+					{year}年
+				</time>
+			</span>
+			{article !== undefined && (
+				<span class="article" lang={lang}>
+					{articleDisplay}
+				</span>
+			)}
+			{pageDisplay !== undefined && <span class="pages">{pageDisplay}</span>}
+		</>
+	)}
 </span>
 
 <style>
 	@layer component {
-		.doc {
-			--_space-width: 0.25em;
-		}
-
 		/* 図書名 */
 		.name {
 			font-style: normal;
@@ -119,15 +115,11 @@ if (startPage !== undefined && endPage !== undefined) {
 
 		/* 本の発行年、著者名などのメタ情報 */
 		.meta {
-			margin-inline: calc(0px - var(--_space-width));
-
 			&::before {
-				margin-inline-end: calc(0px - var(--_space-width));
 				content: '（';
 			}
 
 			&::after {
-				margin-inline-start: calc(0px - var(--_space-width));
 				content: '）';
 			}
 		}
@@ -136,7 +128,6 @@ if (startPage !== undefined && endPage !== undefined) {
 			/* 全角スペース相当の間隔を開ける */
 			&:not(:last-child) {
 				&::after {
-					margin-inline-end: -0.5em;
 					content: '\3000';
 				}
 			}
@@ -146,7 +137,6 @@ if (startPage !== undefined && endPage !== undefined) {
 			/* 全角スペース相当の間隔を開ける */
 			&:not(:last-child) {
 				&::after {
-					margin-inline-end: -0.5em;
 					content: '\3000';
 				}
 			}
@@ -154,8 +144,6 @@ if (startPage !== undefined && endPage !== undefined) {
 
 		/* 記事タイトル */
 		.article {
-			margin-inline: calc(0px - var(--_space-width));
-
 			&::before {
 				content: '「';
 			}

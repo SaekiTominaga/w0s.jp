@@ -11,31 +11,35 @@ const { pagePath } = Astro.props;
 <ul class="social">
 	<li>
 		<Anchor href="https://github.com/SaekiTominaga/w0s.jp" icon={false}>
-			<span class="icon"><img src="/assets/image/icon/github.svg" alt="" width="48" height="48" /></span>
+			<span class="icon">
+				<img src="/assets/image/icon/github.svg" alt="" width="48" height="48" />
+			</span>
 			<span class="title">GitHub</span>
 		</Anchor>
 	</li>
-	{
-		!pagePath.substring(1).includes('/') && (
-			<li>
-				<Anchor href="https://fedibird.com/@SaekiTominaga" icon={false}>
-					<span class="icon">
-						<img src="/assets/image/icon/mastodon.svg" alt="" width="48" height="48" />
-					</span>
-					<span class="title">Mastodon</span>
-				</Anchor>
-			</li>
-		)
-	}
+	{!pagePath.substring(1).includes('/') && (
+		<li>
+			<Anchor href="https://fedibird.com/@SaekiTominaga" icon={false}>
+				<span class="icon">
+					<img src="/assets/image/icon/mastodon.svg" alt="" width="48" height="48" />
+				</span>
+				<span class="title">Mastodon</span>
+			</Anchor>
+		</li>
+	)}
 	<li>
 		<Anchor href="https://bsky.app/profile/w0s.jp" icon={false}>
-			<span class="icon"><img src="/assets/image/icon/bluesky.svg" alt="" width="48" height="48" /></span>
+			<span class="icon">
+				<img src="/assets/image/icon/bluesky.svg" alt="" width="48" height="48" />
+			</span>
 			<span class="title">Bluesky</span>
 		</Anchor>
 	</li>
 	<li>
 		<Anchor href="https://www.youtube.com/@SaekiTominaga" icon={false}>
-			<span class="icon"><img src="/assets/image/icon/youtube.svg" alt="" width="48" height="48" /></span>
+			<span class="icon">
+				<img src="/assets/image/icon/youtube.svg" alt="" width="48" height="48" />
+			</span>
 			<span class="title">YouTube</span>
 		</Anchor>
 	</li>

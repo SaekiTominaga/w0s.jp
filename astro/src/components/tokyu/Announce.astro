@@ -70,7 +70,15 @@ switch (operation) {
 
 <div class="announce">
 	<div class="header">
-		<p class="train"><Train type={type}>{typeDisplay}{operationDisplay}{'　'}{station}</Train>行{trainNote !== undefined && <>（{trainNote}）</>}</p>
+		<p class="train">
+			<Train type={type}>
+				{typeDisplay}
+				{operationDisplay}
+				{'　'}
+				{station}
+			</Train>
+			行{trainNote !== undefined && <>（{trainNote}）</>}
+		</p>
 		{cars !== undefined && <p class="car">{cars.join('、')}搭載タイプ</p>}
 		{period !== undefined && <p class="period">{period}</p>}
 		{note !== undefined && <p class="note">{note}</p>}
@@ -86,7 +94,9 @@ switch (operation) {
 		<dl class="data">
 			<div>
 				<dt>収録日</dt>
-				<dd><Date value={recordDate} /></dd>
+				<dd>
+					<Date value={recordDate} />
+				</dd>
 			</div>
 			<div>
 				<dt>車種</dt>

@@ -18,13 +18,11 @@ const dateModifiedDayjs = dayjs(dateModified);
 		{heading ?? title}
 		{subHeading !== undefined && <span class="sub-heading">（{subHeading}）</span>}
 	</h1>
-	{
-		dateModified !== undefined && (
-			<p class="updated">
-				<time datetime={dateModifiedDayjs.format('YYYY-MM-DD')}>{dateModifiedDayjs.format('YYYY年M月D日')}</time>更新
-			</p>
-		)
-	}
+	{dateModified !== undefined && (
+		<p class="updated">
+			<time datetime={dateModifiedDayjs.format('YYYY-MM-DD')}>{dateModifiedDayjs.format('YYYY年M月D日')}</time>更新
+		</p>
+	)}
 </hgroup>
 
 <style>

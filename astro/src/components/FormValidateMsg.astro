@@ -6,23 +6,21 @@ interface Props {
 const { msgs } = Astro.props;
 ---
 
-{
-	msgs.length > 0 && (
-		<div class="validate">
-			<p>
-				<strong>
-					<data value={msgs.length}>{msgs.length}個</data>のエラーがあります。
-				</strong>
-			</p>
+{msgs.length > 0 && (
+	<div class="validate">
+		<p>
+			<strong>
+				<data value={msgs.length}>{msgs.length}個</data>のエラーがあります。
+			</strong>
+		</p>
 
-			<ul>
-				{msgs.map((msg) => (
-					<li>{msg}</li>
-				))}
-			</ul>
-		</div>
-	)
-}
+		<ul>
+			{msgs.map((msg) => (
+				<li>{msg}</li>
+			))}
+		</ul>
+	</div>
+)}
 
 <style>
 	@layer component {
