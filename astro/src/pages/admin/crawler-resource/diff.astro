@@ -1,13 +1,13 @@
 ---
 import fs from 'node:fs';
-import { type Change as DiffChange, diffLines } from 'diff';
-import { type Options as PrettierOptions, format } from 'prettier';
-import { env } from '@w0s/env-value-type';
-import Layout from '@layouts/Admin.astro';
 import Label from '@components/+phrasing/Label.astro';
 import SubmitButton from '@components/+phrasing/SubmitButton.astro';
 import CrawlerDiff from '@components/admin/CrawlerDiff.astro';
 import CrawlerDiffLine from '@components/admin/CrawlerDiffLine.astro';
+import Layout from '@layouts/Admin.astro';
+import { env } from '@w0s/env-value-type';
+import { type Change as DiffChange, diffLines } from 'diff';
+import { format } from 'oxfmt';
 import type { StructuredData } from '../../../../@types/util.d.ts';
 
 export const prerender = false;
@@ -22,10 +22,6 @@ const requestParamDir = requestParams.get('dir') ?? undefined;
 const requestParamDiff = requestParams.getAll('diff[]');
 const requestParamFormat = Boolean(requestParams.get('format'));
 
-const PRETTIER_OPTIONS_HTML: PrettierOptions = {
-	parser: 'html',
-};
-
 const diffs: DiffChange[] = [];
 const fileList: string[] = [];
 
@@ -39,7 +35,7 @@ if (requestParamDir !== undefined) {
 			let file1String: string;
 			let file2String: string;
 			if (requestParamFormat) {
-				[file1String, file2String] = await Promise.all([format(file1.toString(), PRETTIER_OPTIONS_HTML), format(file2.toString(), PRETTIER_OPTIONS_HTML)]);
+				[{ code: file1String }, { code: file2String }] = await Promise.all([format('x.html', file1.toString()), format('x.html', file2.toString())]);
 			} else {
 				file1String = file1.toString();
 				file2String = file2.toString();
@@ -73,73 +69,70 @@ if (requestParamDir !== undefined) {
 ---
 
 <Layout astroFilePath={Astro.self.moduleId} structuredData={structuredData}>
-	{
-		diffs.length >= 1 && (
-			<CrawlerDiff>
-				<tbody>
-					{diffs.map((part) => (
-						<>
-							{!part.added && !part.removed && (
-								<CrawlerDiffLine>
-									<td />
-									{/* prettier-ignore */}
-									<td><pre><code>{part.value}</code></pre></td>
-								</CrawlerDiffLine>
-							)}
-							{part.added && !part.removed && (
-								<CrawlerDiffLine type="added">
-									<td>+</td>
-									{/* prettier-ignore */}
-									<td><pre><code>{part.value}</code></pre></td>
-								</CrawlerDiffLine>
-							)}
-							{!part.added && part.removed && (
-								<CrawlerDiffLine type="removed">
-									<td>-</td>
-									{/* prettier-ignore */}
-									<td><pre><code>{part.value}</code></pre></td>
-								</CrawlerDiffLine>
-							)}
-						</>
-					))}
-				</tbody>
-			</CrawlerDiff>
-		)
-	}
-	{
-		fileList.length >= 1 && (
-			<form>
-				<p>
-					<input type="hidden" name="dir" value={requestParamDir} />
-				</p>
-				<p>
-					<Label label="HTML 整形">
-						<input type="checkbox" name="format" value="1" checked={requestParamFormat} />
-					</Label>
-				</p>
-
-				<p>
-					<SubmitButton>比較</SubmitButton>
-				</p>
-
-				<ul>
-					{fileList.map((file) => (
-						<li>
-							<label>
-								<input type="checkbox" name="diff[]" value={file} checked={requestParamDiff.includes(file)} /> <code>{file}</code>
-							</label>
-							(<a href={`log?dir=${requestParamDir};file=${file}`}>ソースコード</a>)
-						</li>
-					))}
-				</ul>
-			</form>
-		)
-	}
-	{
-		fileList.length === 0 && (
+	{diffs.length >= 1 && (
+		<CrawlerDiff>
+			<tbody>
+				{diffs.map((part) => (
+					<>
+						{!part.added && !part.removed && (
+							<CrawlerDiffLine>
+								<td />
+								<td>
+									<pre><code>{part.value}</code></pre>
+								</td>
+							</CrawlerDiffLine>
+						)}
+						{part.added && !part.removed && (
+							<CrawlerDiffLine type="added">
+								<td>+</td>
+								<td>
+									<pre><code>{part.value}</code></pre>
+								</td>
+							</CrawlerDiffLine>
+						)}
+						{!part.added && part.removed && (
+							<CrawlerDiffLine type="removed">
+								<td>-</td>
+								<td>
+									<pre><code>{part.value}</code></pre>
+								</td>
+							</CrawlerDiffLine>
+						)}
+					</>
+				))}
+			</tbody>
+		</CrawlerDiff>
+	)}
+	{fileList.length >= 1 && (
+		<form>
 			<p>
-				<strong>データがありません。</strong>
+				<input type="hidden" name="dir" value={requestParamDir} />
 			</p>
-		)
-	}
+			<p>
+				<Label label="HTML 整形">
+					<input type="checkbox" name="format" value="1" checked={requestParamFormat} />
+				</Label>
+			</p>
+
+			<p>
+				<SubmitButton>比較</SubmitButton>
+			</p>
+
+			<ul>
+				{fileList.map((file) => (
+					<li>
+						<label>
+							<input type="checkbox" name="diff[]" value={file} checked={requestParamDiff.includes(file)} /> <code>{file}</code>
+						</label>
+						(<a href={`log?dir=${requestParamDir};file=${file}`}>ソースコード</a>)
+					</li>
+				))}
+			</ul>
+		</form>
+	)}
+	{fileList.length === 0 && (
+		<p>
+			<strong>データがありません。</strong>
+		</p>
+	)}
 </Layout>

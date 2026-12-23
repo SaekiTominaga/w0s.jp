@@ -1,5 +1,9 @@
 ---
-import Layout from '@layouts/Site.astro';
+import Anchor from '@components/+phrasing/Anchor.astro';
+import AnchorIcon from '@components/+phrasing/AnchorIcon.astro';
+import ImageAmazon from '@components/+phrasing/ImageAmazon.astro';
+import MyImage from '@components/+phrasing/MyImage.astro';
+import TickAndCross from '@components/+phrasing/TickAndCross.astro';
 import BookItem from '@components/BookItem.astro';
 import Embedded from '@components/Embedded.astro';
 import Grid from '@components/Grid.astro';
@@ -7,16 +11,12 @@ import GridItem from '@components/GridItem.astro';
 import ListDescription from '@components/ListDescription.astro';
 import Section from '@components/Section.astro';
 import Table from '@components/Table.astro';
-import Anchor from '@components/+phrasing/Anchor.astro';
-import AnchorIcon from '@components/+phrasing/AnchorIcon.astro';
-import MyImage from '@components/+phrasing/MyImage.astro';
-import ImageAmazon from '@components/+phrasing/ImageAmazon.astro';
-import TickAndCross from '@components/+phrasing/TickAndCross.astro';
-import image_info_profile from '@image/info_profile.jpg';
-import image_tamagawa1067_cover from '@image/tokyu/book/tamagawa1067_cover.jpg';
-import image_7700_cover from '@image/tokyu/book/7700_cover.jpg';
-import image_tetsupic749_cover from '@image/tokyu/book/tetsupic749_cover.jpg';
 import image_info_monimode3_cover from '@image/info_moni-mode3_cover.png';
+import image_info_profile from '@image/info_profile.jpg';
+import image_7700_cover from '@image/tokyu/book/7700_cover.jpg';
+import image_tamagawa1067_cover from '@image/tokyu/book/tamagawa1067_cover.jpg';
+import image_tetsupic749_cover from '@image/tokyu/book/tetsupic749_cover.jpg';
+import Layout from '@layouts/Site.astro';
 import type { StructuredData } from '../../@types/util.d.ts';
 
 const structuredData: StructuredData = {
@@ -38,7 +38,14 @@ const structuredData: StructuredData = {
 	<Section id="name">
 		<Fragment slot="heading">名前</Fragment>
 
-		<p><ruby>富永 冴樹<rp>（</rp><rt>とみなが さえき</rt><rp>）</rp></ruby> / トミー</p>
+		<p>
+			<ruby>
+				富永 冴樹<rp>（</rp>
+				<rt>とみなが さえき</rt>
+				<rp>）</rp>
+			</ruby>{' '}
+			/ トミー
+		</p>
 
 		<Embedded border={true}>
 			<MyImage image={image_info_profile} alt="正方形のアイコン画像: 下っぱスーツでテンパる坪内地丹の顔が描かれたデザインカプチーノ" width={120} height={120} slot="media" />
@@ -79,71 +86,171 @@ const structuredData: StructuredData = {
 			</thead>
 			<tbody>
 				<tr>
-					<th scope="row"><AnchorIcon fileName="mastodon.svg" /> Mastodon</th>
-					<th scope="row"><Anchor href="https://fedibird.com/@SaekiTominaga" icon={false}><code>@SaekiTominaga@fedibird.com</code></Anchor></th>
-					<td class="u-cell -center"><TickAndCross type="tick">活用</TickAndCross></td>
-					<td class="u-cell -center"><TickAndCross type="cross">不活用</TickAndCross></td>
-					<td class="u-cell -center"><TickAndCross type="cross">不活用</TickAndCross></td>
+					<th scope="row">
+						<AnchorIcon fileName="mastodon.svg" /> Mastodon
+					</th>
+					<th scope="row">
+						<Anchor href="https://fedibird.com/@SaekiTominaga" icon={false}>
+							<code>@SaekiTominaga@fedibird.com</code>
+						</Anchor>
+					</th>
+					<td class="u-cell -center">
+						<TickAndCross type="tick">活用</TickAndCross>
+					</td>
+					<td class="u-cell -center">
+						<TickAndCross type="cross">不活用</TickAndCross>
+					</td>
+					<td class="u-cell -center">
+						<TickAndCross type="cross">不活用</TickAndCross>
+					</td>
 				</tr>
 				<tr>
-					<th scope="row"><AnchorIcon fileName="bluesky.svg" /> Bluesky</th>
-					<th scope="row"><Anchor href="https://bsky.app/profile/w0s.jp" icon={false}><code>@w0s.jp</code></Anchor></th>
-					<td class="u-cell -center"><TickAndCross type="cross">不活用</TickAndCross></td>
-					<td class="u-cell -center"><TickAndCross type="tick">活用</TickAndCross></td>
-					<td class="u-cell -center"><TickAndCross type="tick">活用</TickAndCross></td>
+					<th scope="row">
+						<AnchorIcon fileName="bluesky.svg" /> Bluesky
+					</th>
+					<th scope="row">
+						<Anchor href="https://bsky.app/profile/w0s.jp" icon={false}>
+							<code>@w0s.jp</code>
+						</Anchor>
+					</th>
+					<td class="u-cell -center">
+						<TickAndCross type="cross">不活用</TickAndCross>
+					</td>
+					<td class="u-cell -center">
+						<TickAndCross type="tick">活用</TickAndCross>
+					</td>
+					<td class="u-cell -center">
+						<TickAndCross type="tick">活用</TickAndCross>
+					</td>
 				</tr>
 				<tr>
-					<th scope="row"><AnchorIcon fileName="instagram.png" /> Instagram</th>
-					<th scope="row"><Anchor href="https://www.instagram.com/saekitominaga/" icon={false}><code>@saekitominaga</code></Anchor></th>
-					<td class="u-cell -center"><TickAndCross type="cross">不活用</TickAndCross></td>
-					<td class="u-cell -center"><TickAndCross type="tick">活用</TickAndCross></td>
-					<td class="u-cell -center"><TickAndCross type="tick">活用</TickAndCross></td>
+					<th scope="row">
+						<AnchorIcon fileName="instagram.png" /> Instagram
+					</th>
+					<th scope="row">
+						<Anchor href="https://www.instagram.com/saekitominaga/" icon={false}>
+							<code>@saekitominaga</code>
+						</Anchor>
+					</th>
+					<td class="u-cell -center">
+						<TickAndCross type="cross">不活用</TickAndCross>
+					</td>
+					<td class="u-cell -center">
+						<TickAndCross type="tick">活用</TickAndCross>
+					</td>
+					<td class="u-cell -center">
+						<TickAndCross type="tick">活用</TickAndCross>
+					</td>
 				</tr>
 				<tr>
-					<th scope="row"><AnchorIcon fileName="youtube.svg" /> YouTube</th>
-					<th scope="row"><Anchor href="https://www.youtube.com/@SaekiTominaga" icon={false}><code>@SaekiTominaga</code></Anchor></th>
-					<td class="u-cell -center"><TickAndCross type="cross">不活用</TickAndCross></td>
-					<td class="u-cell -center"><TickAndCross type="tick">活用</TickAndCross></td>
-					<td class="u-cell -center"><TickAndCross type="tick">活用</TickAndCross></td>
+					<th scope="row">
+						<AnchorIcon fileName="youtube.svg" /> YouTube
+					</th>
+					<th scope="row">
+						<Anchor href="https://www.youtube.com/@SaekiTominaga" icon={false}>
+							<code>@SaekiTominaga</code>
+						</Anchor>
+					</th>
+					<td class="u-cell -center">
+						<TickAndCross type="cross">不活用</TickAndCross>
+					</td>
+					<td class="u-cell -center">
+						<TickAndCross type="tick">活用</TickAndCross>
+					</td>
+					<td class="u-cell -center">
+						<TickAndCross type="tick">活用</TickAndCross>
+					</td>
 				</tr>
 				<tr>
-					<th scope="row"><AnchorIcon fileName="x.png" /> X</th>
-					<th scope="row"><Anchor href="https://x.com/SaekiTominaga" icon={false}><code>@SaekiTominaga</code></Anchor></th>
-					<td class="u-cell -center"><TickAndCross type="cross">不活用</TickAndCross></td>
-					<td class="u-cell -center"><TickAndCross type="cross">不活用</TickAndCross></td>
-					<td class="u-cell -center"><TickAndCross type="cross">不活用</TickAndCross></td>
+					<th scope="row">
+						<AnchorIcon fileName="x.png" /> X
+					</th>
+					<th scope="row">
+						<Anchor href="https://x.com/SaekiTominaga" icon={false}>
+							<code>@SaekiTominaga</code>
+						</Anchor>
+					</th>
+					<td class="u-cell -center">
+						<TickAndCross type="cross">不活用</TickAndCross>
+					</td>
+					<td class="u-cell -center">
+						<TickAndCross type="cross">不活用</TickAndCross>
+					</td>
+					<td class="u-cell -center">
+						<TickAndCross type="cross">不活用</TickAndCross>
+					</td>
 				</tr>
 			</tbody>
 			<tbody>
 				<tr>
-					<th scope="row"><AnchorIcon fileName="github.svg" /> GitHub</th>
-					<th scope="row"><Anchor href="https://github.com/SaekiTominaga" icon={false}><code>@SaekiTominaga</code></Anchor></th>
-					<td class="u-cell -center"><TickAndCross type="tick">活用</TickAndCross></td>
+					<th scope="row">
+						<AnchorIcon fileName="github.svg" /> GitHub
+					</th>
+					<th scope="row">
+						<Anchor href="https://github.com/SaekiTominaga" icon={false}>
+							<code>@SaekiTominaga</code>
+						</Anchor>
+					</th>
+					<td class="u-cell -center">
+						<TickAndCross type="tick">活用</TickAndCross>
+					</td>
 					<td class="u-cell -center">―</td>
 					<td class="u-cell -center">―</td>
 				</tr>
 				<tr>
-					<th scope="row"><AnchorIcon fileName="npm.png" /> npm</th>
-					<th scope="row"><Anchor href="https://www.npmjs.com/~saekitominaga" icon={false}><code>~saekitominaga</code></Anchor></th>
-					<td class="u-cell -center"><TickAndCross type="tick">活用</TickAndCross></td>
+					<th scope="row">
+						<AnchorIcon fileName="npm.png" /> npm
+					</th>
+					<th scope="row">
+						<Anchor href="https://www.npmjs.com/~saekitominaga" icon={false}>
+							<code>~saekitominaga</code>
+						</Anchor>
+					</th>
+					<td class="u-cell -center">
+						<TickAndCross type="tick">活用</TickAndCross>
+					</td>
 					<td class="u-cell -center">―</td>
 					<td class="u-cell -center">―</td>
 				</tr>
 			</tbody>
 			<tbody>
 				<tr>
-					<th scope="row"><AnchorIcon fileName="amazon.png" /> Amazon</th>
-					<th scope="row"><Anchor href="https://www.amazon.co.jp/~/e/B07FBRDDJN" icon={false}><code>B07FBRDDJN</code></Anchor></th>
-					<td class="u-cell -center"><TickAndCross type="cross">未出版</TickAndCross></td>
-					<td class="u-cell -center"><TickAndCross type="tick">商業/個人</TickAndCross></td>
-					<td class="u-cell -center"><TickAndCross type="cross">未出版</TickAndCross></td>
+					<th scope="row">
+						<AnchorIcon fileName="amazon.png" /> Amazon
+					</th>
+					<th scope="row">
+						<Anchor href="https://www.amazon.co.jp/~/e/B07FBRDDJN" icon={false}>
+							<code>B07FBRDDJN</code>
+						</Anchor>
+					</th>
+					<td class="u-cell -center">
+						<TickAndCross type="cross">未出版</TickAndCross>
+					</td>
+					<td class="u-cell -center">
+						<TickAndCross type="tick">商業/個人</TickAndCross>
+					</td>
+					<td class="u-cell -center">
+						<TickAndCross type="cross">未出版</TickAndCross>
+					</td>
 				</tr>
 				<tr>
-					<th scope="row"><AnchorIcon fileName="booth.png" /> BOOTH</th>
-					<th scope="row"><Anchor href="https://w0s.booth.pm/" icon={false}><code>w0s.jp</code></Anchor></th>
-					<td class="u-cell -center"><TickAndCross type="cross">未出版</TickAndCross></td>
-					<td class="u-cell -center"><TickAndCross type="tick">商業/個人</TickAndCross></td>
-					<td class="u-cell -center"><TickAndCross type="cross">未出版</TickAndCross></td>
+					<th scope="row">
+						<AnchorIcon fileName="booth.png" /> BOOTH
+					</th>
+					<th scope="row">
+						<Anchor href="https://w0s.booth.pm/" icon={false}>
+							<code>w0s.jp</code>
+						</Anchor>
+					</th>
+					<td class="u-cell -center">
+						<TickAndCross type="cross">未出版</TickAndCross>
+					</td>
+					<td class="u-cell -center">
+						<TickAndCross type="tick">商業/個人</TickAndCross>
+					</td>
+					<td class="u-cell -center">
+						<TickAndCross type="cross">未出版</TickAndCross>
+					</td>
 				</tr>
 			</tbody>
 		</Table>

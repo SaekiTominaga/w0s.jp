@@ -29,24 +29,24 @@ const jsonLd = getStructuredDataJsonLd(structuredData, { site: import.meta.env.S
 	{structuredData.opensearch !== undefined && <link rel="search" href={structuredData.opensearch.path} type="application/opensearchdescription+xml" title={structuredData.opensearch.name} />}
 
 	<script src="/assets/script/w0s.mjs" type="module" is:inline></script>
-	{structuredData.moduleScripts?.map((fileName) => <script src={`/assets/script/${fileName}`} type="module" is:inline />)}
+	{structuredData.moduleScripts?.map((fileName) => (
+		<script src={`/assets/script/${fileName}`} type="module" is:inline />
+	))}
 	<script src="https://analytics.w0s.jp/matomo.js" async="" is:inline></script>
 	<script src="/assets/script/analytics.js" defer="" is:inline></script>
 
 	{jsonLd !== undefined && <script type="application/ld+json" set:html={JSON.stringify(jsonLd, undefined, '\t')} is:inline />}
 
 	{structuredData.description !== undefined && <meta name="description" content={structuredData.description} />}
-	{
-		(structuredData.type === undefined || structuredData.type !== 'website') && structuredData.image !== undefined && (
-			<>
-				<meta property="og:title" content={structuredData.title} />
-				<meta property="og:type" content={structuredData.type ?? 'article'} />
-				<meta property="og:image" content={structuredData.image instanceof URL ? structuredData.image.toString() : `${Astro.site}${structuredData.image.src.substring(1)}`} />
-				<meta property="og:url" content={`${Astro.site}${pagePath.substring(1)}`} />
-				<meta property="og:locale" content="ja_JP" />
-				<meta property="og:site_name" content="w0s.jp" />
-				{structuredData.description !== undefined && <meta property="og:description" content={structuredData.description} />}
-			</>
-		)
-	}
+	{(structuredData.type === undefined || structuredData.type !== 'website') && structuredData.image !== undefined && (
+		<>
+			<meta property="og:title" content={structuredData.title} />
+			<meta property="og:type" content={structuredData.type ?? 'article'} />
+			<meta property="og:image" content={structuredData.image instanceof URL ? structuredData.image.toString() : `${Astro.site}${structuredData.image.src.substring(1)}`} />
+			<meta property="og:url" content={`${Astro.site}${pagePath.substring(1)}`} />
+			<meta property="og:locale" content="ja_JP" />
+			<meta property="og:site_name" content="w0s.jp" />
+			{structuredData.description !== undefined && <meta property="og:description" content={structuredData.description} />}
+		</>
+	)}
 </head>

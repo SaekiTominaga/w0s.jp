@@ -1,18 +1,18 @@
 ---
-import GithubSlugger from 'github-slugger';
-import Layout from '@layouts/Tokyu.astro';
+import AnchorPhoto from '@components/+phrasing/AnchorPhoto.astro';
+import MyImage from '@components/+phrasing/MyImage.astro';
 import Embedded from '@components/Embedded.astro';
 import Grid from '@components/Grid.astro';
 import GridItem from '@components/GridItem.astro';
-import MyImage from '@components/+phrasing/MyImage.astro';
-import AnchorPhoto from '@components/+phrasing/AnchorPhoto.astro';
 import Section from '@components/Section.astro';
 import image_7200_OLR1 from '@image/tokyu/machine/usl/7200_OLR1.jpg';
 import image_7200_OLR2 from '@image/tokyu/machine/usl/7200_OLR2.jpg';
-import image_8500_sidelamp from '@image/tokyu/machine/usl/8500_side-lamp.jpg';
-import image_9000_sidelamp4 from '@image/tokyu/machine/usl/9000_side-lamp-4.jpg';
-import image_9000_sidelamp3 from '@image/tokyu/machine/usl/9000_side-lamp-3.jpg';
 import image_8000_bcl from '@image/tokyu/machine/usl/8000_bcl.jpg';
+import image_8500_sidelamp from '@image/tokyu/machine/usl/8500_side-lamp.jpg';
+import image_9000_sidelamp3 from '@image/tokyu/machine/usl/9000_side-lamp-3.jpg';
+import image_9000_sidelamp4 from '@image/tokyu/machine/usl/9000_side-lamp-4.jpg';
+import Layout from '@layouts/Tokyu.astro';
+import GithubSlugger from 'github-slugger';
 import type { StructuredData } from '../../../../@types/util.d.ts';
 
 const structuredData: StructuredData = {
@@ -78,7 +78,9 @@ const slugger = new GithubSlugger();
 						<Fragment slot="caption">デハ8591（20次車）山側</Fragment>
 					</Embedded>
 
-					<p>8000系で車体側面に設けられた<AnchorPhoto image={image_8000_bcl} title="デハ8408"><!-- 撮影日: 2005-08-10 -->BC不緩解灯</AnchorPhoto>は、8500系では床下設置となりました。以降、8090系を除くすべての新造・改造形式は、車体にBC不緩解灯を持ちません。</p>
+					<p>
+						8000系で車体側面に設けられた<AnchorPhoto image={image_8000_bcl} title="デハ8408"><!-- 撮影日: 2005-08-10 -->BC不緩解灯</AnchorPhoto>は、8500系では床下設置となりました。以降、8090系を除くすべての新造・改造形式は、車体にBC不緩解灯を持ちません。
+					</p>
 
 					<p>床下灯は3灯で、上から「不緩解」「保安動作」「不足」です。</p>
 				</Section>

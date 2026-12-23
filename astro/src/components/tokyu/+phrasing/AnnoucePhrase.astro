@@ -6,22 +6,16 @@ interface Props {
 const { type } = Astro.props;
 ---
 
-{
-	type !== 'cmsummary' && (
-		<>
-			{/* prettier-ignore */}
-			<span class:list={['announce-phrase', type !== undefined ? `-${type}` : undefined]}><slot /></span>
-		</>
-	)
-}
-{
-	type === 'cmsummary' && (
-		<>
-			{/* prettier-ignore */}
-			<b class:list={['announce-phrase', type !== undefined ? `-${type}` : undefined]}><slot /></b>
-		</>
-	)
-}
+{type !== 'cmsummary' && (
+	<span class:list={['announce-phrase', type !== undefined ? `-${type}` : undefined]}>
+		<slot />
+	</span>
+)}
+{type === 'cmsummary' && (
+	<b class:list={['announce-phrase', type !== undefined ? `-${type}` : undefined]}>
+		<slot />
+	</b>
+)}
 
 <style>
 	@layer component {

@@ -9,31 +9,29 @@ interface Props {
 const { heading, data, prefix, refPrefix } = Astro.props;
 ---
 
-{
-	data.size > 0 && (
-		<section class="footnote">
-			<h2 class="hdg">{heading}</h2>
+{data.size > 0 && (
+	<section class="footnote">
+		<h2 class="hdg">{heading}</h2>
 
-			<ul class="list">
-				{[...data].map(([no, html]) => (
-					<li>
-						<data value={no} class="no">
-							{no}.
-						</data>
-						<div id={`${prefix}${no}`} class="content">
-							<p>
-								<Fragment set:html={html} />
-								<a href={`#${refPrefix}${no}`} class="backref">
-									↩ 戻る
-								</a>
-							</p>
-						</div>
-					</li>
-				))}
-			</ul>
-		</section>
-	)
-}
+		<ul class="list">
+			{[...data].map(([no, html]) => (
+				<li>
+					<data value={no} class="no">
+						{no}.
+					</data>
+					<div id={`${prefix}${no}`} class="content">
+						<p>
+							<Fragment set:html={html} />
+							<a href={`#${refPrefix}${no}`} class="backref">
+								↩ 戻る
+							</a>
+						</p>
+					</div>
+				</li>
+			))}
+		</ul>
+	</section>
+)}
 
 <style>
 	@layer component {

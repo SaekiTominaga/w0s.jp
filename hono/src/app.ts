@@ -1,19 +1,19 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { Hono } from 'hono';
-import { compress } from 'hono/compress';
-import { HTTPException } from 'hono/http-exception';
 import { type HttpBindings, serve } from '@hono/node-server';
 import { serveStatic } from '@hono/node-server/serve-static';
 import { RESPONSE_ALREADY_SENT } from '@hono/node-server/utils/response';
-import type { Logger } from 'winston';
 import { env } from '@w0s/env-value-type';
 import { escape } from '@w0s/html-escape';
+import { Hono } from 'hono';
+import { compress } from 'hono/compress';
+import { HTTPException } from 'hono/http-exception';
+import type { Logger } from 'winston';
 // @ts-expect-error: ts(7016)
 import { handler as ssrHandler } from '../../astro/dist/server/entry.mjs';
-import { getLogger } from './logger.ts';
 import config from './config/hono.ts';
 import { searchApp } from './controller/search.ts';
+import { getLogger } from './logger.ts';
 import { basicAuth } from './util/auth.ts';
 import { csp as cspHeader, reportingEndpoints as reportingEndpointsHeader } from './util/httpHeader.ts';
 

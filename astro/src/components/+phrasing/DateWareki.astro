@@ -1,6 +1,6 @@
 ---
-import dayjs from 'dayjs';
 import Wareki from '@w0s/wareki';
+import dayjs from 'dayjs';
 
 interface Props {
 	value: string;
@@ -30,4 +30,8 @@ if (/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/v.test(value)) {
 }
 ---
 
-<time datetime={value} class:list={className}>{beforeWarekiDisplay}{warekiDisplay !== undefined && <small>({warekiDisplay})</small>}{afterWarekiDisplay}</time>
+<time datetime={value} class:list={className}>
+	{beforeWarekiDisplay}
+	{warekiDisplay !== undefined && <small>({warekiDisplay})</small>}
+	{afterWarekiDisplay}
+</time>

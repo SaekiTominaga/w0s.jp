@@ -1,23 +1,23 @@
 ---
-import { actions, isInputError } from 'astro:actions';
-import Layout from '@layouts/Site.astro';
+import FormCtrlInput from '@components/+phrasing/FormCtrlInput.astro';
+import FormCtrlTextarea from '@components/+phrasing/FormCtrlTextarea.astro';
+import FormLabelIcon from '@components/+phrasing/FormLabelIcon.astro';
+import Label from '@components/+phrasing/Label.astro';
+import SubmitButton from '@components/+phrasing/SubmitButton.astro';
 import DialogOverlay from '@components/DialogOverlay.astro';
-import FormGrid from '@components/FormGrid.astro';
 import FormButtons from '@components/FormButtons.astro';
-import FormInvalid from '@components/FormInvalid.astro';
+import FormGrid from '@components/FormGrid.astro';
 import FormGridGroup from '@components/FormGridGroup.astro';
+import FormInvalid from '@components/FormInvalid.astro';
 import FormValidateMsg from '@components/FormValidateMsg.astro';
 import ListTable from '@components/ListTable.astro';
 import Stack from '@components/Stack.astro';
 import Step from '@components/Step.astro';
 import StepItem from '@components/StepItem.astro';
 import TextareaPreview from '@components/TextareaPreview.astro';
-import FormCtrlInput from '@components/+phrasing/FormCtrlInput.astro';
-import FormCtrlTextarea from '@components/+phrasing/FormCtrlTextarea.astro';
-import FormLabelIcon from '@components/+phrasing/FormLabelIcon.astro';
-import Label from '@components/+phrasing/Label.astro';
-import SubmitButton from '@components/+phrasing/SubmitButton.astro';
+import Layout from '@layouts/Site.astro';
 import { response303, response400 } from '@util/httpResponse.ts';
+import { actions, isInputError } from 'astro:actions';
 import type { StructuredData } from '../../@types/util.d.ts';
 
 export const prerender = false;
@@ -68,17 +68,29 @@ if (actionResult !== undefined) {
 
 				<FormGrid>
 					<FormGridGroup>
-						<Fragment slot="legend"><label for="input-name">名前 <FormLabelIcon type="optional">任意</FormLabelIcon></label></Fragment>
+						<Fragment slot="legend">
+							<label for="input-name">
+								名前 <FormLabelIcon type="optional">任意</FormLabelIcon>
+							</label>
+						</Fragment>
 
 						<Fragment slot="contents">
-							<FormCtrlInput size="24em"><input name="yourname" value={requestFormdata?.get('yourname')?.toString()} id="input-name" /></FormCtrlInput>
+							<FormCtrlInput size="24em">
+								<input name="yourname" value={requestFormdata?.get('yourname')?.toString()} id="input-name" />
+							</FormCtrlInput>
 						</Fragment>
 					</FormGridGroup>
 					<FormGridGroup>
-						<Fragment slot="legend"><label for="input-email">Eメールアドレス <FormLabelIcon type="required">必須</FormLabelIcon></label></Fragment>
+						<Fragment slot="legend">
+							<label for="input-email">
+								Eメールアドレス <FormLabelIcon type="required">必須</FormLabelIcon>
+							</label>
+						</Fragment>
 
 						<Fragment slot="contents">
-							<FormCtrlInput size="24em"><input type="email" name="email" value={requestFormdata?.get('email')?.toString()} required="" autocomplete="email" id="input-email" class="js-convert-trim js-validation" aria-errormessage="input-validate-email" /></FormCtrlInput>
+							<FormCtrlInput size="24em">
+								<input type="email" name="email" value={requestFormdata?.get('email')?.toString()} required="" autocomplete="email" id="input-email" class="js-convert-trim js-validation" aria-errormessage="input-validate-email" />
+							</FormCtrlInput>
 						</Fragment>
 
 						<Fragment slot="validate">
@@ -86,7 +98,11 @@ if (actionResult !== undefined) {
 						</Fragment>
 					</FormGridGroup>
 					<FormGridGroup ctrlType="radio">
-						<Fragment slot="legend"><span id="label-reply">返信の有無 <FormLabelIcon type="required">必須</FormLabelIcon></span></Fragment>
+						<Fragment slot="legend">
+							<span id="label-reply">
+								返信の有無 <FormLabelIcon type="required">必須</FormLabelIcon>
+							</span>
+						</Fragment>
 
 						<Fragment slot="contents">
 							<div class="js-validation" role="radiogroup" id="input-reply-group" aria-labelledby="label-reply" aria-describedby="input-description-reply" aria-errormessage="input-validate-reply">
@@ -104,14 +120,22 @@ if (actionResult !== undefined) {
 						</Fragment>
 
 						<Fragment slot="note">
-							<p id="input-description-reply">おことわり: <q>必要</q>を選択された場合でも、スパム等の場合は返信しません。</p>
+							<p id="input-description-reply">
+								おことわり: <q>必要</q>を選択された場合でも、スパム等の場合は返信しません。
+							</p>
 						</Fragment>
 					</FormGridGroup>
 					<FormGridGroup>
-						<Fragment slot="legend"><label for="input-body">内容 <FormLabelIcon type="required">必須</FormLabelIcon></label></Fragment>
+						<Fragment slot="legend">
+							<label for="input-body">
+								内容 <FormLabelIcon type="required">必須</FormLabelIcon>
+							</label>
+						</Fragment>
 
 						<Fragment slot="contents">
-							<FormCtrlTextarea blockSize="10lh"><textarea name="body" required="" id="input-body" class="js-convert-trim js-validation" aria-errormessage="input-validate-body">{requestFormdata?.get('body')}</textarea></FormCtrlTextarea>
+							<FormCtrlTextarea blockSize="10lh">
+								<textarea name="body" required="" id="input-body" class="js-convert-trim js-validation" aria-errormessage="input-validate-body">{requestFormdata?.get('body')}</textarea>
+							</FormCtrlTextarea>
 						</Fragment>
 
 						<Fragment slot="validate">
@@ -127,25 +151,37 @@ if (actionResult !== undefined) {
 				<ListTable caption="入力内容確認">
 					<div>
 						<dt>名前</dt>
-						<dd><output for="input-name" class="js-confirm-output"></output></dd>
+						<dd>
+							<output for="input-name" class="js-confirm-output"></output>
+						</dd>
 					</div>
 					<div>
 						<dt>Eメールアドレス</dt>
-						<dd><output for="input-email" class="js-confirm-output"></output></dd>
+						<dd>
+							<output for="input-email" class="js-confirm-output"></output>
+						</dd>
 					</div>
 					<div>
 						<dt>返信の有無</dt>
-						<dd><output for="input-reply-group" class="js-confirm-output"></output></dd>
+						<dd>
+							<output for="input-reply-group" class="js-confirm-output"></output>
+						</dd>
 					</div>
 					<div>
 						<dt>内容</dt>
-						<dd><TextareaPreview><output for="input-body" class="js-confirm-output"></output></TextareaPreview></dd>
+						<dd>
+							<TextareaPreview>
+								<output for="input-body" class="js-confirm-output"></output>
+							</TextareaPreview>
+						</dd>
 					</div>
 				</ListTable>
 			</Stack>
 		</div>
 
-		<p><input type="hidden" name="time" value={Date.now()} /></p>
+		<p>
+			<input type="hidden" name="time" value={Date.now()} />
+		</p>
 
 		<FormButtons>
 			<p class="js-screen-input" hidden="">

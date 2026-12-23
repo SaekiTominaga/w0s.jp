@@ -1,11 +1,11 @@
 ---
-import IsbnVerify from '@w0s/isbn-verify';
 import { dateDisplay } from '@util/date.ts';
-import EmbeddedLink from './EmbeddedLink.astro';
-import EmbeddedSidebar from './EmbeddedSidebar.astro';
+import IsbnVerify from '@w0s/isbn-verify';
 import Anchor from './+phrasing/Anchor.astro';
 import ImageAmazon from './+phrasing/ImageAmazon.astro';
 import SelfLink from './+phrasing/SelfLink.astro';
+import EmbeddedLink from './EmbeddedLink.astro';
+import EmbeddedSidebar from './EmbeddedSidebar.astro';
 
 interface Props {
 	id: string;
@@ -31,58 +31,54 @@ if (isbn !== undefined && !new IsbnVerify(isbn, { strict: true }).isValid()) {
 <section class="library js-library" id={id}>
 	<header class="header">
 		{headingLevel === 3 && <h3 class="hdg">{title}</h3>}
-		<p class="self-link"><SelfLink id={id} /></p>
-		{
-			release !== undefined && (
-				<p class="release">
-					<time datetime={release}>{dateDisplay(release)}</time>発売
-				</p>
-			)
-		}
-		{
-			distribution !== undefined && (
-				<p class="release">
-					<time datetime={distribution}>{dateDisplay(distribution)}</time>配布
-				</p>
-			)
-		}
-		{
-			tags !== undefined && tags.length >= 1 && (
-				<div class="tags">
-					{tags.map((tag) => (
-						<button type="button" class="tag-button js-library-tag" disabled="">
-							{tag}
-						</button>
-					))}
-				</div>
-			)
-		}
-		{
-			isbn !== undefined && (
-				<p class="isbn">
-					{/* prettier-ignore */}
-					<span class="isbn-link">ISBN: <Anchor href={`https://ndlsearch.ndl.go.jp/search?cs=bib&f-isbn=${isbn}`}><data value={isbn}>{isbn}</data></Anchor></span>
-				</p>
-			)
-		}
+		<p class="self-link">
+			<SelfLink id={id} />
+		</p>
+		{release !== undefined && (
+			<p class="release">
+				<time datetime={release}>{dateDisplay(release)}</time>発売
+			</p>
+		)}
+		{distribution !== undefined && (
+			<p class="release">
+				<time datetime={distribution}>{dateDisplay(distribution)}</time>配布
+			</p>
+		)}
+		{tags !== undefined && tags.length >= 1 && (
+			<div class="tags">
+				{tags.map((tag) => (
+					<button type="button" class="tag-button js-library-tag" disabled="">
+						{tag}
+					</button>
+				))}
+			</div>
+		)}
+		{isbn !== undefined && (
+			<p class="isbn">
+				<span class="isbn-link">
+					ISBN:{' '}
+					<Anchor href={`https://ndlsearch.ndl.go.jp/search?cs=bib&f-isbn=${isbn}`}>
+						<data value={isbn}>{isbn}</data>
+					</Anchor>
+				</span>
+			</p>
+		)}
 	</header>
 	<div class="main">
 		{amazonAsin === undefined && <slot />}
-		{
-			amazonAsin !== undefined && (
-				<EmbeddedSidebar>
-					<EmbeddedLink href={`https://www.amazon.co.jp/dp/${amazonAsin}/ref=nosim?tag=w0s.jp-22`} title="Amazon 商品ページ" slot="embedded">
-						<Fragment slot="media">
-							{amazonImageId !== undefined && amazonImageWidth !== undefined && amazonImageHeight !== undefined && <ImageAmazon src={`https://m.media-amazon.com/images/I/${amazonImageId}._SL160_.jpg`} alt="表紙" width={amazonImageWidth} height={amazonImageHeight} />}
-							{(amazonImageId === undefined || amazonImageWidth === undefined || amazonImageHeight === undefined) && <img src="/assets/image/amazon-noimage.svg" alt={String('表紙画像なし')} width="113" height="160" />}
-							{/* TODO: Markuplint v5.7 以降で `require-accessible-name` エラーが発生するための暫定措置として `String()` を使用する */}
-						</Fragment>
-					</EmbeddedLink>
+		{amazonAsin !== undefined && (
+			<EmbeddedSidebar>
+				<EmbeddedLink href={`https://www.amazon.co.jp/dp/${amazonAsin}/ref=nosim?tag=w0s.jp-22`} title="Amazon 商品ページ" slot="embedded">
+					<Fragment slot="media">
+						{amazonImageId !== undefined && amazonImageWidth !== undefined && amazonImageHeight !== undefined && <ImageAmazon src={`https://m.media-amazon.com/images/I/${amazonImageId}._SL160_.jpg`} alt="表紙" width={amazonImageWidth} height={amazonImageHeight} />}
+						{(amazonImageId === undefined || amazonImageWidth === undefined || amazonImageHeight === undefined) && <img src="/assets/image/amazon-noimage.svg" alt={String('表紙画像なし')} width="113" height="160" />}
+						{/* TODO: Markuplint v5.7 以降で `require-accessible-name` エラーが発生するための暫定措置として `String()` を使用する */}
+					</Fragment>
+				</EmbeddedLink>
 
-					<slot slot="text" />
-				</EmbeddedSidebar>
-			)
-		}
+				<slot slot="text" />
+			</EmbeddedSidebar>
+		)}
 	</div>
 </section>
 

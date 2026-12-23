@@ -28,66 +28,56 @@ const pageDisplay = endPage !== undefined ? `pp.${startPage}–${endPage}` : `p.
 ---
 
 <span class="doc">
-	{
-		url !== undefined && (
-			<Anchor href={url}>
-				<span class="name">{name}</span>
-				{date !== undefined && (
-					<>
-						<span class="date">{date}</span>
-					</>
-				)}
-				{no !== undefined && (
-					<>
-						<span class="no">{noDisplay}</span>
-					</>
-				)}
-				<cite class="article">{article}</cite>
-				{authorsDisplay !== undefined && (
-					<>
-						<span class="author">{authorsDisplay}</span>
-					</>
-				)}
-				<span class="pages">{pageDisplay}</span>
-			</Anchor>
-		)
-	}
-	{
-		url === undefined && (
-			<>
-				<span class="name">{name}</span>
-				{date !== undefined && (
-					<>
-						<span class="date">{date}</span>
-					</>
-				)}
-				{no !== undefined && (
-					<>
-						<span class="no">{noDisplay}</span>
-					</>
-				)}
-				<cite class="article">{article}</cite>
-				{authorsDisplay !== undefined && (
-					<>
-						<span class="author">{authorsDisplay}</span>
-					</>
-				)}
-				<span class="pages">{pageDisplay}</span>
-			</>
-		)
-	}
+	{url !== undefined && (
+		<Anchor href={url}>
+			<span class="name">{name}</span>
+			{date !== undefined && (
+				<>
+					<span class="date">{date}</span>
+				</>
+			)}
+			{no !== undefined && (
+				<>
+					<span class="no">{noDisplay}</span>
+				</>
+			)}
+			<cite class="article">{article}</cite>
+			{authorsDisplay !== undefined && (
+				<>
+					<span class="author">{authorsDisplay}</span>
+				</>
+			)}
+			<span class="pages">{pageDisplay}</span>
+		</Anchor>
+	)}
+	{url === undefined && (
+		<>
+			<span class="name">{name}</span>
+			{date !== undefined && (
+				<>
+					<span class="date">{date}</span>
+				</>
+			)}
+			{no !== undefined && (
+				<>
+					<span class="no">{noDisplay}</span>
+				</>
+			)}
+			<cite class="article">{article}</cite>
+			{authorsDisplay !== undefined && (
+				<>
+					<span class="author">{authorsDisplay}</span>
+				</>
+			)}
+			<span class="pages">{pageDisplay}</span>
+		</>
+	)}
 </span>
 
 <style>
 	@layer component {
-		.doc {
-			--_space-width: 0.25em;
-		}
-
 		/* 記事タイトル */
 		.article {
-			margin-inline: calc(0px - var(--_space-width));
-
 			&::before {
 				content: '「';
 			}
@@ -99,8 +89,6 @@ const pageDisplay = endPage !== undefined ? `pp.${startPage}–${endPage}` : `p.
 
 		/* 記事の著者名 */
 		.author {
-			margin-inline: calc(0px - var(--_space-width));
-
 			&::before {
 				content: '（';
 			}

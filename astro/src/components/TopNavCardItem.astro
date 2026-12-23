@@ -10,13 +10,11 @@ const { linkHref, title, description } = Astro.props;
 
 <li class="box">
 	<a href={linkHref}>
-		{
-			Astro.slots.has('image') && (
-				<div class="image">
-					<slot name="image" />
-				</div>
-			)
-		}
+		{Astro.slots.has('image') && (
+			<div class="image">
+				<slot name="image" />
+			</div>
+		)}
 		<div class="title">{title}</div>
 		<p class="description">{description}</p>
 	</a>

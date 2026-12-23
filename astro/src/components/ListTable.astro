@@ -6,24 +6,20 @@ interface Props {
 const { caption } = Astro.props;
 ---
 
-{
-	caption === undefined && (
+{caption === undefined && (
+	<dl class="list">
+		<slot />
+	</dl>
+)}
+{caption !== undefined && (
+	<figure>
+		<figcaption class="caption">{caption}</figcaption>
+
 		<dl class="list">
 			<slot />
 		</dl>
-	)
-}
-{
-	caption !== undefined && (
-		<figure>
-			<figcaption class="caption">{caption}</figcaption>
-
-			<dl class="list">
-				<slot />
-			</dl>
-		</figure>
-	)
-}
+	</figure>
+)}
 
 <style>
 	@layer component {

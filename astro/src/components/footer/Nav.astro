@@ -7,20 +7,18 @@ const { pagePath } = Astro.props;
 ---
 
 <ul class="nav">
-	{
-		[
-			{ path: '/info', name: '制作者' },
-			{ path: '/privacy', name: 'プライバシーポリシー', rel: 'privacy-policy' },
-			{ path: '/technology', name: '当サイトの Web 技術' },
-			{ path: '/contact', name: '問い合わせ' },
-		].map(({ path, name, rel }) => (
-			<li>
-				<a href={path !== pagePath ? path : undefined} rel={path !== pagePath ? rel : undefined} aria-current={path === pagePath ? 'page' : undefined}>
-					{name}
-				</a>
-			</li>
-		))
-	}
+	{[
+		{ path: '/info', name: '制作者' },
+		{ path: '/privacy', name: 'プライバシーポリシー', rel: 'privacy-policy' },
+		{ path: '/technology', name: '当サイトの Web 技術' },
+		{ path: '/contact', name: '問い合わせ' },
+	].map(({ path, name, rel }) => (
+		<li>
+			<a href={path !== pagePath ? path : undefined} rel={path !== pagePath ? rel : undefined} aria-current={path === pagePath ? 'page' : undefined}>
+				{name}
+			</a>
+		</li>
+	))}
 </ul>
 
 <style>

@@ -20,15 +20,13 @@ const $tfoot = $root.querySelector('tfoot');
 
 <div id={id} class:list={['table-wrapper', { '-full': full }, { '-scroll': scroll }, { '-sticky-column': stickyColumn }, { '-font-small': font === 'small' }]}>
 	<table class="js-thead-sticky-table">
-		{
-			$caption !== null && (
-				<caption>
-					<div class="caption-inner">
-						<Fragment set:html={$caption?.innerHTML} />
-					</div>
-				</caption>
-			)
-		}
+		{$caption !== null && (
+			<caption>
+				<div class="caption-inner">
+					<Fragment set:html={$caption?.innerHTML} />
+				</div>
+			</caption>
+		)}
 		<Fragment set:html={$thead?.outerHTML} />
 		<Fragment set:html={$$tbody.map(($tbody) => $tbody.outerHTML).join('')} />
 		<Fragment set:html={$tfoot?.outerHTML} />

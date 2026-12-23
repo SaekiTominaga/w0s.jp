@@ -1,5 +1,7 @@
 ---
-import Layout from '@layouts/Madoka.astro';
+import Anchor from '@components/+phrasing/Anchor.astro';
+import Button from '@components/+phrasing/Button.astro';
+import MyImage from '@components/+phrasing/MyImage.astro';
 import Amazon from '@components/Amazon.astro';
 import Embedded from '@components/Embedded.astro';
 import Grid from '@components/Grid.astro';
@@ -9,24 +11,21 @@ import Note from '@components/Note.astro';
 import Section from '@components/Section.astro';
 import VideoDiff from '@components/VideoDiff.astro';
 import VideoDiffItem from '@components/VideoDiffItem.astro';
-import Anchor from '@components/+phrasing/Anchor.astro';
-import Button from '@components/+phrasing/Button.astro';
-import MyImage from '@components/+phrasing/MyImage.astro';
 import image_chapter1_000057_bd from '@image/madoka/video/shinpen_chapter1_00-00-57_bd.jpg';
-import image_chapter1_000135_tvtokyo from '@image/madoka/video/shinpen_chapter1_00-01-35_tvtokyo.jpg';
 import image_chapter1_000135_bd from '@image/madoka/video/shinpen_chapter1_00-01-35_bd.jpg';
+import image_chapter1_000135_tvtokyo from '@image/madoka/video/shinpen_chapter1_00-01-35_tvtokyo.jpg';
 import image_chapter1_000153_bd from '@image/madoka/video/shinpen_chapter1_00-01-53_bd.jpg';
-import image_chapter1_000316_tvtokyo from '@image/madoka/video/shinpen_chapter1_00-03-16_tvtokyo.jpg';
 import image_chapter1_000316_bd from '@image/madoka/video/shinpen_chapter1_00-03-16_bd.jpg';
-import image_chapter1_000336_tvtokyo from '@image/madoka/video/shinpen_chapter1_00-03-36_tvtokyo.jpg';
+import image_chapter1_000316_tvtokyo from '@image/madoka/video/shinpen_chapter1_00-03-16_tvtokyo.jpg';
 import image_chapter1_000336_bd from '@image/madoka/video/shinpen_chapter1_00-03-36_bd.jpg';
-import image_chapter1_000355_tvtokyo from '@image/madoka/video/shinpen_chapter1_00-03-55_tvtokyo.jpg';
+import image_chapter1_000336_tvtokyo from '@image/madoka/video/shinpen_chapter1_00-03-36_tvtokyo.jpg';
 import image_chapter1_000355_bd from '@image/madoka/video/shinpen_chapter1_00-03-55_bd.jpg';
+import image_chapter1_000355_tvtokyo from '@image/madoka/video/shinpen_chapter1_00-03-55_tvtokyo.jpg';
 import image_chapter2_000725_bd from '@image/madoka/video/shinpen_chapter2_00-07-25_bd.jpg';
 import image_chapter2_000733_bd from '@image/madoka/video/shinpen_chapter2_00-07-33_bd.jpg';
 import image_chapter3_000746_bd from '@image/madoka/video/shinpen_chapter3_00-07-46_bd.jpg';
-import image_chapter4_000913_zenpenbd from '@image/madoka/video/shinpen_chapter4_00-09-13_zenpenbd.jpg';
 import image_chapter4_000913_bd from '@image/madoka/video/shinpen_chapter4_00-09-13_bd.jpg';
+import image_chapter4_000913_zenpenbd from '@image/madoka/video/shinpen_chapter4_00-09-13_zenpenbd.jpg';
 import image_chapter4_001118_bd from '@image/madoka/video/shinpen_chapter4_00-11-18_bd.jpg';
 import image_chapter5_001342_bd from '@image/madoka/video/shinpen_chapter5_00-13-42_bd.jpg';
 import image_chapter6_001654_bd from '@image/madoka/video/shinpen_chapter6_00-16-54_bd.jpg';
@@ -63,15 +62,15 @@ import image_chapter18_010102_bd from '@image/madoka/video/shinpen_chapter18_01-
 import image_chapter20_010747_bd from '@image/madoka/video/shinpen_chapter20_01-07-47_bd.jpg';
 import image_chapter20_010810_bd from '@image/madoka/video/shinpen_chapter20_01-08-10_bd.jpg';
 import image_chapter20_010856_bd from '@image/madoka/video/shinpen_chapter20_01-08-56_bd.jpg';
-import image_chapter20_010951_tvcm5 from '@image/madoka/video/shinpen_chapter20_01-09-51_tvcm5.jpg';
 import image_chapter20_010951_bd from '@image/madoka/video/shinpen_chapter20_01-09-51_bd.jpg';
+import image_chapter20_010951_tvcm5 from '@image/madoka/video/shinpen_chapter20_01-09-51_tvcm5.jpg';
 import image_chapter20_011001_bd from '@image/madoka/video/shinpen_chapter20_01-10-01_bd.jpg';
 import image_chapter20_011047_bd from '@image/madoka/video/shinpen_chapter20_01-10-47_bd.jpg';
 import image_chapter20_011145_bd from '@image/madoka/video/shinpen_chapter20_01-11-45_bd.jpg';
 import image_chapter20_011208_bd from '@image/madoka/video/shinpen_chapter20_01-12-08_bd.jpg';
+import image_chapter21_011236_bd from '@image/madoka/video/shinpen_chapter21_01-12-36_bd.jpg';
 import image_chapter21_011239_bd from '@image/madoka/video/shinpen_chapter21_01-12-39_bd.jpg';
 import image_chapter21_011244_bd from '@image/madoka/video/shinpen_chapter21_01-12-44_bd.jpg';
-import image_chapter21_011236_bd from '@image/madoka/video/shinpen_chapter21_01-12-36_bd.jpg';
 import image_chapter21_011253_bd from '@image/madoka/video/shinpen_chapter21_01-12-53_bd.jpg';
 import image_chapter21_011258_bd from '@image/madoka/video/shinpen_chapter21_01-12-58_bd.jpg';
 import image_chapter21_011357_bd from '@image/madoka/video/shinpen_chapter21_01-13-57_bd.jpg';
@@ -84,8 +83,8 @@ import image_chapter21_011500_bd from '@image/madoka/video/shinpen_chapter21_01-
 import image_chapter21_011559_bd from '@image/madoka/video/shinpen_chapter21_01-15-59_bd.jpg';
 import image_chapter21_011707_bd from '@image/madoka/video/shinpen_chapter21_01-17-07_bd.jpg';
 import image_chapter21_011735_bd from '@image/madoka/video/shinpen_chapter21_01-17-35_bd.jpg';
-import image_chapter22_011826_tvcm4 from '@image/madoka/video/shinpen_chapter22_01-18-26_tvcm4.jpg';
 import image_chapter22_011826_bd from '@image/madoka/video/shinpen_chapter22_01-18-26_bd.jpg';
+import image_chapter22_011826_tvcm4 from '@image/madoka/video/shinpen_chapter22_01-18-26_tvcm4.jpg';
 import image_chapter22_011923_bd from '@image/madoka/video/shinpen_chapter22_01-19-23_bd.jpg';
 import image_chapter22_011930_bd from '@image/madoka/video/shinpen_chapter22_01-19-30_bd.jpg';
 import image_chapter22_011941_bd from '@image/madoka/video/shinpen_chapter22_01-19-41_bd.jpg';
@@ -106,8 +105,8 @@ import image_chapter24_012733_bd from '@image/madoka/video/shinpen_chapter24_01-
 import image_chapter24_012735_bd from '@image/madoka/video/shinpen_chapter24_01-27-35_bd.jpg';
 import image_chapter24_012744_bd from '@image/madoka/video/shinpen_chapter24_01-27-44_bd.jpg';
 import image_chapter24_012800_bd from '@image/madoka/video/shinpen_chapter24_01-28-00_bd.jpg';
-import image_chapter24_012910_tvcm4 from '@image/madoka/video/shinpen_chapter24_01-29-10_tvcm4.jpg';
 import image_chapter24_012910_bd from '@image/madoka/video/shinpen_chapter24_01-29-10_bd.jpg';
+import image_chapter24_012910_tvcm4 from '@image/madoka/video/shinpen_chapter24_01-29-10_tvcm4.jpg';
 import image_chapter24_012914_bd from '@image/madoka/video/shinpen_chapter24_01-29-14_bd.jpg';
 import image_chapter24_012934_bd from '@image/madoka/video/shinpen_chapter24_01-29-34_bd.jpg';
 import image_chapter24_012956_bd from '@image/madoka/video/shinpen_chapter24_01-29-56_bd.jpg';
@@ -121,8 +120,8 @@ import image_chapter25_013324_bd from '@image/madoka/video/shinpen_chapter25_01-
 import image_chapter26_013352_bd from '@image/madoka/video/shinpen_chapter26_01-33-52_bd.jpg';
 import image_chapter26_013512_bd from '@image/madoka/video/shinpen_chapter26_01-35-12_bd.jpg';
 import image_chapter26_013556_bd from '@image/madoka/video/shinpen_chapter26_01-35-56_bd.jpg';
-import image_chapter26_013754_bd from '@image/madoka/video/shinpen_chapter26_01-37-54_bd.jpg';
 import image_chapter26_013754_2_bd from '@image/madoka/video/shinpen_chapter26_01-37-54_2_bd.jpg';
+import image_chapter26_013754_bd from '@image/madoka/video/shinpen_chapter26_01-37-54_bd.jpg';
 import image_chapter26_013828_bd from '@image/madoka/video/shinpen_chapter26_01-38-28_bd.jpg';
 import image_chapter26_013918_bd from '@image/madoka/video/shinpen_chapter26_01-39-18_bd.jpg';
 import image_chapter26_013936_bd from '@image/madoka/video/shinpen_chapter26_01-39-36_bd.jpg';
@@ -156,6 +155,7 @@ import image_chapter28_015003_bd from '@image/madoka/video/shinpen_chapter28_01-
 import image_chapter29_015038_bd from '@image/madoka/video/shinpen_chapter29_01-50-38_bd.jpg';
 import image_chapter30_015529_bd from '@image/madoka/video/shinpen_chapter30_01-55-29_bd.jpg';
 import image_chapter30_015539_bd from '@image/madoka/video/shinpen_chapter30_01-55-39_bd.jpg';
+import Layout from '@layouts/Madoka.astro';
 import type { StructuredData } from '../../../../@types/util.d.ts';
 
 const structuredData: StructuredData = {
@@ -180,7 +180,8 @@ const structuredData: StructuredData = {
 <Layout astroFilePath={Astro.self.moduleId} structuredData={structuredData}>
 	<Amazon asin="B00I9YND9E" title="劇場版 魔法少女まどか☆マギカ[新編]叛逆の物語(通常版) [Blu-ray]" date="2014-04-02" imageId="617z%2BzYhJ3L" imageWidth={136} imageHeight={160} />
 
-	<Note>本文中の<q>テレビ東京特番</q>とは、公開直後の2013年11月4日にテレビ東京で放送された <Anchor href="https://www.tv-tokyo.co.jp/anime/madoka-magica/">2時間でわかる! 魔法少女まどか☆マギカ</Anchor>内で冒頭3分間が流されたものを指します。この番組は一部を修正のうえ、 Blu-ray 限定版にも収録されていますが、映像ソースは劇場で上映されたものと同一と思われます。</Note>
+	<Note>本文中の<q>テレビ東京特番</q>とは、公開直後の2013年11月4日にテレビ東京で放送された <Anchor href="https://www.tv-tokyo.co.jp/anime/madoka-magica/">2時間でわかる! 魔法少女まどか☆マギカ</Anchor>内で冒頭3分間が流されたものを指します。この番組は一部を修正のうえ、 Blu-ray
+		限定版にも収録されていますが、映像ソースは劇場で上映されたものと同一と思われます。</Note>
 
 	<Section id="chapter1">
 		<Fragment slot="heading">Chapter 1</Fragment>
@@ -300,7 +301,9 @@ const structuredData: StructuredData = {
 					</GridItem>
 				</Grid>
 
-				<p><Button class="js-button-media-same-play" aria-controls="video-chapter1-000420-tvtokyo video-chapter1-000420-bd">2つの動画を同時再生</Button></p>
+				<p>
+					<Button class="js-button-media-same-play" aria-controls="video-chapter1-000420-tvtokyo video-chapter1-000420-bd">2つの動画を同時再生</Button>
+				</p>
 			</VideoDiffItem>
 		</VideoDiff>
 	</Section>
@@ -443,7 +446,10 @@ const structuredData: StructuredData = {
 			<VideoDiffItem timeStart="00:18:02" timeEnd="00:18:24">
 				<p>モノレールの電柱の間隔が2倍ほどになり、結果として流れが上映版よりゆっくりに感じる。</p>
 
-				<p>モノレールの屋根でまどかとほむらが合流するシーン（後ろ姿の部分）の電柱の流れが逆向きに。上映版（奥から手前に）が正しく、パッケージ版（手前から奥に）が間違っている。なお、来場者特典フィルムはパッケージ版と同じ向きだった模様（<Anchor href="https://x.com/homuh0mu/status/486787749731528706">フィルムを入手された方の投稿</Anchor>）。</p>
+				<p>
+					モノレールの屋根でまどかとほむらが合流するシーン（後ろ姿の部分）の電柱の流れが逆向きに。上映版（奥から手前に）が正しく、パッケージ版（手前から奥に）が間違っている。なお、来場者特典フィルムはパッケージ版と同じ向きだった模様（
+					<Anchor href="https://x.com/homuh0mu/status/486787749731528706">フィルムを入手された方の投稿</Anchor>）。
+				</p>
 
 				<Grid column={3}>
 					<GridItem>
@@ -589,7 +595,9 @@ const structuredData: StructuredData = {
 
 		<VideoDiff>
 			<VideoDiffItem timeStart="00:28:47">
-				<p><q>私たちの戦いって…これでよかったんだっけ?</q>の静止画カット（8枚）の4枚目が円筒形の池がある公園に変更。なお上映版は通学路の小川のカットで、これは「<cite>叛逆の物語　プロダクションノート</cite>」の p.202 に掲載されている。</p>
+				<p>
+					<q>私たちの戦いって…これでよかったんだっけ?</q>の静止画カット（8枚）の4枚目が円筒形の池がある公園に変更。なお上映版は通学路の小川のカットで、これは「<cite>叛逆の物語　プロダクションノート</cite>」の p.202 に掲載されている。
+				</p>
 
 				<Grid column={3}>
 					<GridItem>
@@ -601,7 +609,9 @@ const structuredData: StructuredData = {
 				</Grid>
 			</VideoDiffItem>
 			<VideoDiffItem timeStart="00:29:28" timeEnd="00:29:54">
-				<p>屋上で弁当を食べるシーンの前半（<q>ほむらちゃんも から揚げどう?</q>より前）のみ、画面手前に柵が追加。</p>
+				<p>
+					屋上で弁当を食べるシーンの前半（<q>ほむらちゃんも から揚げどう?</q>より前）のみ、画面手前に柵が追加。
+				</p>
 
 				<Grid column={3}>
 					<GridItem>
@@ -632,7 +642,9 @@ const structuredData: StructuredData = {
 				</Grid>
 			</VideoDiffItem>
 			<VideoDiffItem timeStart="00:31:36" timeEnd="00:31:59">
-				<p>上映版では杏子が<q>ちょっとちょっと 何 あんた?――</q>と言って姿勢を変えるところから若干椅子から浮き上がっていたが、パッケージ版で修正。</p>
+				<p>
+					上映版では杏子が<q>ちょっとちょっと 何 あんた?――</q>と言って姿勢を変えるところから若干椅子から浮き上がっていたが、パッケージ版で修正。
+				</p>
 
 				<Grid column={3}>
 					<GridItem>
@@ -906,7 +918,9 @@ const structuredData: StructuredData = {
 
 		<VideoDiff>
 			<VideoDiffItem timeStart="01:07:45" timeEnd="01:08:20">
-				<p>ゲームセンターで「<cite>Dog Drug Reinforcement.</cite>」を踊る偽街の子供達はがに股でダンスをしていたが、内股に変更。</p>
+				<p>
+					ゲームセンターで「<cite>Dog Drug Reinforcement.</cite>」を踊る偽街の子供達はがに股でダンスをしていたが、内股に変更。
+				</p>
 
 				<Grid column={3}>
 					<GridItem>
@@ -1258,7 +1272,9 @@ const structuredData: StructuredData = {
 			<VideoDiffItem timeStart="01:22:19" timeEnd="01:23:19">
 				<p>ホムリリィ登場する一連のシーンで、ベッドの上にいるホムリリィのカット（複数）が流れる時間がそれぞれ長くなる。</p>
 
-				<p>ホムリリィの口元のリボンが上映版では1本、パッケージ版では3本に増加し、形状も中空タイプになっている。「<cite>叛逆の物語　プロダクションノート</cite>」付属の「<cite>劇団イヌカレー イメージノート2</cite>」の p.172 に両タイプの絵柄が掲載されている。</p>
+				<p>
+					ホムリリィの口元のリボンが上映版では1本、パッケージ版では3本に増加し、形状も中空タイプになっている。「<cite>叛逆の物語　プロダクションノート</cite>」付属の「<cite>劇団イヌカレー イメージノート2</cite>」の p.172 に両タイプの絵柄が掲載されている。
+				</p>
 
 				<Grid column={3}>
 					<GridItem>
@@ -1288,7 +1304,9 @@ const structuredData: StructuredData = {
 				</Grid>
 			</VideoDiffItem>
 			<VideoDiffItem timeStart="01:23:36">
-				<p><q>最後にお別れを言えなくて――ごめんね…</q>の部分で涙を流すトカゲの身体が紫色に変更。</p>
+				<p>
+					<q>最後にお別れを言えなくて――ごめんね…</q>の部分で涙を流すトカゲの身体が紫色に変更。
+				</p>
 
 				<Grid column={3}>
 					<GridItem>
@@ -2020,7 +2038,9 @@ const structuredData: StructuredData = {
 				</Grid>
 			</VideoDiffItem>
 			<VideoDiffItem timeStart="01:49:43">
-				<p>瓶に描かれた魔女文字 <span class="u-madoka-font-witch">GERTRUD WIE</span> が白色から黒色に変更。</p>
+				<p>
+					瓶に描かれた魔女文字 <span class="u-madoka-font-witch">GERTRUD WIE</span> が白色から黒色に変更。
+				</p>
 
 				<Grid column={3}>
 					<GridItem>
@@ -2044,7 +2064,9 @@ const structuredData: StructuredData = {
 				</Grid>
 			</VideoDiffItem>
 			<VideoDiffItem timeStart="01:49:48">
-				<p>丘の上の公園(?)にある、トカゲのオブジェの乗った案内標識に文字が描かれる（左向きは<q>Countory of Sweets</q>、右向きは<q>Good Morning</q>）。</p>
+				<p>
+					丘の上の公園(?)にある、トカゲのオブジェの乗った案内標識に文字が描かれる（左向きは<q>Countory of Sweets</q>、右向きは<q>Good Morning</q>）。
+				</p>
 
 				<p>なお、この直後の標識アップのカットでは上映版でも文字が描かれていた。</p>
 
@@ -2070,7 +2092,9 @@ const structuredData: StructuredData = {
 				</Grid>
 			</VideoDiffItem>
 			<VideoDiffItem timeStart="01:50:03">
-				<p>魔女文字が変更。上映版は <span class="u-madoka-font-witch">WER TRÄUMT?</span> 、パッケージ版は <span class="u-madoka-font-witch">WER HATGETRÄUMT?</span> 。また、文字がかすれたようなエフェクトが追加。</p>
+				<p>
+					魔女文字が変更。上映版は <span class="u-madoka-font-witch">WER TRÄUMT?</span> 、パッケージ版は <span class="u-madoka-font-witch">WER HATGETRÄUMT?</span> 。また、文字がかすれたようなエフェクトが追加。
+				</p>
 
 				<Grid column={3}>
 					<GridItem>
@@ -2140,23 +2164,31 @@ const structuredData: StructuredData = {
 		<Fragment slot="heading">参考文献</Fragment>
 
 		<ListLink>
-			<li><Anchor href="http://roadream1029.jugem.jp/?eid=237">田所リゲ介さんの比較一覧</Anchor></li>
+			<li>
+				<Anchor href="http://roadream1029.jugem.jp/?eid=237">田所リゲ介さんの比較一覧</Anchor>
+			</li>
 			<li>
 				<Anchor href="https://x.com/homuh0mu/status/453200083345891328">haya（@homuh0mu）さんの比較一覧</Anchor>
 				<ul>
-					<li><Anchor href="http://madohomu.in/hangyaku_fix_20140408.pdf" type="application/pdf">hangyaku_fix_20140408</Anchor></li>
+					<li>
+						<Anchor href="http://madohomu.in/hangyaku_fix_20140408.pdf" type="application/pdf">hangyaku_fix_20140408</Anchor>
+					</li>
 				</ul>
 			</li>
 			<li>
 				<Anchor href="https://x.com/1hatahata/status/455680208704512002">はたはたさん（@1hatahata）の比較一覧</Anchor>
 				<ul>
-					<li><Anchor href="https://drive.google.com/file/d/0B-YK4A_Ff9CXbG1XXzRHU015aWM/view">叛逆の物語 修正点リストアップ表</Anchor></li>
+					<li>
+						<Anchor href="https://drive.google.com/file/d/0B-YK4A_Ff9CXbG1XXzRHU015aWM/view">叛逆の物語 修正点リストアップ表</Anchor>
+					</li>
 				</ul>
 			</li>
 			<li>
 				<Anchor href="https://x.com/arz2521/status/589931486096195584">あらざ（@arz2521）さんの比較一覧</Anchor>
 				<ul>
-					<li><Anchor href="https://drive.google.com/file/d/0B56GfFxtE6mRNHpHeFc4dFU5Z2s/view">叛逆修正（arz2521）</Anchor></li>
+					<li>
+						<Anchor href="https://drive.google.com/file/d/0B56GfFxtE6mRNHpHeFc4dFU5Z2s/view">叛逆修正（arz2521）</Anchor>
+					</li>
 				</ul>
 			</li>
 		</ListLink>

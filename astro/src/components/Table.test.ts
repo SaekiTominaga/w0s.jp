@@ -96,7 +96,7 @@ describe('element', () => {
 		const $$tbody = $root.querySelectorAll('tbody');
 		const $tfoot = $root.querySelector('tfoot');
 
-		expect($caption?.innerHTML.trim()).match(/<div class="caption-inner astro-[a-z0-9]+">\n\t+caption\n\t+<\/div>/u);
+		expect($caption?.innerHTML.trim()).match(/<div class="caption-inner astro-[a-z0-9]+">caption<\/div>/u);
 		expect($thead).not.toBeNull();
 		expect($$tbody.length).toBe(2);
 		expect($tfoot).not.toBeNull();

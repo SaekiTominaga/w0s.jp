@@ -9,21 +9,19 @@ interface Props {
 const { data, direction } = Astro.props;
 ---
 
-{
-	data !== undefined && data.length >= 2 && (
-		<section class:list={['toc', direction !== undefined ? `-${direction}` : undefined]}>
-			<h2>目次</h2>
+{data !== undefined && data.length >= 2 && (
+	<section class:list={['toc', direction !== undefined ? `-${direction}` : undefined]}>
+		<h2>目次</h2>
 
-			<ul class="list">
-				{data.map(({ id, headingHtml }) => (
-					<li>
-						<a href={`#${encodeURIComponent(id)}`} set:html={headingHtml} />
-					</li>
-				))}
-			</ul>
-		</section>
-	)
-}
+		<ul class="list">
+			{data.map(({ id, headingHtml }) => (
+				<li>
+					<a href={`#${encodeURIComponent(id)}`} set:html={headingHtml} />
+				</li>
+			))}
+		</ul>
+	</section>
+)}
 
 <style>
 	@layer component {

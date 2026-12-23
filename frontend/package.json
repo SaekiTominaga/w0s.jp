@@ -10,10 +10,10 @@
 		"dev:js": "rollup -c -w --environment build:development",
 		"prebuild": "rimraf .dist",
 		"build": "pnpm run /^build:.*/",
-		"build:static": "node build/src/static.ts -s static -d .dist --svgoConfig svgo.config.js",
 		"build:css": "postcss \"css/*.css\" --base css -d .dist/assets/style",
 		"build:js": "rollup -c --environment build:production",
-		"postbuild": "prettier --config ../.prettierrc.mjs -w \".dist/**/*.{css,json}\" && brotli-cli compress -g \".dist/**/*.{css,js,mjs,json,svg}\" .dist/favicon.ico -m text",
+		"build:static": "node build/src/static.ts -s static -d .dist --svgoConfig svgo.config.js",
+		"postbuild": "cd .dist && oxfmt --no-ignore && brotli-cli compress -g \"**/*.{css,js,mjs,json,svg}\" favicon.ico -m text",
 		"test": "node --experimental-test-coverage --test \"javascript/src/**/*.test.ts\""
 	},
 	"dependencies": {
@@ -49,7 +49,6 @@
 		"postcss-import": "=17.0.1",
 		"postcss-nesting": "=14.0.3",
 		"rollup": "=4.71.1",
-		"rollup-plugin-prettier": "=4.2.0",
 		"slash": "=5.1.0",
 		"svgo": "=4.1.0",
 		"tslib": "=2.9.1"
