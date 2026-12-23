@@ -3,22 +3,22 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
-		"dev": "tsx --watch --env-file=../.env.development --tsconfig tsconfig.json src/app.ts",
+		"stg": "tsx --watch --env-file=../.env.development --env-file=../.env.node-staging --tsconfig tsconfig.json src/app.ts",
 		"prebuild": "rimraf dist tsconfig.tsbuildinfo",
 		"build": "tsc",
-		"test": "node --experimental-test-coverage --env-file=../.env.development --env-file=../.env.test --test \"src/**/*.test.ts\""
+		"test": "node --experimental-test-coverage --env-file=../.env.development --env-file=../.env.node-test --test \"src/**/*.test.ts\""
 	},
 	"dependencies": {
-		"@hono/node-server": "=2.1.11",
+		"@hono/node-server": "=2.1.12",
 		"@w0s/env-value-type": "=2.0.2",
 		"@w0s/html-escape": "=5.0.2",
 		"hono": "=4.13.18",
-		"nodemailer": "=10.6.2",
+		"nodemailer": "=10.6.7",
 		"winston": "=3.19.0",
 		"winston-transport": "=4.9.0"
 	},
 	"devDependencies": {
-		"tsx": "=4.23.15"
+		"tsx": "=4.23.16"
 	},
 	"packageManager": "pnpm@12.16.1"
 }

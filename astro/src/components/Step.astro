@@ -7,8 +7,10 @@
 		.step {
 			display: block flex;
 			flex-wrap: wrap;
-			contain: content;
-			line-height: var(--line-height-narrow);
+
+			@supports not (border-shape: none) {
+				gap: 0.25em;
+			}
 
 			& + :global(*) {
 				margin-block-start: calc(var(--stack-margin-base) * 3);

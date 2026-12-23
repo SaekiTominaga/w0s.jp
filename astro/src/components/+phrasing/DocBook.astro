@@ -6,7 +6,7 @@ interface Props {
 	authors: string[]; // 著者、出版社
 	year: number; // 発行年
 	article?: string | string[]; // 記事タイトル
-	pages: number[]; // ページ数
+	pages?: number[]; // ページ数
 	url?: string; // Web ページの URL
 	linkScope?: 'name' | 'page'; // リンクの対象範囲（図書全体 or 当該ページのみ）省略時は図書全体
 	lang?: string;
@@ -21,8 +21,13 @@ if (article !== undefined) {
 	articleDisplay = typeof article === 'string' ? article : article.join(' – ');
 }
 
-const [startPage, endPage] = pages;
-const pageDisplay = endPage !== undefined ? `pp.${startPage}–${endPage}` : `p.${startPage}`;
+const [startPage, endPage] = pages ?? [];
+let pageDisplay: string | undefined;
+if (startPage !== undefined && endPage !== undefined) {
+	pageDisplay = `pp.${startPage}–${endPage}`;
+} else if (startPage !== undefined) {
+	pageDisplay = `p.${startPage}`;
+}
 ---
 
 <span class="doc">
@@ -66,7 +71,7 @@ const pageDisplay = endPage !== undefined ? `pp.${startPage}–${endPage}` : `p.
 						<span class="article" lang={lang}>{articleDisplay}</span>
 					</>
 				)}
-				<span class="pages">{pageDisplay}</span>
+				{pageDisplay !== undefined && <span class="pages">{pageDisplay}</span>}
 			</Anchor>
 		)
 	}
@@ -87,7 +92,7 @@ const pageDisplay = endPage !== undefined ? `pp.${startPage}–${endPage}` : `p.
 						<span class="article" lang={lang}>{articleDisplay}</span>
 					</>
 				)}
-				<span class="pages">{pageDisplay}</span>
+				{pageDisplay !== undefined && <span class="pages">{pageDisplay}</span>}
 			</>
 		)
 	}
