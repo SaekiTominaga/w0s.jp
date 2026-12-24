@@ -38,12 +38,13 @@ const { label, current, hidden, jsClass } = Astro.props;
 			&:not([hidden]) {
 				display: block grid;
 				place-content: center;
+			}
 
-				&:not(&:not([hidden]) ~ li) {
-					@supports (border-shape: none) {
-						margin-inline-start: unset;
-						border-shape: shape(from top left, hline to calc(100% - var(--_arrow-size)), line to right center, line to calc(100% - var(--_arrow-size)) bottom, hline to left, close);
-					}
+			/* 先頭のリスト（非表示の場合を除く）は左辺を垂直にする */
+			&:nth-child(1 of .item:not([hidden])) {
+				@supports (border-shape: none) {
+					margin-inline-start: unset;
+					border-shape: shape(from top left, hline to calc(100% - var(--_arrow-size)), line to right center, line to calc(100% - var(--_arrow-size)) bottom, hline to left, close);
 				}
 			}
 
