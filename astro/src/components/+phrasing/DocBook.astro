@@ -9,24 +9,18 @@ interface Props {
 	pages?: number[]; // ページ数
 	url?: string; // Web ページの URL
 	linkScope?: 'name' | 'page'; // リンクの対象範囲（図書全体 or 当該ページのみ）省略時は図書全体
-	lang?: string;
 }
 
-const { name, authors, year, article, pages, url, linkScope = 'name', lang } = Astro.props;
+const { name, authors, year, article, pages, url, linkScope = 'name' } = Astro.props;
 
 const authorsDisplay = authors.join('、');
 
-let articleDisplay: string | undefined;
-if (article !== undefined) {
-	articleDisplay = typeof article === 'string' ? article : article.join(' – ');
-}
+const articleDisplay = typeof article === 'object' ? article.join(' – ') : article;
 
-const [startPage, endPage] = pages ?? [];
 let pageDisplay: string | undefined;
-if (startPage !== undefined && endPage !== undefined) {
-	pageDisplay = `pp.${startPage}–${endPage}`;
-} else if (startPage !== undefined) {
-	pageDisplay = `p.${startPage}`;
+if (pages !== undefined) {
+	const [startPage, endPage] = pages;
+	pageDisplay = endPage !== undefined ? `pp.${startPage}–${endPage}` : `p.${startPage}`;
 }
 ---
 
@@ -34,123 +28,54 @@ if (startPage !== undefined && endPage !== undefined) {
 	{url !== undefined && linkScope === 'name' && (
 		<>
 			<Anchor href={url}>
-				<cite class="name" lang={lang}>
-					{name}
-				</cite>
-				<span class="meta">
-					<span class="author" lang={lang}>
-						{authorsDisplay}
-					</span>
+				<span class="name">
+					『<cite>{name}</cite>』
+				</span>
+				<>
+					（<span class="author">{authorsDisplay}</span>
+					{'　'}
 					<time datetime={String(year)} class="date">
 						{year}年
 					</time>
-				</span>
+					）
+				</>
 			</Anchor>
-			{article !== undefined && (
-				<span class="article" lang={lang}>
-					{articleDisplay}
-				</span>
-			)}
+			{article !== undefined && <span class="article">「{articleDisplay}」</span>}
 			<span class="pages">{pageDisplay}</span>
 		</>
 	)}
 	{url !== undefined && linkScope === 'page' && (
 		<Anchor href={url}>
-			<cite class="name" lang={lang}>
-				{name}
-			</cite>
-			<span class="meta">
-				<span class="author" lang={lang}>
-					{authorsDisplay}
-				</span>
+			<span class="name">
+				『<cite>{name}</cite>』
+			</span>
+			<>
+				（<span class="author">{authorsDisplay}</span>
+				{'　'}
 				<time datetime={String(year)} class="date">
 					{year}年
 				</time>
-			</span>
-			{article !== undefined && (
-				<span class="article" lang={lang}>
-					{articleDisplay}
-				</span>
-			)}
+				）
+			</>
+			{article !== undefined && <span class="article">「{articleDisplay}」</span>}
 			{pageDisplay !== undefined && <span class="pages">{pageDisplay}</span>}
 		</Anchor>
 	)}
 	{url === undefined && (
 		<>
-			<cite class="name" lang={lang}>
-				{name}
-			</cite>
-			<span class="meta">
-				<span class="author" lang={lang}>
-					{authorsDisplay}
-				</span>
+			<span class="name">
+				『<cite>{name}</cite>』
+			</span>
+			<>
+				（<span class="author">{authorsDisplay}</span>
+				{'　'}
 				<time datetime={String(year)} class="date">
 					{year}年
 				</time>
-			</span>
-			{article !== undefined && (
-				<span class="article" lang={lang}>
-					{articleDisplay}
-				</span>
-			)}
+				）
+			</>
+			{article !== undefined && <span class="article">「{articleDisplay}」</span>}
 			{pageDisplay !== undefined && <span class="pages">{pageDisplay}</span>}
 		</>
 	)}
 </span>
-
-<style>
-	@layer component {
-		/* 図書名 */
-		.name {
-			font-style: normal;
-
-			&::before {
-				content: '『';
-			}
-
-			&::after {
-				content: '』';
-			}
-		}
-
-		/* 本の発行年、著者名などのメタ情報 */
-		.meta {
-			&::before {
-				content: '（';
-			}
-
-			&::after {
-				content: '）';
-			}
-		}
-
-		.author {
-			/* 全角スペース相当の間隔を開ける */
-			&:not(:last-child) {
-				&::after {
-					content: '\3000';
-				}
-			}
-		}
-
-		.date {
-			/* 全角スペース相当の間隔を開ける */
-			&:not(:last-child) {
-				&::after {
-					content: '\3000';
-				}
-			}
-		}
-
-		/* 記事タイトル */
-		.article {
-			&::before {
-				content: '「';
-			}
-
-			&::after {
-				content: '」';
-			}
-		}
-	}
-</style>
