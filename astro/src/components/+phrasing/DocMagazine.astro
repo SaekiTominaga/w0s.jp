@@ -18,10 +18,7 @@ if (no !== undefined) {
 	noDisplay = `No.${typeof no === 'number' ? String(no) : no.join('・')}`;
 }
 
-let authorsDisplay: string | undefined;
-if (authors !== undefined) {
-	authorsDisplay = authors.join('、');
-}
+const authorsDisplay = authors?.join('、');
 
 const [startPage, endPage] = pages;
 const pageDisplay = endPage !== undefined ? `pp.${startPage}–${endPage}` : `p.${startPage}`;
@@ -33,20 +30,20 @@ const pageDisplay = endPage !== undefined ? `pp.${startPage}–${endPage}` : `p.
 			<span class="name">{name}</span>
 			{date !== undefined && (
 				<>
+					{' '}
 					<span class="date">{date}</span>
 				</>
 			)}
 			{no !== undefined && (
 				<>
+					{' '}
 					<span class="no">{noDisplay}</span>
 				</>
 			)}
-			<cite class="article">{article}</cite>
-			{authorsDisplay !== undefined && (
-				<>
-					<span class="author">{authorsDisplay}</span>
-				</>
-			)}
+			<span class="article">
+				「<cite>{article}</cite>」
+			</span>
+			{authorsDisplay !== undefined && <span class="author">（{authorsDisplay}）</span>}
 			<span class="pages">{pageDisplay}</span>
 		</Anchor>
 	)}
@@ -55,47 +52,21 @@ const pageDisplay = endPage !== undefined ? `pp.${startPage}–${endPage}` : `p.
 			<span class="name">{name}</span>
 			{date !== undefined && (
 				<>
+					{' '}
 					<span class="date">{date}</span>
 				</>
 			)}
 			{no !== undefined && (
 				<>
+					{' '}
 					<span class="no">{noDisplay}</span>
 				</>
 			)}
-			<cite class="article">{article}</cite>
-			{authorsDisplay !== undefined && (
-				<>
-					<span class="author">{authorsDisplay}</span>
-				</>
-			)}
+			<span class="article">
+				「<cite>{article}</cite>」
+			</span>
+			{authorsDisplay !== undefined && <span class="author">（{authorsDisplay}）</span>}
 			<span class="pages">{pageDisplay}</span>
 		</>
 	)}
 </span>
-
-<style>
-	@layer component {
-		/* 記事タイトル */
-		.article {
-			&::before {
-				content: '「';
-			}
-
-			&::after {
-				content: '」';
-			}
-		}
-
-		/* 記事の著者名 */
-		.author {
-			&::before {
-				content: '（';
-			}
-
-			&::after {
-				content: '）';
-			}
-		}
-	}
-</style>

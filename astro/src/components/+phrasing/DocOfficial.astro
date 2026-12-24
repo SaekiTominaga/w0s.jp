@@ -50,16 +50,24 @@ switch (possess) {
 ---
 
 <span class="doc">
-	<b class="government">{government}文書</b>
+	<b class="government">【{government}文書】</b>
 	<Anchor href={url}>
 		<span class="company">{company}</span>
 		{no !== undefined && (
 			<>
+				{'　'}
 				<span class="no">{no}</span>
 			</>
 		)}
-		<DateWareki value={dateStr} class="date" />
-		{title !== undefined && <cite class="article">{title}</cite>}
+		<>
+			{'　'}
+			<DateWareki value={dateStr} class="date" />
+		</>
+		{title !== undefined && (
+			<span class="article">
+				「<cite>{title}</cite>」
+			</span>
+		)}
 	</Anchor>
 </span>
 
@@ -67,39 +75,7 @@ switch (possess) {
 	@layer component {
 		/* 行政機関名（鉄道省、運輸省……） */
 		.government {
-			all: unset;
-
-			&::before {
-				content: '【';
-			}
-
-			&::after {
-				content: '】';
-			}
-		}
-
-		/* 全角スペース相当の間隔を開ける */
-		.no {
-			&::before {
-				content: '\3000';
-			}
-		}
-
-		.date {
-			&::before {
-				content: '\3000';
-			}
-		}
-
-		/* 記事タイトル */
-		.article {
-			&::before {
-				content: '「';
-			}
-
-			&::after {
-				content: '」';
-			}
+			font-weight: unset;
 		}
 	}
 </style>
