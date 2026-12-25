@@ -5,7 +5,7 @@ import type { HTMLElement } from 'node-html-parser';
  *
  * @param $root - Root element
  */
-export const adjustLinkStylesheetPosition = ($root: HTMLElement) => {
+export const adjustLinkStylesheetPosition = ($root: HTMLElement): void => {
 	const $$linkStylesheets = $root.querySelectorAll('head > link[rel~="stylesheet"]');
 
 	const $$rest = $$linkStylesheets.slice(1); // 2番目以降のスタイルシート要素

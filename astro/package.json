@@ -8,7 +8,7 @@
 		"build": "astro build && pnpm run /^build:.*/",
 		"build:feed": "node build/feed.ts -t ../template/xml -o dist/client",
 		"build:sitemap": "node build/sitemap.ts -t ../template/xml/sitemap.ejs -o dist/client --ignore 4** --ignore 5** --ignore admin",
-		"postbuild": "cd dist/client && oxfmt --no-ignore && brotli-cli compress -g \"*.{html,atom}\" -g \"assets/astro/*.css\" -m text",
+		"postbuild": "cd dist/client && oxfmt --no-ignore assets/astro && brotli-cli compress -g \"**/*.{html,atom}\" -g \"assets/astro/*.css\" -m text",
 		"pretest": "astro sync",
 		"test": "pnpm run /^test:.*/",
 		"test:node": "node --experimental-test-coverage --test \"build/**/*.test.ts\" \"src/+util/*.test.ts\" \"src/middleware/*.test.ts\"",
