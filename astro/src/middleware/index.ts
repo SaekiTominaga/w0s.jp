@@ -32,7 +32,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
 	/* `<Image>` で自動的に設定される属性を回避するため <MyImage> でデフォルト属性を設定しているためそれらを削除 <https://docs.astro.build/en/reference/modules/astro-assets/#image-> */
 	removeImageDefaultAttribute($root);
 
-	const { code, errors } = await format('x.html', $root.innerHTML, {
+	const { code, errors } = await format('x.xhtml' /* DOCTYPE の小文字変換を避けるために XHTML として扱う */, $root.innerHTML, {
 		printWidth: 320,
 		useTabs: true,
 	});
@@ -45,7 +45,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
 		headers.set('Content-Type', `${contentType}; charset=utf-8`);
 	}
 
-	return new Response(code.replace(/^<!doctype html>/u, '<!DOCTYPE html>'), {
+	return new Response(code, {
 		status: status,
 		statusText: statusText,
 		headers: headers,
