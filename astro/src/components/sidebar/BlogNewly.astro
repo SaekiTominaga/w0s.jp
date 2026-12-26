@@ -1,0 +1,101 @@
+---
+import LinkBlockArrow from '@components/+phrasing/LinkBlockArrow.astro';
+
+interface Props {
+	id: string;
+	heading: string;
+}
+
+const { id, heading } = Astro.props;
+---
+
+<aside class="blog-newly" hidden="" aria-labelledby={id}>
+	<h2 class="heading" id={id}>
+		{heading}
+	</h2>
+
+	<ul class="links">
+		<template id="sidebar-blog-newly-template">
+			<li>
+				<LinkBlockArrow href=""></LinkBlockArrow>
+			</li>
+		</template>
+	</ul>
+</aside>
+
+<style>
+	@layer component {
+		.blog-newly {
+			--_border-width: 1px;
+
+			&:not([hidden]) {
+				display: block grid;
+				grid-template:
+					'.       heading .      ' 1fr
+					'hleft   heading hright ' 1fr
+					'content content content' auto / calc(var(--_border-width) + 0.5em) auto minmax(calc(var(--_border-width) + 0.5em), 1fr);
+			}
+
+			&::before,
+			&::after {
+				border-block-start: var(--_border-width) solid var(--border-color-dark);
+				content: '';
+			}
+
+			&::before {
+				grid-area: hleft;
+				border-inline-start: var(--_border-width) solid var(--border-color-dark);
+				border-start-start-radius: var(--border-radius-normal);
+			}
+
+			&::after {
+				grid-area: hright;
+				border-inline-end: var(--_border-width) solid var(--border-color-dark);
+				border-start-end-radius: var(--border-radius-normal);
+			}
+		}
+
+		.heading {
+			grid-area: heading;
+			margin-inline: 0.5em;
+
+			& + * {
+				padding-block-start: 0.125em;
+			}
+		}
+
+		.links {
+			grid-area: content;
+			border-block-end: var(--_border-width) solid var(--border-color-dark);
+			border-inline-start: var(--_border-width) solid var(--border-color-dark);
+			border-inline-end: var(--_border-width) solid var(--border-color-dark);
+			font-size: calc(100% / pow(var(--font-ratio), 1));
+
+			& > :global(li) {
+				display: block grid;
+				min-block-size: 3em;
+			}
+
+			& > :global(li:nth-child(odd of li)) {
+				background-color: var(--color-white);
+			}
+
+			& > :global(li:nth-child(even of li)) {
+				background-color: var(--bgcolor-light);
+			}
+
+			& > :global(li + li) {
+				border-block-start: 1px dotted var(--border-color-dark);
+			}
+
+			& :global(a) {
+				outline-offset: -1px;
+				outline-width: var(--outline-width-bold);
+			}
+
+			& :global(:any-link:hover) {
+				background-color: color-mix(var(--color-white), var(--color-yellow) 25%);
+			}
+		}
+	}
+</style>
