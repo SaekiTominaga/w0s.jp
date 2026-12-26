@@ -24,7 +24,7 @@ interface HostIcon {
 	fileName: string;
 }
 
-const TYPE_ICONS: TypeIcon[] = [
+const TYPE_ICONS: readonly TypeIcon[] = [
 	{
 		type: 'application/pdf',
 		name: 'PDF',
@@ -32,7 +32,7 @@ const TYPE_ICONS: TypeIcon[] = [
 	},
 ];
 
-const HOST_ICONS: HostIcon[] = [
+const HOST_ICONS: readonly HostIcon[] = [
 	{
 		host: 'github.com',
 		name: 'GitHub',
@@ -115,17 +115,18 @@ const hostIcon = url !== undefined ? HOST_ICONS.find((data) => data.host === url
 	<a href={getHref(href)} rel={external ? 'external' : undefined} hreflang={hreflang} lang={lang} id={id} class:list={[{ '-bullet': bullet }]} aria-current={href === undefined ? 'page' : undefined} aria-labelledby={ariaLabelledby?.join(' ')}>
 		<slot />
 	</a>
-	{icon && typeIcon !== undefined && (
-		<small class="type">
-			<AnchorIcon fileName={typeIcon.fileName} alt={typeIcon.name} />
-		</small>
-	)}
-	{icon && external && (
-		<small class="domain">
-			{hostIcon !== undefined && <AnchorIcon fileName={hostIcon.fileName} alt={hostIcon.name} />}
-			{hostIcon === undefined && (
+	{icon && (typeIcon !== undefined || external) && (
+		<small class="link-meta">
+			{typeIcon !== undefined && <AnchorIcon fileName={typeIcon.fileName} alt={typeIcon.name} />}
+			{typeIcon !== undefined && external && <> </>}
+			{external && (
 				<>
-					(<code>{url.host}</code>)
+					{hostIcon !== undefined && <AnchorIcon fileName={hostIcon.fileName} alt={hostIcon.name} />}
+					{hostIcon === undefined && (
+						<>
+							(<code>{url.host}</code>)
+						</>
+					)}
 				</>
 			)}
 		</small>
@@ -170,21 +171,27 @@ const hostIcon = url !== undefined ? HOST_ICONS.find((data) => data.host === url
 			}
 		}
 
-		:is(.type, .domain) {
+		.link-meta {
+			--_font-size-ratio: calc(1 / pow(var(--font-ratio), 1));
+
 			word-break: break-all;
 			color: var(--color-gray);
-			font-size: calc(100% * var(--_font-size-ratio, 1));
+			font-size: calc(100% * var(--_font-size-ratio));
 
-			&:not(:has(img)) {
-				--_font-size-ratio: calc(1 / pow(var(--font-ratio), 1));
+			/* HTML 内のリンク前後に空白を入れる場合、margin-inline だと空きが二重に掛かってしまうため CSS 側でも空白文字で表現する */
+			&::before,
+			&::after {
+				content: ' ';
 			}
-		}
 
-		.domain {
-			margin-inline: 0.25em;
-
-			& > :global(code) {
+			& :global(code) {
 				font-family: unset;
+			}
+
+			& > :global(img) {
+				block-size: calc(1em / var(--_font-size-ratio));
+				inline-size: auto;
+				vertical-align: calc((1cap - 1em) / var(--_font-size-ratio) / 2);
 			}
 		}
 	}
