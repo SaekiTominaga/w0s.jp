@@ -10,7 +10,6 @@ import NoteRefContent from '@components/NoteRefContent.astro';
 import Section from '@components/Section.astro';
 import Table from '@components/Table.astro';
 import Layout from '@layouts/Site.astro';
-import GithubSlugger from 'github-slugger';
 import type { StructuredData } from '../../@types/util.d.ts';
 
 const structuredData: StructuredData = {
@@ -19,8 +18,6 @@ const structuredData: StructuredData = {
 	dateModified: '2026-12-26',
 	breadcrumb: [{ path: '/', name: 'ホーム' }],
 };
-
-const slugger = new GithubSlugger();
 ---
 
 <Layout astroFilePath={Astro.self.moduleId} structuredData={structuredData}>
