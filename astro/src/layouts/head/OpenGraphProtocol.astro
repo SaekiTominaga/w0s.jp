@@ -1,0 +1,23 @@
+---
+import type { StructuredData } from '../../../@types/util.d.ts';
+
+interface Props {
+	structuredData: StructuredData;
+	siteName: string;
+	pagePath: string;
+}
+
+const { structuredData, siteName, pagePath } = Astro.props;
+---
+
+{(structuredData.type === undefined || structuredData.type !== 'website') && structuredData.image !== undefined && (
+	<>
+		<meta property="og:title" content={structuredData.title} />
+		<meta property="og:type" content={structuredData.type ?? 'article'} />
+		<meta property="og:image" content={structuredData.image instanceof URL ? structuredData.image.toString() : `${Astro.site?.origin}${structuredData.image.src}`} />
+		<meta property="og:url" content={`${Astro.site?.origin}${pagePath}`} />
+		<meta property="og:locale" content="ja_JP" />
+		<meta property="og:site_name" content={siteName} />
+		{structuredData.description !== undefined && <meta property="og:description" content={structuredData.description} />}
+	</>
+)}

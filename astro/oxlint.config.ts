@@ -101,7 +101,7 @@ export default defineConfig({
 			},
 		},
 		{
-			files: ['src/components/**/*.test.ts'],
+			files: ['src/components/**/*.test.ts', 'src/layouts/**/*.test.ts'],
 			rules: {
 				'typescript/ban-ts-comment': [
 					'error',

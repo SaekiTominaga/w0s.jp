@@ -1,10 +1,6 @@
 import dayjs from 'dayjs';
 import type { SchemaOrgBreadcrumbList, SchemaOrgBreadcrumbListItem, SchemaOrgOrganization, SchemaOrgPerson, StructuredData } from '../../@types/util.d.ts';
 
-interface Options {
-	site: string;
-}
-
 interface JsonLd {
 	'@context': 'https://schema.org/';
 	'@type': string;
@@ -21,11 +17,16 @@ interface JsonLd {
  *
  * @param structuredData - ページで指定された構造データ
  * @param options - オプション
- * @param options.site - `import.meta.env.SITE` <https://docs.astro.build/en/guides/environment-variables/#default-environment-variables>
+ * @param options.site - `Astro.site?.origin`
  *
  * @returns JSON-LD データ
  */
-export const getJsonLd = (structuredData: Readonly<StructuredData>, options: Readonly<Options>): JsonLd | undefined => {
+export const getJsonLd = (
+	structuredData: Readonly<StructuredData>,
+	options: Readonly<{
+		site: string | undefined;
+	}>,
+): JsonLd | undefined => {
 	if (structuredData.breadcrumb === undefined && structuredData.description === undefined) {
 		/* パンくずも Description もないページは JSON-LD を出力する意味合いが薄い */
 		return undefined;

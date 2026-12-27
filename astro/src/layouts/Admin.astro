@@ -1,12 +1,10 @@
 ---
 import ContentMain from '@layouts/content/Body.astro';
 import ContentHeader from '@layouts/content/Header.astro';
-import Head from '@layouts/head/Admin.astro';
+import Head from '@layouts/head/Head.astro';
 import PageFooter from '@layouts/page/Footer.astro';
 import PageHeader from '@layouts/page/Header.astro';
-import { getNoteData, getReferenceData } from '@util/footnote.ts';
 import { getPageUrl } from '@util/ssr.ts';
-import { getData as getTocData } from '@util/toc.ts';
 import { JSDOM } from 'jsdom';
 import type { StructuredData } from '../../@types/util.d.ts';
 
@@ -19,20 +17,13 @@ const { astroFilePath, structuredData } = Astro.props;
 
 const pagePath = getPageUrl(Astro.url, astroFilePath);
 
-const rendered = await Astro.slots.render('default');
-const { window } = new JSDOM(rendered);
+const { window } = new JSDOM(await Astro.slots.render('default'));
 const { document } = window;
-
-const tocData = getTocData(window);
-const footnoteNoteData = getNoteData(document);
-const footnoteReferenceData = getReferenceData(document);
-
-const mainHtml = `${document.head.innerHTML}${document.body.innerHTML}`;
 ---
 
 <!doctype html>
 <html lang="ja">
-	<Head structuredData={structuredData} />
+	<Head siteName="w0s.jp" persistentStyle="w0s.css" analytics={false} pagePath={pagePath} structuredData={structuredData} />
 	<body>
 		<div class="l-page">
 			<PageHeader
@@ -45,8 +36,8 @@ const mainHtml = `${document.head.innerHTML}${document.body.innerHTML}`;
 			/>
 
 			<main id="content" class="l-content">
-				<ContentHeader pagePath={pagePath} structuredData={structuredData} tocData={tocData} />
-				<ContentMain html={mainHtml} footnoteNoteData={footnoteNoteData} footnoteReferenceData={footnoteReferenceData} />
+				<ContentHeader window={window} pagePath={pagePath} structuredData={structuredData} toc={true} />
+				<ContentMain document={document} />
 			</main>
 
 			<PageFooter ad={false} pagePath={pagePath} />
