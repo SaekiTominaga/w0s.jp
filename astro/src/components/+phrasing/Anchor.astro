@@ -94,7 +94,11 @@ const getUrl = (href: string | undefined): URL | undefined => {
 };
 
 const getHref = (href: string | undefined): string | undefined => {
-	if (href?.match(/^https:\/\/www\.amazon\.[a-z]+(\.[a-z]+)?\/dp\/([A-Z0-9]{10})\/$/v)) {
+	if (href === undefined) {
+		return undefined;
+	}
+
+	if (/^https:\/\/www\.amazon\.[a-z]+(\.[a-z]+)?\/dp\/([A-Z0-9]{10})\/$/v.test(href)) {
 		return `${href}ref=nosim?tag=w0s.jp-22`;
 	}
 
