@@ -1,24 +1,24 @@
 ---
 interface Props {
-	top: boolean;
-	href: string;
 	name: string;
 	summary: string;
+	sitePath: string;
+	pagePath: string;
 }
 
-const { top, href, name, summary } = Astro.props;
+const { name, summary, sitePath, pagePath } = Astro.props;
 ---
 
-{top && (
+{pagePath === sitePath && (
 	<hgroup class="site">
 		<h1 class="name">{name}</h1>
 		<p class="summary">{summary}</p>
 	</hgroup>
 )}
-{!top && (
+{pagePath !== sitePath && (
 	<div class="site">
 		<div class="name">
-			<a href={href}>{name}</a>
+			<a href={sitePath}>{name}</a>
 		</div>
 		<p class="summary">{summary}</p>
 	</div>

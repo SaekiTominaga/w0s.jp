@@ -35,14 +35,21 @@ const mainHtml = `${document.head.innerHTML}${document.body.innerHTML}`;
 	<Head structuredData={structuredData} />
 	<body>
 		<div class="l-page">
-			<PageHeader top={false} />
+			<PageHeader
+				site={{
+					name: 'w0s.jp',
+					summary: '富永冴樹の個人サイト',
+					path: '/',
+				}}
+				pagePath={pagePath}
+			/>
 
 			<main id="content" class="l-content">
 				<ContentHeader pagePath={pagePath} structuredData={structuredData} tocData={tocData} />
 				<ContentMain html={mainHtml} footnoteNoteData={footnoteNoteData} footnoteReferenceData={footnoteReferenceData} />
 			</main>
 
-			<PageFooter pagePath={pagePath} ad={false} />
+			<PageFooter ad={false} pagePath={pagePath} />
 		</div>
 	</body>
 </html>

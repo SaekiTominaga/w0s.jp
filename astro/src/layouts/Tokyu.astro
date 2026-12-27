@@ -1,11 +1,13 @@
 ---
+import image_7700_cover from '@image/tokyu/book/7700_cover.jpg';
+import image_tamagawa1067_cover from '@image/tokyu/book/tamagawa1067_cover.jpg';
 import ContentMain from '@layouts/content/Body.astro';
 import ContentFooter from '@layouts/content/Footer.astro';
 import ContentHeader from '@layouts/content/Header.astro';
 import Head from '@layouts/head/Tokyu.astro';
-import PageCm from '@layouts/page/CmTokyu.astro';
+import PageCm from '@layouts/page/Cm.astro';
 import PageFooter from '@layouts/page/Footer.astro';
-import PageHeader from '@layouts/page/HeaderTokyu.astro';
+import PageHeader from '@layouts/page/Header.astro';
 import PageSidebar from '@layouts/page/Sidebar.astro';
 import { getNoteData, getReferenceData } from '@util/footnote.ts';
 import { getPageUrl } from '@util/ssr.ts';
@@ -42,7 +44,26 @@ const mainHtml = `${document.head.innerHTML}${document.body.innerHTML}`;
 	<Head pagePath={pagePath} structuredData={structuredData} />
 	<body>
 		<div class="l-page">
-			<PageHeader pagePath={pagePath} top={top} />
+			<PageHeader
+				site={{
+					name: '東急電車資料室',
+					summary: '目蒲デハ1形から東急(新)3000系までの車両を研究する個人サイト',
+					path: '/tokyu/',
+				}}
+				feed={{
+					path: '/tokyu/feed',
+				}}
+				globalNav={[
+					{ name: '車両データ', path: '/tokyu/data/' },
+					{ name: '車両機器', path: '/tokyu/machine/' },
+					{ name: '台車', path: '/tokyu/truck/' },
+					{ name: 'よもやま話', path: '/tokyu/yomoyama/' },
+					{ name: '自動放送', path: '/tokyu/an/' },
+					{ name: '設定器', path: '/tokyu/set/' },
+					{ name: '鉄道本執筆', path: '/tokyu/book/' },
+				]}
+				pagePath={pagePath}
+			/>
 
 			<main id="content" class="l-content">
 				{!top && <ContentHeader pagePath={pagePath} structuredData={structuredData} tocData={tocData} />}
@@ -52,9 +73,49 @@ const mainHtml = `${document.head.innerHTML}${document.body.innerHTML}`;
 
 			<PageSidebar />
 
-			<PageCm pagePath={pagePath} />
+			<PageCm
+				data={[
+					{
+						title: '私鉄車両ディテールガイド　東急9000系・1000系・2000系',
+						summary: 'イカロス・ムック、2025年11月発売',
+						details: '東急9000系、1000系、2000系のデビュー以来の動向、形態分類、設計者インタビューなどを担当しました。',
+						link: 'https://www.amazon.co.jp/dp/4802216769/',
+						image: {
+							src: 'https://m.media-amazon.com/images/I/811MJUZeFoL._SL160_.jpg',
+							alt: '表紙: 上部に黒文字で書名、下部に赤帯を巻いた9000系の先頭部写真',
+							width: 115,
+							height: 160,
+						},
+					},
+					{
+						title: '公文書と統計資料でたどる玉川電気鉄道狭軌時代の車両',
+						summary: '自費出版、2024年12月発売',
+						details: '資料や写真が少なく謎に包まれている玉川電気鉄道の狭軌時代の車両について、公文書や統計資料などをもとに解明を試みました。',
+						link: '/tokyu/book/tamagawa1067',
+						image: {
+							src: image_tamagawa1067_cover,
+							alt: '表紙: クリーム色の背景に縦書きの書名、左下に公文書の本文（一部分）と青焼き図面の写真が1枚ずつ',
+							width: 112,
+							height: 160,
+						},
+					},
+					{
+						title: '東急7700系形態分類',
+						summary: '自費出版、2019年8月発売',
+						details: '池上線、東急多摩川線で活躍した東急7700系の形態バリエーションについて、2010年時点の在籍車36両を徹底解析しました。',
+						link: '/tokyu/book/7700',
+						image: {
+							src: image_7700_cover,
+							alt: '表紙: 上部に赤文字で書名、下部に7700系の正面写真が12枚並んでいる',
+							width: 114,
+							height: 160,
+						},
+					},
+				]}
+				pagePath={pagePath}
+			/>
 
-			<PageFooter pagePath={pagePath} ad={ad} />
+			<PageFooter ad={ad} pagePath={pagePath} />
 		</div>
 	</body>
 </html>

@@ -42,7 +42,14 @@ const mainHtml = `${document.head.innerHTML}${document.body.innerHTML}`;
 	<Head pagePath={pagePath} structuredData={structuredData} pageSidebar={pageSidebar} />
 	<body>
 		<div class="l-page">
-			<PageHeader top={top} />
+			<PageHeader
+				site={{
+					name: 'w0s.jp',
+					summary: '富永冴樹の個人サイト',
+					path: '/',
+				}}
+				pagePath={pagePath}
+			/>
 
 			<main id="content" class="l-content">
 				{!top && <ContentHeader pagePath={pagePath} structuredData={structuredData} tocData={tocData} />}
@@ -52,7 +59,7 @@ const mainHtml = `${document.head.innerHTML}${document.body.innerHTML}`;
 
 			{pageSidebar && <PageSidebar />}
 
-			<PageFooter pagePath={pagePath} ad={ad} />
+			<PageFooter ad={ad} pagePath={pagePath} />
 		</div>
 	</body>
 </html>
