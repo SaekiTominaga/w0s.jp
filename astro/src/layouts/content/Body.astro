@@ -1,17 +1,19 @@
 ---
 import Footnote from '@components/Footnote.astro';
+import { getNoteData, getReferenceData } from '@util/footnote.ts';
 
 interface Props {
-	html: string;
-	footnoteNoteData: Map<number, string | undefined>;
-	footnoteReferenceData: Map<number, string | undefined>;
+	document: Document;
 }
 
-const { html, footnoteNoteData, footnoteReferenceData } = Astro.props;
+const { document } = Astro.props;
+
+const footnoteNoteData = getNoteData(document);
+const footnoteReferenceData = getReferenceData(document);
 ---
 
 <div class="l-content__body">
-	<Fragment set:html={html} />
+	<Fragment set:html={document.body.innerHTML} />
 
 	<Footnote heading="注釈" data={footnoteNoteData} prefix="fn-note" refPrefix="nr-note" />
 

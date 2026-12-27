@@ -1,15 +1,17 @@
 ---
+import image_pictorial7 from '@image/madoka/dojin/pictorial7_cover.jpg';
+import image_pictorial9 from '@image/madoka/dojin/pictorial9_cover.jpg';
+import image_pictorial10 from '@image/madoka/dojin/pictorial10_cover.jpg';
+import image_pictorial11 from '@image/madoka/dojin/pictorial11_cover.jpg';
 import ContentMain from '@layouts/content/Body.astro';
 import ContentFooter from '@layouts/content/Footer.astro';
 import ContentHeader from '@layouts/content/Header.astro';
-import Head from '@layouts/head/Madoka.astro';
-import PageCm from '@layouts/page/CmMadoka.astro';
+import Head from '@layouts/head/Head.astro';
+import PageCm from '@layouts/page/Cm.astro';
 import PageFooter from '@layouts/page/Footer.astro';
-import PageHeader from '@layouts/page/HeaderMadoka.astro';
+import PageHeader from '@layouts/page/Header.astro';
 import PageSidebar from '@layouts/page/Sidebar.astro';
-import { getNoteData, getReferenceData } from '@util/footnote.ts';
 import { getPageUrl } from '@util/ssr.ts';
-import { getData as getTocData } from '@util/toc.ts';
 import { JSDOM } from 'jsdom';
 import type { StructuredData } from '../../@types/util.d.ts';
 
@@ -26,35 +28,90 @@ const { astroFilePath, structuredData, top = false, toc = true, contentFooter = 
 
 const pagePath = getPageUrl(Astro.url, astroFilePath);
 
-const rendered = await Astro.slots.render('default');
-const { window } = new JSDOM(rendered);
+const { window } = new JSDOM(await Astro.slots.render('default'));
 const { document } = window;
-
-const tocData = toc ? getTocData(window) : undefined;
-const footnoteNoteData = getNoteData(document);
-const footnoteReferenceData = getReferenceData(document);
-
-const mainHtml = `${document.head.innerHTML}${document.body.innerHTML}`;
 ---
 
 <!doctype html>
 <html lang="ja">
-	<Head pagePath={pagePath} structuredData={structuredData} />
+	<Head siteName="まどか資料館" feedUrl="/madoka/feed" persistentStyle="madoka.css" blogNewly="https://blog.w0s.jp/json/newly.json" pagePath={pagePath} structuredData={structuredData} />
 	<body>
 		<div class="l-page">
-			<PageHeader top={top} />
+			<PageHeader
+				site={{
+					name: 'まどか資料館',
+					summary: '『魔法少女まどか☆マギカ』の各種データやイベントレポートを紹介するサイト',
+					path: '/madoka/',
+				}}
+				feed={{
+					path: '/madoka/feed',
+				}}
+				pagePath={pagePath}
+			/>
 
 			<main id="content" class="l-content">
-				{!top && <ContentHeader pagePath={pagePath} structuredData={structuredData} tocData={tocData} />}
-				<ContentMain html={mainHtml} footnoteNoteData={footnoteNoteData} footnoteReferenceData={footnoteReferenceData} />
+				{!top && <ContentHeader window={window} pagePath={pagePath} structuredData={structuredData} toc={toc} />}
+				<ContentMain document={document} />
 				{contentFooter && <ContentFooter pagePath={pagePath} astroFilePath={astroFilePath} structuredData={structuredData} />}
 			</main>
 
 			<PageSidebar />
 
-			<PageCm pagePath={pagePath} />
+			<PageCm
+				data={[
+					{
+						title: 'マギアレコード海外版動向',
+						summary: '自費出版、2019年8月発売',
+						details: 'マギレコ中国版、繁中版、北米版のゲーム概要、イベントレポート、街頭広告の掲出例などをまとめました。',
+						link: '/madoka/dojin/pictorial11',
+						image: {
+							src: image_pictorial11,
+							alt: '表紙: 複数並んだ駅のホームの一つに横長のマギレコポスターが掲出されており、隣の線路には路面電車が停車している写真',
+							width: 114,
+							height: 160,
+						},
+					},
+					{
+						title: '『劇場版　魔法少女まどか☆マギカ』韓国上映',
+						summary: '自費出版、2018年8月発売',
+						details: '『劇場版　魔法少女まどか☆マギカ』の韓国での上映の様子をまとめました。',
+						link: '/madoka/dojin/pictorial10',
+						image: {
+							src: image_pictorial10,
+							alt: '表紙: 建物内にある[新編]の告知イラストが書かれた大きなポスターと、券売機ディスプレイに流れる[新編]映像の写真',
+							width: 114,
+							height: 160,
+						},
+					},
+					{
+						title: '美樹さやか駅ポスターめぐり',
+						summary: '自費出版、2018年8月発売',
+						details: '首都圏をはじめ100か所を超える範囲に展開された『マギアレコード』美樹さやか駅ポスターの全容をまとめました。',
+						link: '/madoka/dojin/pictorial9',
+						image: {
+							src: image_pictorial9,
+							alt: '表紙: 駅の壁に掲出されたさやかポスターと、ホームに進入する東急電車の写真',
+							width: 114,
+							height: 160,
+						},
+					},
+					{
+						title: 'TVシリーズ　放送版とパッケージ版の比較',
+						summary: '自費出版、2017年8月発売',
+						details: '『魔法少女まどか☆マギカ』 TV シリーズの放送版と Blu-ray / DVD 版の映像違いをまとめました。',
+						link: '/madoka/dojin/pictorial7',
+						image: {
+							src: image_pictorial7,
+							alt: '表紙: イベント会場での展示ブースの中央にあるディスプレイに『まどか☆マギカ』のアニメが流れている様子を写した写真',
+							width: 114,
+							height: 160,
+						},
+					},
+				]}
+				pagePath={pagePath}
+			/>
 
-			<PageFooter pagePath={pagePath} ad={ad} />
+			<PageFooter ad={ad} pagePath={pagePath} />
 		</div>
 	</body>
 </html>

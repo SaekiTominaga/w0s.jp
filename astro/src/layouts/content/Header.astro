@@ -4,16 +4,20 @@ import Description from '@components/content-header&footer/Description.astro';
 import LocalNav from '@components/content-header&footer/LocalNav.astro';
 import Title from '@components/content-header&footer/Title.astro';
 import Toc from '@components/content-header&footer/Toc.astro';
-import type { TocData } from '@util/toc.ts';
+import { getData as getTocData } from '@util/toc.ts';
+import type { DOMWindow } from 'jsdom';
 import type { StructuredData } from '../../../@types/util.d.ts';
 
 interface Props {
+	window: DOMWindow;
 	pagePath: string;
 	structuredData: StructuredData;
-	tocData?: TocData[];
+	toc: boolean;
 }
 
-const { pagePath, structuredData, tocData } = Astro.props;
+const { window, pagePath, structuredData, toc } = Astro.props;
+
+const tocData = toc ? getTocData(window) : undefined;
 ---
 
 <div class="l-content__header">
