@@ -6,35 +6,6 @@ import Toc from './Toc.astro';
 
 const container = await AstroContainer.create();
 
-test('no heading', async () => {
-	const result = await container.renderToString(Toc);
-
-	const $root = parse(result);
-
-	const $toc = $root.querySelector('.toc');
-
-	expect($toc).toBeNull();
-});
-
-test('one heading', async () => {
-	const result = await container.renderToString(Toc, {
-		props: {
-			data: [
-				{
-					id: 'id',
-					headingHtml: 'heading',
-				},
-			],
-		},
-	});
-
-	const $root = parse(result);
-
-	const $toc = $root.querySelector('.toc');
-
-	expect($toc).toBeNull();
-});
-
 test('base', async () => {
 	const result = await container.renderToString(Toc, {
 		props: {

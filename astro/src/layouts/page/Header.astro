@@ -27,15 +27,13 @@ const { site, feed, globalNav, pagePath } = Astro.props;
 	<div class="l-header__site">
 		<HeaderSite name={site.name} summary={site.summary} sitePath={site.path} pagePath={pagePath} />
 	</div>
-	<div class="l-header__utility">
-		{feed !== undefined && (
-			<div class="l-header__feed">
-				<AnchorButton href={feed.path} type="atom">新着フィード</AnchorButton>
-			</div>
-		)}
-		<div class="l-header__search">
-			<HeaderSearchForm />
+	{feed !== undefined && (
+		<div class="l-header__feed">
+			<AnchorButton href={feed.path} type="atom">新着フィード</AnchorButton>
 		</div>
+	)}
+	<div class="l-header__search">
+		<HeaderSearchForm />
 	</div>
 	{globalNav !== undefined && (
 		<div class="l-header__gnav">

@@ -18,32 +18,32 @@ const { pagePath, astroFilePath: astroFileFullPath, structuredData } = Astro.pro
 
 const rootPath = `${(await promisify(exec)(`pnpm root -w`)).stdout.trim()}/../`;
 const astroFilePath = astroFileFullPath !== undefined ? path.relative(rootPath, astroFileFullPath).replaceAll('\\', '/') : undefined;
-
-/* TODO: `:empty` 疑似クラスがホワイトスペースの存在を許容するようになったら最初の if 文は不要になる https://drafts.csswg.org/selectors-4/#the-empty-pseudo */
 ---
 
-{(structuredData.type === undefined || structuredData.type !== 'website' || structuredData.localNav !== undefined) && (
-	<div class="l-content__footer">
+{structuredData.localNav !== undefined && (
+	<div class="l-content__nav">
 		<LocalNav data={structuredData.localNav} pagePath={pagePath} />
+	</div>
+)}
 
-		{(structuredData.type === undefined || structuredData.type !== 'website') && (
-			<Toggle fit={true} duration={100}>
-				<Fragment slot="summary">本ページ内容の問い合わせ</Fragment>
+{(structuredData.type === undefined || structuredData.type !== 'website') && (
+	<div class="l-content__contact">
+		<Toggle fit={true} duration={100}>
+			<Fragment slot="summary">本ページ内容の問い合わせ</Fragment>
 
-				<List>
+			<List>
+				<li>
+					コンテンツに関するご意見、ご質問などは当サイトの GitHub リポジトリに <Anchor href="https://github.com/SaekiTominaga/w0s.jp/issues/new?labels=contents" icon={false}>Issue</Anchor> を立ててください。
+				</li>
+				{astroFilePath !== undefined && (
 					<li>
-						コンテンツに関するご意見、ご質問などは当サイトの GitHub リポジトリに <Anchor href="https://github.com/SaekiTominaga/w0s.jp/issues/new?labels=contents" icon={false}>Issue</Anchor> を立ててください。
+						誤字訂正など軽微な修正は GitHub リポジトリ上の<Anchor href={`https://github.com/SaekiTominaga/w0s.jp/blob/main/${astroFilePath}`} icon={false}>ソースコード</Anchor>を編集し、Pull Request を送っていただいても構いません。
 					</li>
-					{astroFilePath !== undefined && (
-						<li>
-							誤字訂正など軽微な修正は GitHub リポジトリ上の<Anchor href={`https://github.com/SaekiTominaga/w0s.jp/blob/main/${astroFilePath}`} icon={false}>ソースコード</Anchor>を編集し、Pull Request を送っていただいても構いません。
-						</li>
-					)}
-					<li>
-						非公開での連絡を希望される場合は<a href="/contact">問い合わせフォーム</a>からお寄せください。
-					</li>
-				</List>
-			</Toggle>
-		)}
+				)}
+				<li>
+					非公開での連絡を希望される場合は<a href="/contact">問い合わせフォーム</a>からお寄せください。
+				</li>
+			</List>
+		</Toggle>
 	</div>
 )}
