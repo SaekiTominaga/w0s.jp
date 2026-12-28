@@ -3,39 +3,33 @@ import Anchor from '@components/+phrasing/Anchor.astro';
 import type { StructuredDataUrl } from '../../../@types/util.d.ts';
 
 interface Props {
-	data:
-		| {
-				label: string;
-				items: readonly StructuredDataUrl[];
-		  }
-		| undefined;
+	data: {
+		label: string;
+		items: readonly StructuredDataUrl[];
+	};
 	pagePath: string;
 }
 
 const { data, pagePath } = Astro.props;
 ---
 
-{data !== undefined && (
-	<nav aria-label={data.label}>
-		<ul class="local-nav">
-			{data.items.map((localNavItem) => (
-				<li>
-					<Anchor href={localNavItem.path !== pagePath ? localNavItem.path : undefined} bullet={true}>
-						{localNavItem.name}
-					</Anchor>
-				</li>
-			))}
-		</ul>
-	</nav>
-)}
+<nav aria-label={data.label}>
+	<ul class="local-nav">
+		{data.items.map((localNavItem) => (
+			<li>
+				<Anchor href={localNavItem.path !== pagePath ? localNavItem.path : undefined} bullet={true}>
+					{localNavItem.name}
+				</Anchor>
+			</li>
+		))}
+	</ul>
+</nav>
 
 <style>
 	@layer component {
 		.local-nav {
 			display: block flex;
 			flex-wrap: wrap;
-			margin-inline: auto;
-			inline-size: min(50em, 100%);
 			line-height: var(--line-height-narrow);
 
 			& > :global(li) {

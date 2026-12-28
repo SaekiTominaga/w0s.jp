@@ -1,61 +1,36 @@
 ---
-import dayjs from 'dayjs';
-
 interface Props {
 	title: string;
-	heading: string | undefined;
-	subHeading: string | undefined;
-	dateModified: string | undefined;
+	heading?: string | undefined;
+	subHeading?: string | undefined;
 }
 
-const { title, heading, subHeading, dateModified } = Astro.props;
-
-const dateModifiedDayjs = dayjs(dateModified);
+const { title, heading, subHeading } = Astro.props;
 ---
 
-<hgroup class="title">
-	<h1>
-		{heading ?? title}
-		{subHeading !== undefined && <span class="sub-heading">（{subHeading}）</span>}
-	</h1>
-	{dateModified !== undefined && (
-		<p class="updated">
-			<time datetime={dateModifiedDayjs.format('YYYY-MM-DD')}>{dateModifiedDayjs.format('YYYY年M月D日')}</time>更新
-		</p>
-	)}
-</hgroup>
+<h1 class="title">
+	{heading ?? title}
+	{subHeading !== undefined && <span class="sub-heading">（{subHeading}）</span>}
+</h1>
 
 <style>
 	@layer component {
 		.title {
+			border: 1px solid;
+			border-radius: var(--border-radius-small);
+			background-color: var(--bgcolor-light);
+			padding-block: 0.75em;
+			padding-inline: 1.5%;
+			text-shadow: var(--text-shadow-length) var(--text-shadow-color);
+			text-wrap-style: pretty;
 			line-height: var(--line-height-narrow);
-
-			&:not(:first-child) {
-				margin-block-start: calc(var(--stack-margin-base) / 2); /* パンくずとの間隔を狭める */
-			}
-
-			& > :global(h1) {
-				border: 1px solid;
-				border-radius: var(--border-radius-small);
-				background-color: var(--bgcolor-light);
-				padding-block: 0.75em;
-				padding-inline: 1.5%;
-				text-shadow: var(--text-shadow-length) var(--text-shadow-color);
-				text-wrap-style: pretty;
-				font-size: clamp(calc(100% * pow(var(--font-ratio), 1)), 7svi, calc(100% * pow(var(--font-ratio), 5)));
-			}
+			font-size: clamp(calc(100% * pow(var(--font-ratio), 1)), 7svi, calc(100% * pow(var(--font-ratio), 5)));
 		}
 
 		.sub-heading {
 			text-shadow: none;
 			font-size: calc(100% / pow(var(--font-ratio), 3));
 			font-weight: initial;
-		}
-
-		.updated {
-			margin-block-start: 0.5em;
-			margin-inline-start: auto;
-			inline-size: fit-content;
 		}
 	}
 </style>

@@ -24,16 +24,15 @@ const { pagePath } = Astro.props;
 <style>
 	@layer component {
 		.nav {
-			--_flex-direction: column;
-
 			display: block flex;
-			flex-direction: var(--_flex-direction);
+			flex-direction: column;
 			flex-wrap: wrap;
 			gap: 1em 2em;
 			justify-content: flex-start;
+			line-height: var(--line-height-narrow);
 
-			@container footer-nav (inline-size >= 30em) {
-				--_flex-direction: row;
+			@container footer (inline-size >= 36em) {
+				flex-direction: row;
 			}
 
 			& :any-link {
