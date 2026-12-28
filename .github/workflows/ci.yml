@@ -32,10 +32,13 @@ jobs:
         run: pnpm i --frozen-lockfile
 
       - name: Check formatting
-        run: pnpx oxfmt --check
+        run: pnx oxfmt --check
 
       - name: Run lint
         run: pnpm lint
+
+      - name: Run astro check
+        run: cd astro | pnpm astro check
 
   test:
     runs-on: ubuntu-latest
