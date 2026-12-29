@@ -51,7 +51,7 @@ const logger = winston.createLogger(
 				format: winston.format.combine(
 					winston.format.timestamp({ format: 'YYYY-MM-DD HH:mm:ss.SSS' }),
 					winston.format.printf(
-						({ timestamp, level, message, label = '-' }) =>
+						({ level, message, timestamp, label }) =>
 							`${String(timestamp)} [${level.toUpperCase()}] ${typeof label === 'string' ? `${label} - ` : ''}${String(message)}`,
 					),
 				),
