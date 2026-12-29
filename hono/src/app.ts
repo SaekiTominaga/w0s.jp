@@ -13,7 +13,7 @@ import type { Logger } from 'winston';
 import { handler as ssrHandler } from '../../astro/dist/server/entry.mjs';
 import config from './config/hono.ts';
 import { searchApp } from './controller/search.ts';
-import { getLogger } from './logger.ts';
+import loggerBase from './logger.ts';
 import { basicAuth } from './util/auth.ts';
 import { csp as cspHeader, reportingEndpoints as reportingEndpointsHeader } from './util/httpHeader.ts';
 
@@ -43,7 +43,10 @@ const app = new Hono<{ Variables: Variables; Bindings: HttpBindings }>();
 
 /* Logger */
 app.use(async (context, next) => {
-	context.set('logger', getLogger(context.req.path));
+	const { req } = context;
+
+	context.set('logger', loggerBase.child({ label: req.path }));
+
 	await next();
 });
 
@@ -229,7 +232,7 @@ app.onError(async (err, context) => {
 });
 
 if (env('NODE_ENV') !== 'test') {
-	const logger = getLogger(path.basename(import.meta.url));
+	const logger = loggerBase.child({});
 
 	serve(
 		{
