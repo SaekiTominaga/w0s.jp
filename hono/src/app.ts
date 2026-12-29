@@ -8,6 +8,7 @@ import { escape } from '@w0s/html-escape';
 import { Hono } from 'hono';
 import { compress } from 'hono/compress';
 import { HTTPException } from 'hono/http-exception';
+import ipRangeCheck from 'ip-range-check';
 import type { Logger } from 'winston';
 // @ts-expect-error: ts(7016)
 import { handler as ssrHandler } from '../../astro/dist/server/entry.mjs';
@@ -15,7 +16,7 @@ import config from './config/hono.ts';
 import { searchApp } from './controller/search.ts';
 import loggerBase from './logger.ts';
 import { basicAuth } from './util/auth.ts';
-import { csp as cspHeader, reportingEndpoints as reportingEndpointsHeader } from './util/httpHeader.ts';
+import { getCsp as cspHeader, parseXForwardedFor, getReportingEndpoints as reportingEndpointsHeader } from './util/httpHeader.ts';
 
 interface Variables {
 	logger: Logger;
@@ -46,6 +47,46 @@ app.use(async (context, next) => {
 	const { req } = context;
 
 	context.set('logger', loggerBase.child({ label: req.path }));
+
+	await next();
+});
+
+/* Access control */
+app.use(async (context, next) => {
+	const { req } = context;
+
+	const referrer = req.header('Referer');
+	const userAgent = req.header('User-agent');
+	const forwarded = req.header('X-Forwarded-For');
+
+	const ipAddress = parseXForwardedFor(forwarded)?.pop();
+
+	/* IP アドレス */
+	if (ipAddress !== undefined) {
+		if (ipRangeCheck(ipAddress, env('ACCESS_IPS', 'string[]', { separator: '\n' }))) {
+			throw new HTTPException(403, { message: `Disallowed IP address: ${ipAddress}` });
+		}
+	}
+
+	/* リファラー */
+	if (referrer !== undefined) {
+		if (!URL.canParse(referrer)) {
+			throw new HTTPException(403, { message: `Invalid \`Referer\` header: ${referrer}` });
+		}
+
+		if (env('ACCESS_REFERRER_ORIGINS', 'string[]').includes(new URL(referrer).origin)) {
+			throw new HTTPException(403, { message: `Disallowed \`Referer\` header: ${referrer}` });
+		}
+	}
+
+	/* UA 文字列 */
+	if (userAgent !== undefined) {
+		if (
+			env('ACCESS_UAS', 'string[]', { separator: '\n' }).some((ignoreUserAgent) => ignoreUserAgent !== '' && new RegExp(ignoreUserAgent, 'u').test(userAgent))
+		) {
+			throw new HTTPException(403, { message: `Disallowed \`User-agent\` header: ${userAgent}` });
+		}
+	}
 
 	await next();
 });
@@ -211,6 +252,12 @@ app.onError(async (err, context) => {
 					if (wwwAuthenticate !== null && wwwAuthenticate !== undefined) {
 						headers.set('WWW-Authenticate', wwwAuthenticate);
 					}
+					break;
+				}
+				case 403: {
+					/* new HTTPException(403) が指定された場合 */
+					htmlFilePath = config.errorpage.forbidden;
+					logger.info(err.message);
 					break;
 				}
 				default: {
