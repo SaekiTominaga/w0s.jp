@@ -71,19 +71,17 @@ app.use(async (context, next) => {
 	/* リファラー */
 	if (referrer !== undefined) {
 		if (!URL.canParse(referrer)) {
-			throw new HTTPException(403, { message: `Invalid \`Referer\` header: ${referrer}` });
+			throw new HTTPException(400, { message: `Invalid \`Referer\` header: ${referrer}` });
 		}
 
-		if (env('ACCESS_REFERRER_ORIGINS', 'string[]').includes(new URL(referrer).origin)) {
+		if (env('ACCESS_REFERRER_ORIGINS', 'string[]', { separator: '\n' }).includes(new URL(referrer).origin)) {
 			throw new HTTPException(403, { message: `Disallowed \`Referer\` header: ${referrer}` });
 		}
 	}
 
 	/* UA 文字列 */
 	if (userAgent !== undefined) {
-		if (
-			env('ACCESS_UAS', 'string[]', { separator: '\n' }).some((ignoreUserAgent) => ignoreUserAgent !== '' && new RegExp(ignoreUserAgent, 'u').test(userAgent))
-		) {
+		if (env('ACCESS_UAS', 'string[]', { separator: '\n' }).some((ignore) => ignore !== '' && new RegExp(ignore, 'u').test(userAgent))) {
 			throw new HTTPException(403, { message: `Disallowed \`User-agent\` header: ${userAgent}` });
 		}
 	}
