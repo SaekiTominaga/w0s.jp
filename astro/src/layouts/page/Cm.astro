@@ -1,13 +1,9 @@
 ---
-import ImageAmazon from '@components/+phrasing/ImageAmazon.astro';
-import MyImage from '@components/+phrasing/MyImage.astro';
-import BookItem from '@components/BookItem.astro';
+import Book from '@components/Book.astro';
 import Cm from '@components/cm/Cm.astro';
-import Grid from '@components/Grid.astro';
-import GridItem from '@components/GridItem.astro';
 
 interface Props {
-	data: {
+	books: {
 		title: string;
 		summary: string;
 		details: string;
@@ -22,27 +18,11 @@ interface Props {
 	pagePath: string;
 }
 
-const { data, pagePath } = Astro.props;
+const { books, pagePath } = Astro.props;
 ---
 
 <div id="cm" class="l-cm">
 	<Cm>
-		<Grid column={2}>
-			{data.map(({ title, summary, details, link, image }) => (
-				<>
-					{pagePath !== link && (
-						<GridItem>
-							<BookItem sectionDepth={2} title={title} summary={summary} link={link}>
-								{typeof image.src !== 'string' && <MyImage slot="image" image={image.src} alt={image.alt} width={image.width} height={image.height} fetchPriority="low" />}
-								{typeof image.src === 'string' && <ImageAmazon slot="image" src={image.src} alt={image.alt} width={image.width} height={image.height} fetchPriority="low" />}
-								<Fragment slot="details">
-									<p>{details}</p>
-								</Fragment>
-							</BookItem>
-						</GridItem>
-					)}
-				</>
-			))}
-		</Grid>
+		<Book sectionDepth={2} items={books} pagePath={pagePath} />
 	</Cm>
 </div>
