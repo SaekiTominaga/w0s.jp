@@ -43,6 +43,7 @@ export default {
 				'selector-pseudo-element-colon-notation': null,
 				'unit-layout-mappings': null,
 				'order/order': null,
+				'defensive-css/require-grid-minmax': null, // <Grid> で検知エラーが発生するため（v2.10.1）
 			},
 		},
 		{
