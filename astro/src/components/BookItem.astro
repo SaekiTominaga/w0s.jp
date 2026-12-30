@@ -1,15 +1,20 @@
 ---
 import { getHTMLId } from '@util/crypto.ts';
 import Anchor from './+phrasing/Anchor.astro';
+import ImageAmazon from './+phrasing/ImageAmazon.astro';
+import MyImage from './+phrasing/MyImage.astro';
+import type { BookImage } from './Book.astro';
 
 interface Props {
 	sectionDepth: 1 | 2 | 3 | 4 | 5;
 	title: string;
 	summary?: string;
+	details: string;
 	link: string;
+	image: BookImage;
 }
 
-const { sectionDepth, title, summary, link: linkHref } = Astro.props;
+const { sectionDepth, title, summary, details, link: linkHref, image } = Astro.props;
 
 let linkText: string;
 if (linkHref.startsWith('https://blog.w0s.jp/entry/')) {
@@ -26,71 +31,67 @@ const headingId = getHTMLId();
 const linkId = getHTMLId();
 ---
 
-<section class="item-container">
-	<div class="item">
-		<div class="text">
-			<Heading class="title" id={headingId}>
-				<cite>{title}</cite>
-			</Heading>
-			{summary !== undefined && (
-				<p class="summary">
-					<b>{summary}</b>
-				</p>
-			)}
-			{Astro.slots.has('details') && (
-				<div class="details">
-					<slot name="details" />
-				</div>
-			)}
-			<p class="link">
-				<Anchor href={linkHref} id={linkId} aria-labelledby={[linkId, headingId]} icon={false} bullet={true}>
-					{linkText}
-				</Anchor>
-			</p>
-		</div>
-		<figure class="image">
-			<slot name="image" />
-		</figure>
-	</div>
+<section class="book-item">
+	<Heading class="title" id={headingId}>
+		<cite>{title}</cite>
+	</Heading>
+
+	{summary !== undefined && (
+		<p class="summary">
+			<b>{summary}</b>
+		</p>
+	)}
+
+	<p class="details">{details}</p>
+
+	<p class="link">
+		<Anchor href={linkHref} id={linkId} aria-labelledby={[linkId, headingId]} icon={false} bullet={true}>
+			{linkText}
+		</Anchor>
+	</p>
+
+	<figure class="image">
+		{typeof image.src !== 'string' && <MyImage slot="image" image={image.src} alt={image.alt} width={image.width} height={image.height} fetchPriority="low" />}
+		{typeof image.src === 'string' && <ImageAmazon slot="image" src={image.src} alt={image.alt} width={image.width} height={image.height} fetchPriority="low" />}
+	</figure>
 </section>
 
 <style>
 	@layer component {
-		.item-container {
-			--_stack-margin-base: 1rem;
-
-			container: book-item / inline-size;
-			line-height: var(--line-height-narrow);
-		}
-
-		.item {
+		.book-item {
 			display: block grid;
-			grid-template-areas: 'image text';
-			grid-template-columns: auto minmax(0, 1fr);
-			gap: 15px;
+			grid:
+				'image title' auto
+				'image summary' auto
+				'image details' auto
+				'image link' 1fr / max-content minmax(0, 1fr);
+			gap: 0 15px;
+		}
 
-			@container book-item (inline-size <= calc(160px + 1px * 2 + 15px + 8em)) {
-				grid-template-areas:
-					'text'
-					'image';
+		.title {
+			grid-area: title;
+			font-size: calc(100% * pow(var(--font-ratio), 1));
+			font-weight: var(--font-weight-bold);
+		}
+
+		.summary {
+			grid-area: summary;
+			margin-block-start: 0.25em;
+			font-size: calc(100% / pow(var(--font-ratio), 1));
+
+			& :global(b) {
+				font-weight: unset;
 			}
 		}
 
-		.text {
-			grid-area: text;
+		.details {
+			grid-area: details;
+			margin-block-start: 1em;
+		}
 
-			& > * + .summary {
-				margin-block-start: calc(var(--_stack-margin-base) / 4);
-			}
-
-			& > * + .details,
-			& > * + .link {
-				margin-block-start: var(--_stack-margin-base);
-			}
-
-			& > .details + .link {
-				margin-block-start: calc(var(--_stack-margin-base) / 2);
-			}
+		.link {
+			grid-area: link;
+			margin-block-start: 1em;
 		}
 
 		.image {
@@ -105,20 +106,24 @@ const linkId = getHTMLId();
 			}
 		}
 
-		.title {
-			font-size: calc(100% * pow(var(--font-ratio), 1));
-			font-weight: var(--font-weight-bold);
-		}
+		@container book (inline-size <= calc(160px + 1px * 2 + 15px + 8em)) {
+			.item {
+				grid:
+					'title'
+					'summary'
+					'image'
+					'details'
+					'link' / minmax(0, 1fr);
 
-		.summary {
-			font-size: calc(100% / pow(var(--font-ratio), 1));
-
-			& :global(b) {
-				font-weight: unset;
+				& + & {
+					border-block-start: 1px solid var(--border-color-light);
+					padding-block-start: 2em;
+				}
 			}
-		}
 
-		.link {
+			.image {
+				margin-block-start: 1em;
+			}
 		}
 	}
 </style>
