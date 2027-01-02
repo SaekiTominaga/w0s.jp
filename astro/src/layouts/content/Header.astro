@@ -1,29 +1,55 @@
 ---
 import Breadcrumb from '@components/content-header&footer/Breadcrumb.astro';
-import Description from '@components/content-header&footer/Description.astro';
 import LocalNav from '@components/content-header&footer/LocalNav.astro';
 import Title from '@components/content-header&footer/Title.astro';
 import Toc from '@components/content-header&footer/Toc.astro';
-import type { TocData } from '@util/toc.ts';
+import Updated from '@components/content-header&footer/Updated.astro';
+import { getData as getTocData } from '@util/toc.ts';
+import type { DOMWindow } from 'jsdom';
 import type { StructuredData } from '../../../@types/util.d.ts';
 
 interface Props {
+	window: DOMWindow;
 	pagePath: string;
 	structuredData: StructuredData;
-	tocData?: TocData[];
+	toc: boolean;
 }
 
-const { pagePath, structuredData, tocData } = Astro.props;
+const { window, pagePath, structuredData, toc } = Astro.props;
+
+const tocData = toc ? getTocData(window) : undefined;
 ---
 
-<div class="l-content__header">
-	<Breadcrumb data={structuredData.breadcrumb} />
+{structuredData.breadcrumb !== undefined && (
+	<div class="l-content__breadcrumb">
+		<Breadcrumb data={structuredData.breadcrumb} />
+	</div>
+)}
 
-	<Title title={structuredData.title} heading={structuredData.heading} subHeading={structuredData.subHeading} dateModified={structuredData.dateModified} />
-
-	<LocalNav data={structuredData.localNav} pagePath={pagePath} />
-
-	<Description data={structuredData.description} />
-
-	<Toc data={tocData} direction={structuredData.tocDirection} />
+<div class="l-content__title">
+	<Title title={structuredData.title} heading={structuredData.heading} subHeading={structuredData.subHeading} />
 </div>
+
+{structuredData.dateModified !== undefined && (
+	<div class="l-content__updated">
+		<Updated date={structuredData.dateModified} />
+	</div>
+)}
+
+{structuredData.localNav !== undefined && (
+	<div class="l-content__nav">
+		<LocalNav data={structuredData.localNav} pagePath={pagePath} />
+	</div>
+)}
+
+{structuredData.description !== undefined && (
+	<div class="l-content__description">
+		<p>{structuredData.description}</p>
+	</div>
+)}
+
+{tocData !== undefined && tocData.length >= 2 && (
+	<div class="l-content__toc">
+		<Toc data={tocData} direction={structuredData.tocDirection} />
+	</div>
+)}

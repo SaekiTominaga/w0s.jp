@@ -1,6 +1,6 @@
-import { defineCollection } from 'astro:content';
 import { file } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { defineCollection } from 'astro:content';
 
 /* 更新情報 */
 const updateSchema = z.object({

@@ -4,107 +4,168 @@
 
 .l-page {
 	display: block grid;
+	container: page / inline-size;
 }
 
 /* ===== ページヘッダー ===== */
 .l-header {
-	display: block grid;
-	container: header / inline-size;
-	grid-template-areas:
-		"site utility"
-		"nav  nav    ";
-	grid-column: header;
-	gap: 20px;
-	padding-block: 10px 40px;
-	line-height: var(--line-height-narrow);
+	--_search-inline-size: min(16rem, 100%);
 
-	@media (width <= 54em) {
-		grid-template-areas:
-			"site   "
-			"utility"
-			"nav    ";
-	}
+	grid-area: header;
+	column-gap: 2rem;
+	padding-block: 1rem 2rem;
 }
 
-/* サイトロゴ */
-.l-header__site {
-	grid-column: site;
-}
-
-/* ユーティリティー */
-.l-header__utility {
-	display: block flex;
-	flex-wrap: wrap;
-	grid-column: utility;
-	gap: 10px 20px;
-	align-items: flex-end;
-	justify-content: flex-end;
-}
-
-/* フィードリンク */
-.l-header__feed {
-}
-
-/* サイト内検索 */
-.l-header__search {
-	inline-size: min(16em, 100%);
-}
-
-/* ===== グローバルナビ ===== */
 .l-header__gnav {
 	--_padding-inline: max(calc((100dvi - var(--page-max-width)) / 2), 0px);
 
-	display: block flex;
-	flex-wrap: nowrap;
-	grid-column: nav;
-	justify-content: center;
+	display: block grid;
+	grid-area: nav;
 	margin-inline: min(calc(0px - var(--_padding-inline)), calc(0px - var(--page-padding-inline)));
-	border-block-width: 1px;
-	border-inline-width: 0;
-	border-style: solid;
-	border-color: var(--border-color-light);
+	border-block: 1px solid var(--border-color-light);
 	background-color: var(--bgcolor-light);
 	padding-inline: var(--_padding-inline);
+}
 
-	& > * {
-		inline-size: min(100%, var(--page-max-width));
+@container page (inline-size > 54rem) {
+	.l-header {
+		display: block grid;
+		grid:
+			"site feed search" auto
+			"nav  nav  nav   " auto / minmax(0, 1fr) auto var(--_search-inline-size);
+		align-items: end;
+	}
+
+	.l-header__site {
+		grid-area: site;
+	}
+
+	.l-header__feed {
+		grid-area: feed;
+	}
+
+	.l-header__search {
+		grid-area: search;
+	}
+
+	.l-header__gnav {
+		grid-area: nav;
+		margin-block-start: 1.5rem;
+	}
+}
+
+@container page (inline-size <= 54rem) {
+	.l-header {
+		display: block flex;
+		flex-wrap: wrap;
+		align-items: end;
+		justify-content: end;
+	}
+
+	.l-header__site {
+		flex: 100%;
+	}
+
+	.l-header__feed {
+		margin-block-start: 2.5rem;
+	}
+
+	.l-header__search {
+		flex: 0 var(--_search-inline-size);
+		margin-block-start: 0.5rem;
+	}
+
+	.l-header__gnav {
+		flex: 100%;
+		margin-block-start: 1.5rem;
 	}
 }
 
 /* ===== コンテンツエリア ===== */
 .l-content {
 	container: content / inline-size;
-	grid-column: content;
+	grid-area: content;
 
 	/* サイドバーがない場合は全幅で表示 */
 	&:not(:has(+ .l-sidebar)) {
-		grid-column: content / sidebar;
+		grid-area: content / content / sidebar / sidebar;
 	}
 }
 
-.l-content__header {
-	& > * + * {
-		margin-block-start: calc(var(--stack-margin-base) * 2);
+.l-content__breadcrumb {
+	display: block grid;
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.l-content__title {
+	display: block grid;
+	grid-template-columns: minmax(0, 1fr);
+
+	&:not(:first-child) {
+		margin-block-start: 0.75rem;
 	}
+}
+
+.l-content__updated {
+	display: block grid;
+	grid-template-columns: minmax(0, 1fr);
+	justify-items: end;
+
+	&:not(:first-child) {
+		margin-block-start: 0.5rem;
+	}
+}
+
+.l-content__nav {
+	display: block grid;
+	grid-template-columns: minmax(0, 1fr);
+	margin-inline: auto;
+	inline-size: min(50rem, 100%);
+
+	&:not(:first-child) {
+		margin-block-start: 3rem;
+	}
+}
+
+.l-content__description {
+	display: block grid;
+	grid-template-columns: minmax(0, 1fr);
+	margin-inline: auto;
+	inline-size: min(50rem, 90%);
+
+	&:not(:first-child) {
+		margin-block-start: 3rem;
+	}
+}
+
+.l-content__toc {
+	display: block grid;
+	grid-template-columns: minmax(0, 1fr);
+
+	&:not(:first-child) {
+		margin-block-start: 3rem;
+	}
+}
+
+.l-content__contact {
+	display: block grid;
+	grid-template-columns: minmax(0, 1fr);
+	margin-block-start: 5rem;
 }
 
 .l-content__body {
-	.l-content__header + & {
-		margin-block-start: 80px;
+	&:not(:first-child) {
+		margin-block-start: 5rem;
 	}
 
 	:is(&, & form) > * + * {
 		margin-block-start: var(--stack-margin-base);
 	}
-}
 
-.l-content__footer {
-	margin-block-start: 120px;
-
-	&:not(:empty) {
-		&::before {
+	&:not(:last-child) {
+		&::after {
 			display: block flow;
-			margin-block: 60px;
+			margin-block: 5rem;
 			margin-inline: auto;
 			border-block-start: 1px solid;
 			border-image: linear-gradient(to right, transparent 0%, var(--color-lightgray) 50%, transparent 100%) 1 / 1px;
@@ -112,24 +173,23 @@
 			content: "";
 		}
 	}
-
-	& > * + * {
-		margin-block-start: calc(var(--stack-margin-base) * 2);
-	}
 }
 
 /* ===== サイドバー ===== */
 .l-sidebar {
-	container: sidebar / inline-size;
-	grid-column: sidebar;
-	line-height: var(--line-height-narrow);
+	display: block grid;
+	grid-area: sidebar;
+	grid-template-columns: minmax(0, 1fr);
+	row-gap: 2.5rem;
+	align-self: start;
 }
 
 /* ===== 宣伝 ===== */
 .l-cm {
-	container: cm / inline-size;
-	grid-column: cm;
-	margin-block-start: 100px;
+	display: block grid;
+	grid-area: cm;
+	grid-template-columns: minmax(0, 1fr);
+	margin-block-start: 10rem;
 }
 
 /* ===== ページフッター ===== */
@@ -138,33 +198,38 @@
 
 	display: block grid;
 	container: footer / inline-size;
-	grid-template: "content" auto / 1fr;
-	grid-column: footer;
-	margin-block-start: 80px;
+	grid-area: footer;
+	grid-template-columns: minmax(0, 1fr);
+	margin-block-start: 5rem;
 	margin-inline: calc(0px - var(--_padding-inline));
 	border-block-start: 1px solid var(--border-color-light);
 	background-color: var(--bgcolor-light);
-	padding-block: 50px;
+	padding-block: 2.5rem;
 	padding-inline: var(--_padding-inline);
-	line-height: var(--line-height-narrow);
 }
 
 /* サイトナビゲーション */
 .l-footer__nav {
-	container: footer-nav / inline-size;
-	grid-column: content;
+	display: block grid;
+	grid-template-columns: minmax(0, 1fr);
 }
 
 /* ソーシャルメディア */
 .l-footer__social {
-	container: footer-social / inline-size;
-	grid-column: content;
-	margin-block-start: 2em;
+	display: block grid;
+	grid-template-columns: minmax(0, 1fr);
+	margin-block-start: 2rem;
+
+	@container footer (inline-size >= 360px) {
+		justify-items: end;
+	}
 }
 
 /* アドセンス */
 .l-footer__ads {
-	container: footer-ads / inline-size;
-	grid-column: content;
-	margin-block-start: 8em;
+	display: block grid;
+	grid-template-columns: minmax(0, 1fr);
+	margin-block-start: 8rem;
+	margin-inline: auto;
+	inline-size: min(100%, 960px);
 }

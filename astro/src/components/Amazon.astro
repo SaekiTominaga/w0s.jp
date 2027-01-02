@@ -20,109 +20,100 @@ const dateDayjs = date !== undefined ? dayjs(date) : undefined;
 
 	<p class="item">
 		<a href={`https://www.amazon.co.jp/dp/${asin}/ref=nosim?tag=w0s.jp-22`} rel="external">
-			<span class="thumb">
-				<img src={`https://m.media-amazon.com/images/I/${imageId}._SL160_.jpg`} srcset={`https://m.media-amazon.com/images/I/${imageId}._SL320_.jpg 2x`} alt="" width={imageWidth} height={imageHeight} class="image" />
+			<span class="title">
+				<span class="link">{title}</span>
 			</span>
-			<span class="title">{title}</span>
+			<span class="thumb">
+				<img src={`https://m.media-amazon.com/images/I/${imageId}._SL160_.jpg`} srcset={`https://m.media-amazon.com/images/I/${imageId}._SL320_.jpg 2x`} alt="" width={imageWidth} height={imageHeight} />
+			</span>
 		</a>
-		{dateDayjs !== undefined && <span class="date">{dateDayjs.format('YYYY年M月D日')}発売</span>}
+		{dateDayjs !== undefined && <span class="meta">{dateDayjs.format('YYYY年M月D日')}発売</span>}
 	</p>
 </div>
 
 <style>
 	@layer component {
 		.amazon {
-			--_bg-color: oklch(95% 0.05 66.67deg);
+			--_bg-color: oklch(from var(--color-orange) calc(l + 0.15) calc(c - 0.125) h);
+			--_padding: 16px;
 
 			border: 1px solid var(--_bg-color);
 			border-radius: var(--border-radius-large);
 			background-color: var(--_bg-color);
+			padding: var(--_padding);
 			inline-size: min(30em, 100%);
 			line-height: var(--line-height-narrow);
 			color: var(--color-black);
 		}
 
 		.label {
-			display: inline flow-root;
-			margin-block-start: -1px;
-			margin-inline-start: -1px;
+			margin-block-start: calc(0px - 1px - var(--_padding));
+			margin-inline-start: calc(0px - 1px - var(--_padding));
 			border: 1px solid oklch(from var(--_bg-color) l calc(c + 0.1) h);
 			border-start-start-radius: calc(var(--border-radius-large) - 1px);
 			border-end-end-radius: calc(var(--border-radius-large) - 1px);
 			background-color: oklch(from var(--_bg-color) l calc(c + 0.1) h);
-			padding-block: 0.5em;
-			padding-inline: 0.5lh;
-			vertical-align: top;
+			padding: 0.5em;
+			inline-size: fit-content;
 			font-size: calc(100% / pow(var(--font-ratio), 2));
 			font-weight: var(--font-weight-bold);
 		}
 
-		/* stylelint-disable property-layout-mappings, unit-layout-mappings */
 		.item {
-			--_gap: 15px;
-			--_bullet-inline-size: 0.45em;
 			--_bullet-block-size: 0.75em;
+			--_bullet-inline-size: 0.45em;
 			--_bullet-color: var(--link-color-bullet);
 			--_bullet-gap: 0.5em;
-			--_image-width: min(160px, 30dvw);
-			--_image-height: 160px;
 
-			contain: layout;
-			margin: 1em min(1dvi, 1em);
-			padding-inline: calc(var(--_image-width) + var(--_gap) + var(--_bullet-inline-size) + var(--_bullet-gap)) 0;
-			min-height: calc(var(--_image-height));
+			display: block grid;
+			grid:
+				'image title' auto
+				'image meta ' 1fr / max-content minmax(0, 1fr);
+			gap: 0.5em calc(24px + var(--_bullet-inline-size) + var(--_bullet-gap));
+			margin-block-start: 1em;
 
-			& > :any-link {
+			& > :global(a) {
+				display: block grid;
+				grid: subgrid / subgrid;
+				grid-area: image / image / meta / meta;
 				outline: none;
 				color: var(--color-darkgray);
+				pointer-events: none;
+			}
+		}
 
-				&:hover {
-					text-shadow: var(--text-shadow-length) var(--text-shadow-color);
+		/* 商品タイトル */
+		.title {
+			grid-area: title;
+
+			/* リンクテキストが複数行になった時の Firefox におけるフォーカスリングの見た目改善 */
+			@supports (-moz-appearance: none) {
+				border-radius: var(--border-radius-small);
+
+				:global(:focus) & {
+					outline: var(--outline-width) solid var(--outline-color);
+					outline-offset: var(--outline-offset-linkonly);
+					inline-size: fit-content;
 				}
 			}
 		}
 
-		/* 画像エリア */
-		.thumb {
-			display: inline flex;
-			position: absolute;
-			inset-block-start: 0;
-			inset-inline: 0 auto;
-			flex-wrap: nowrap;
-			justify-content: center;
-			width: var(--_image-width);
-			pointer-events: none;
-		}
-
-		/* 商品画像 */
-		.image {
-			display: block flow;
-			background-color: var(--color-white);
-			max-width: var(--_image-width);
-			height: auto;
-			max-height: var(--_image-height);
-			color: var(--color-black);
+		/* 商品テキストリンク */
+		.link {
+			margin-inline-start: calc(0px - var(--_bullet-inline-size) - var(--_bullet-gap));
+			border-radius: var(--border-radius-small);
+			font-weight: var(--font-weight-bold);
 			pointer-events: auto;
 
-			:focus & {
-				outline: var(--outline-width-bold) solid var(--outline-color);
-				outline-offset: -1px;
+			@supports not (-moz-appearance: none) {
+				:global(:focus) & {
+					outline: var(--outline-width) solid var(--outline-color);
+					outline-offset: var(--outline-offset-linkonly);
+				}
 			}
 
-			:any-link:hover & {
-				box-shadow: var(--box-shadow-length-standout) oklch(from var(--_bg-color) calc(l - 0.1) calc(c + 0.1) h);
-			}
-		}
-		/* stylelint-enable property-layout-mappings, unit-layout-mappings */
-
-		/* 商品タイトル */
-		.title {
-			margin-inline-start: calc(0px - var(--_bullet-inline-size) - var(--_bullet-gap));
-			font-weight: var(--font-weight-bold);
-
-			:focus & {
-				outline: var(--outline-width) solid var(--outline-color);
-				outline-offset: var(--outline-offset-linkonly);
+			:global(:any-link:hover) & {
+				text-shadow: var(--text-shadow-length) var(--text-shadow-color);
 			}
 
 			&::before {
@@ -137,10 +128,35 @@ const dateDayjs = date !== undefined ? dayjs(date) : undefined;
 		}
 
 		/* 発売日 */
-		.date {
-			display: block flow;
-			margin-block-start: 1em;
+		.meta {
+			grid-area: meta;
+			margin-block-start: 0.5em;
 			font-size: calc(100% / pow(var(--font-ratio), 1));
 		}
+
+		/* 商品画像 */
+		/* stylelint-disable property-layout-mappings, unit-layout-mappings */
+		.thumb {
+			display: block grid;
+			grid-area: image;
+			justify-content: center;
+
+			& > :global(img) {
+				background-color: var(--color-white);
+				max-width: 20dvw;
+				height: auto;
+				color: var(--color-black);
+				pointer-events: auto;
+
+				:global(:focus) & {
+					outline: var(--outline-width-bold) solid var(--outline-color);
+				}
+
+				:global(:any-link:hover) & {
+					box-shadow: var(--box-shadow-length-standout) oklch(from var(--_bg-color) calc(l - 0.1) calc(c + 0.1) h);
+				}
+			}
+		}
+		/* stylelint-enable property-layout-mappings, unit-layout-mappings */
 	}
 </style>

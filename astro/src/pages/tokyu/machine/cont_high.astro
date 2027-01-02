@@ -1,51 +1,51 @@
 ---
-import Layout from '@layouts/Tokyu.astro';
 import Anchor from '@components/+phrasing/Anchor.astro';
 import AnchorPhoto from '@components/+phrasing/AnchorPhoto.astro';
 import DateWareki from '@components/+phrasing/DateWareki.astro';
 import DocBook from '@components/+phrasing/DocBook.astro';
 import DocMagazine from '@components/+phrasing/DocMagazine.astro';
+import MyImage from '@components/+phrasing/MyImage.astro';
+import NoteRef from '@components/+phrasing/NoteRef.astro';
 import Embedded from '@components/Embedded.astro';
 import Grid from '@components/Grid.astro';
 import GridItem from '@components/GridItem.astro';
-import MyImage from '@components/+phrasing/MyImage.astro';
 import Note from '@components/Note.astro';
-import NoteRef from '@components/+phrasing/NoteRef.astro';
 import NoteRefContent from '@components/NoteRefContent.astro';
 import Section from '@components/Section.astro';
 import Table from '@components/Table.astro';
-import image_PE11A_nagano2510 from '@image/tokyu/machine/cont/PE11A_nagano2510.jpg';
-import image_PE11B_kumamoto5102A from '@image/tokyu/machine/cont/PE11B_kumamoto5102A.jpg';
-import image_JP15A_gakunan5102 from '@image/tokyu/machine/cont/JP15-A_gakunan5102.jpg';
-import image_MR_matsumoto5005 from '@image/tokyu/machine/cont/MR_matsumoto5005.jpg';
+import image_CS20A_hokuriku7102 from '@image/tokyu/machine/cont/CS20A_hokuriku7102.jpg';
 import image_ES754A_konan6006 from '@image/tokyu/machine/cont/ES754A_konan6006.jpg';
-import image_RG305B_konan6006 from '@image/tokyu/machine/cont/RG305-B_konan6006.jpg';
-import image_SA_konan6008 from '@image/tokyu/machine/cont/SA_konan6008.jpg';
-import image_MR_konan6008 from '@image/tokyu/machine/cont/MR_konan6008.jpg';
-import image_RG305B_fukushima7105 from '@image/tokyu/machine/cont/RG305-B_fukushima7105.jpg';
-import image_TA_fukushima7105 from '@image/tokyu/machine/cont/TA_fukushima7105.jpg';
+import image_ES754A_mizuma7003 from '@image/tokyu/machine/cont/ES754A_mizuma7003.jpg';
+import image_ES764A_ueda7255 from '@image/tokyu/machine/cont/ES764-A_ueda7255.jpg';
+import image_FCCH5B_toyohashi1803 from '@image/tokyu/machine/cont/FC-CH-5B_toyohashi1803.jpg';
+import image_FC_konan7034 from '@image/tokyu/machine/cont/FC_konan7034.jpg';
+import image_JP15A_gakunan5102 from '@image/tokyu/machine/cont/JP15-A_gakunan5102.jpg';
 import image_MC11_meitetsu7028 from '@image/tokyu/machine/cont/MC-11_meitetsu7028.jpg';
 import image_MM10B_fukui2031 from '@image/tokyu/machine/cont/MM-10B_fukui203-1.jpg';
-import image_ES754A_mizuma7003 from '@image/tokyu/machine/cont/ES754A_mizuma7003.jpg';
-import image_RG305B_konan7021 from '@image/tokyu/machine/cont/RG305-B_konan7021.jpg';
-import image_SA_mizuma1001 from '@image/tokyu/machine/cont/SA_mizuma1001.jpg';
 import image_MMCHTR10A_konan7040 from '@image/tokyu/machine/cont/MMC-HTR-10A_konan7040.jpg';
-import image_FC_konan7034 from '@image/tokyu/machine/cont/FC_konan7034.jpg';
-import image_URBPH_konan7034 from '@image/tokyu/machine/cont/URB-PH_konan7034.jpg';
-import image_MR_konan7032 from '@image/tokyu/machine/cont/MR_konan7032.jpg';
 import image_MMCHTR10B_7290 from '@image/tokyu/machine/cont/MMC-HTR-10B_7290.jpg';
-import image_FCCH5B_toyohashi1803 from '@image/tokyu/machine/cont/FC-CH-5B_toyohashi1803.jpg';
-import image_URBPH_toyohashi1806 from '@image/tokyu/machine/cont/URB-PH_toyohashi1806.jpg';
-import image_MR_toyohashi1804 from '@image/tokyu/machine/cont/MR_toyohashi1804.jpg';
-import image_ES764A_ueda7255 from '@image/tokyu/machine/cont/ES764-A_ueda7255.jpg';
-import image_RG303B_ueda7254 from '@image/tokyu/machine/cont/RG303-B_ueda7254.jpg';
-import image_SA_ueda7252 from '@image/tokyu/machine/cont/SA_ueda7252.jpg';
-import image_MR_ueda7255 from '@image/tokyu/machine/cont/MR_ueda7255.jpg';
-import image_CS20A_hokuriku7102 from '@image/tokyu/machine/cont/CS20A_hokuriku7102.jpg';
-import image_SA_hokuriku7201 from '@image/tokyu/machine/cont/SA_hokuriku7201.jpg';
-import image_WFL_hokuriku7202 from '@image/tokyu/machine/cont/WFL_hokuriku7202.jpg';
 import image_MR_hokuriku7202 from '@image/tokyu/machine/cont/MR_hokuriku7202.jpg';
+import image_MR_konan6008 from '@image/tokyu/machine/cont/MR_konan6008.jpg';
+import image_MR_konan7032 from '@image/tokyu/machine/cont/MR_konan7032.jpg';
+import image_MR_matsumoto5005 from '@image/tokyu/machine/cont/MR_matsumoto5005.jpg';
 import image_MR_nagano2510 from '@image/tokyu/machine/cont/MR_nagano2510.jpg';
+import image_MR_toyohashi1804 from '@image/tokyu/machine/cont/MR_toyohashi1804.jpg';
+import image_MR_ueda7255 from '@image/tokyu/machine/cont/MR_ueda7255.jpg';
+import image_PE11A_nagano2510 from '@image/tokyu/machine/cont/PE11A_nagano2510.jpg';
+import image_PE11B_kumamoto5102A from '@image/tokyu/machine/cont/PE11B_kumamoto5102A.jpg';
+import image_RG303B_ueda7254 from '@image/tokyu/machine/cont/RG303-B_ueda7254.jpg';
+import image_RG305B_fukushima7105 from '@image/tokyu/machine/cont/RG305-B_fukushima7105.jpg';
+import image_RG305B_konan6006 from '@image/tokyu/machine/cont/RG305-B_konan6006.jpg';
+import image_RG305B_konan7021 from '@image/tokyu/machine/cont/RG305-B_konan7021.jpg';
+import image_SA_hokuriku7201 from '@image/tokyu/machine/cont/SA_hokuriku7201.jpg';
+import image_SA_konan6008 from '@image/tokyu/machine/cont/SA_konan6008.jpg';
+import image_SA_mizuma1001 from '@image/tokyu/machine/cont/SA_mizuma1001.jpg';
+import image_SA_ueda7252 from '@image/tokyu/machine/cont/SA_ueda7252.jpg';
+import image_TA_fukushima7105 from '@image/tokyu/machine/cont/TA_fukushima7105.jpg';
+import image_URBPH_konan7034 from '@image/tokyu/machine/cont/URB-PH_konan7034.jpg';
+import image_URBPH_toyohashi1806 from '@image/tokyu/machine/cont/URB-PH_toyohashi1806.jpg';
+import image_WFL_hokuriku7202 from '@image/tokyu/machine/cont/WFL_hokuriku7202.jpg';
+import Layout from '@layouts/Tokyu.astro';
 import type { StructuredData } from '../../../../@types/util.d.ts';
 
 const structuredData: StructuredData = {
@@ -76,7 +76,10 @@ const structuredData: StructuredData = {
 	<Section id="introduction">
 		<Fragment slot="heading">概要</Fragment>
 
-		<p><DateWareki value="1954" />に登場した旧5000系は旧来の吊り掛け式電車とは一線を画した高性能車で、東急電車で初めて発電ブレーキを搭載するなど制御まわりも革新されました。</p>
+		<p>
+			<DateWareki value="1954" />
+			に登場した旧5000系は旧来の吊り掛け式電車とは一線を画した高性能車で、東急電車で初めて発電ブレーキを搭載するなど制御まわりも革新されました。
+		</p>
 
 		<p>続く旧6000系では複巻電動機による電力回生ブレーキが導入されましたが、その分巻界磁電流の制御は電機メーカーによりそれぞれ異なった特徴的な方式が採用、旧7000系や7200系でも同様に2種類の方式が混在した状況の中、それぞれが独自に改良を重ねてゆく試行錯誤の様子が覗えるものとなっています。</p>
 
@@ -95,8 +98,12 @@ const structuredData: StructuredData = {
 			</thead>
 			<tbody>
 				<tr>
-					<td>5000系<small>（デハ5001〜5020）</small></td>
-					<td><Anchor href="#pe-11" bullet={true}>PE-11A</Anchor></td>
+					<td>
+						5000系<small>（デハ5001〜5020）</small>
+					</td>
+					<td>
+						<Anchor href="#pe-11" bullet={true}>PE-11A</Anchor>
+					</td>
 					<td rowspan="2">東芝</td>
 					<td>1954年</td>
 					<td rowspan="2">直巻 110kW×4</td>
@@ -104,13 +111,25 @@ const structuredData: StructuredData = {
 					<td rowspan="2">カム軸</td>
 				</tr>
 				<tr>
-					<td>5000系G<small>（デハ5021<NoteRef type="ref" by="pe11-b-5021" />〜）</small></td>
-					<td><Anchor href="#pe-11" bullet={true}>PE-11B</Anchor></td>
+					<td>
+						5000系G
+						<small>
+							（デハ5021
+							<NoteRef type="ref" by="pe11-b-5021" />
+							〜）
+						</small>
+					</td>
+					<td>
+						<Anchor href="#pe-11" bullet={true}>PE-11B</Anchor>
+					</td>
 					<td>1956年</td>
 				</tr>
 				<tr>
 					<td>デハ200形</td>
-					<td><Anchor href="#ab-54-6mdb" bullet={true}>AB-54-6MDB</Anchor><NoteRef type="ref" by="ab-54-6mdb-name" /></td>
+					<td>
+						<Anchor href="#ab-54-6mdb" bullet={true}>AB-54-6MDB</Anchor>
+						<NoteRef type="ref" by="ab-54-6mdb-name" />
+					</td>
 					<td>三菱</td>
 					<td>1955年</td>
 					<td>直巻 38kW×4</td>
@@ -118,8 +137,13 @@ const structuredData: StructuredData = {
 					<td class="u-cell -center">―</td>
 				</tr>
 				<tr>
-					<td>6000系<small>（東洋車、A編成）</small></td>
-					<td><Anchor href="#es753-a" bullet={true}>ACRF-H4100-753A</Anchor><NoteRef type="ref" by="es753-a-name" /></td>
+					<td>
+						6000系<small>（東洋車、A編成）</small>
+					</td>
+					<td>
+						<Anchor href="#es753-a" bullet={true}>ACRF-H4100-753A</Anchor>
+						<NoteRef type="ref" by="es753-a-name" />
+					</td>
 					<td>東洋</td>
 					<td>1960年</td>
 					<td>複巻 100kW×4</td>
@@ -127,8 +151,13 @@ const structuredData: StructuredData = {
 					<td>FR</td>
 				</tr>
 				<tr>
-					<td>6000系<small>（東芝車、B編成）</small></td>
-					<td><Anchor href="#mm-101a" bullet={true}>MM-101A</Anchor><NoteRef type="ref" by="mm-101a-name" /></td>
+					<td>
+						6000系<small>（東芝車、B編成）</small>
+					</td>
+					<td>
+						<Anchor href="#mm-101a" bullet={true}>MM-101A</Anchor>
+						<NoteRef type="ref" by="mm-101a-name" />
+					</td>
 					<td>東芝</td>
 					<td>1960年</td>
 					<td>複巻 85kW×4</td>
@@ -136,8 +165,13 @@ const structuredData: StructuredData = {
 					<td>ブースター</td>
 				</tr>
 				<tr>
-					<td>6000系<small>（東洋車、C編成）</small></td>
-					<td><Anchor href="#es753-a" bullet={true}>ACRF-H4120-754A</Anchor><NoteRef type="ref" by="es754-a-6000-name" /></td>
+					<td>
+						6000系<small>（東洋車、C編成）</small>
+					</td>
+					<td>
+						<Anchor href="#es753-a" bullet={true}>ACRF-H4120-754A</Anchor>
+						<NoteRef type="ref" by="es754-a-6000-name" />
+					</td>
 					<td rowspan="2">東洋</td>
 					<td>1961年</td>
 					<td>複巻 120kW×4</td>
@@ -145,14 +179,23 @@ const structuredData: StructuredData = {
 					<td rowspan="2">FR</td>
 				</tr>
 				<tr>
-					<td>7000系<small>（東洋車、1〜2次車）</small></td>
-					<td><Anchor href="#es754-a" bullet={true}>ACRF-H860-754A</Anchor><NoteRef type="ref" by="es754-a-7000-name" /></td>
+					<td>
+						7000系<small>（東洋車、1〜2次車）</small>
+					</td>
+					<td>
+						<Anchor href="#es754-a" bullet={true}>ACRF-H860-754A</Anchor>
+						<NoteRef type="ref" by="es754-a-7000-name" />
+					</td>
 					<td>1962年</td>
 					<td>複巻 60kW×8</td>
 				</tr>
 				<tr>
-					<td>7000系<small>（東洋車、3〜10次車）</small></td>
-					<td><Anchor href="#es754-a" bullet={true}>ACRF-H860-757A</Anchor></td>
+					<td>
+						7000系<small>（東洋車、3〜10次車）</small>
+					</td>
+					<td>
+						<Anchor href="#es754-a" bullet={true}>ACRF-H860-757A</Anchor>
+					</td>
 					<td>東洋</td>
 					<td>1963年</td>
 					<td>複巻 60kW×8</td>
@@ -160,8 +203,13 @@ const structuredData: StructuredData = {
 					<td>FR</td>
 				</tr>
 				<tr>
-					<td>7000系<small>（日立車）</small></td>
-					<td><Anchor href="#mmc-htr-10a" bullet={true}>MMC-HTR-10A</Anchor><NoteRef type="ref" by="mmc-htr-10a-name" /></td>
+					<td>
+						7000系<small>（日立車）</small>
+					</td>
+					<td>
+						<Anchor href="#mmc-htr-10a" bullet={true}>MMC-HTR-10A</Anchor>
+						<NoteRef type="ref" by="mmc-htr-10a-name" />
+					</td>
 					<td>日立</td>
 					<td>1963年</td>
 					<td>複巻 70kW×8</td>
@@ -169,8 +217,12 @@ const structuredData: StructuredData = {
 					<td>カム軸</td>
 				</tr>
 				<tr>
-					<td>7200系<small>（日立車）</small></td>
-					<td><Anchor href="#mmc-htr-10b" bullet={true}>MMC-HTR-10B</Anchor></td>
+					<td>
+						7200系<small>（日立車）</small>
+					</td>
+					<td>
+						<Anchor href="#mmc-htr-10b" bullet={true}>MMC-HTR-10B</Anchor>
+					</td>
 					<td>日立</td>
 					<td>1967年</td>
 					<td>複巻 110kW×4</td>
@@ -178,8 +230,12 @@ const structuredData: StructuredData = {
 					<td>カム軸</td>
 				</tr>
 				<tr>
-					<td>7200系<small>（東洋車）</small></td>
-					<td><Anchor href="#es764-a" bullet={true}>ACRF-H4110-764A</Anchor></td>
+					<td>
+						7200系<small>（東洋車）</small>
+					</td>
+					<td>
+						<Anchor href="#es764-a" bullet={true}>ACRF-H4110-764A</Anchor>
+					</td>
 					<td>東洋</td>
 					<td>1967年</td>
 					<td>複巻 110kW×4</td>
@@ -189,8 +245,12 @@ const structuredData: StructuredData = {
 			</tbody>
 			<tbody>
 				<tr>
-					<td>7000系<small>（北陸鉄道譲渡車）</small></td>
-					<td><Anchor href="#cs-20a" bullet={true}>CS-20A</Anchor></td>
+					<td>
+						7000系<small>（北陸鉄道譲渡車）</small>
+					</td>
+					<td>
+						<Anchor href="#cs-20a" bullet={true}>CS-20A</Anchor>
+					</td>
 					<td>(複数)</td>
 					<td></td>
 					<td>直巻 120kW×4</td>
@@ -200,19 +260,33 @@ const structuredData: StructuredData = {
 			</tbody>
 		</Table>
 
-		<NoteRefContent id="pe11-b-5021"><DocMagazine name="鉄道ファン" date="1985年3月号" no={287} article="30才を迎えた“青ガエル”　東急5000系のあゆみ" authors={['宮田道一', '荻原俊夫']} pages={[45]} /></NoteRefContent>
+		<NoteRefContent id="pe11-b-5021">
+			<DocMagazine name="鉄道ファン" date="1985年3月号" no={287} article="30才を迎えた“青ガエル”　東急5000系のあゆみ" authors={['宮田道一', '荻原俊夫']} pages={[45]} />
+		</NoteRefContent>
 
-		<NoteRefContent id="ab-54-6mdb-name"><DocMagazine name="電気鉄道" date="1955年9月号" no={88} article="東京急行玉川線の連接車" authors={['白石安之']} pages={[12]} url="https://dl.ndl.go.jp/pid/2313824/1/9" /></NoteRefContent>
+		<NoteRefContent id="ab-54-6mdb-name">
+			<DocMagazine name="電気鉄道" date="1955年9月号" no={88} article="東京急行玉川線の連接車" authors={['白石安之']} pages={[12]} url="https://dl.ndl.go.jp/pid/2313824/1/9" />
+		</NoteRefContent>
 
-		<NoteRefContent id="es753-a-name"><DocMagazine name="電気車の科学" date="1960年5月号" no={145} article="東京急行新ステンレスカー6000形について" authors={['白石安之']} pages={[17]} /></NoteRefContent>
+		<NoteRefContent id="es753-a-name">
+			<DocMagazine name="電気車の科学" date="1960年5月号" no={145} article="東京急行新ステンレスカー6000形について" authors={['白石安之']} pages={[17]} />
+		</NoteRefContent>
 
-		<NoteRefContent id="mm-101a-name"><DocMagazine name="東芝レビュー" date="1960年8月号" no={127} article="新製品紹介" pages={[949]} url="https://dl.ndl.go.jp/pid/3253820/1/53" /></NoteRefContent>
+		<NoteRefContent id="mm-101a-name">
+			<DocMagazine name="東芝レビュー" date="1960年8月号" no={127} article="新製品紹介" pages={[949]} url="https://dl.ndl.go.jp/pid/3253820/1/53" />
+		</NoteRefContent>
 
-		<NoteRefContent id="es754-a-6000-name"><DocMagazine name="鉄道ピクトリアル" date="1972年9月号" no={269} article="私鉄車両めぐり〔93〕東京急行電鉄の車両" authors={['荻原二郎', '久原秀雄', '宮田道一']} pages={[78]} /></NoteRefContent>
+		<NoteRefContent id="es754-a-6000-name">
+			<DocMagazine name="鉄道ピクトリアル" date="1972年9月号" no={269} article="私鉄車両めぐり〔93〕東京急行電鉄の車両" authors={['荻原二郎', '久原秀雄', '宮田道一']} pages={[78]} />
+		</NoteRefContent>
 
-		<NoteRefContent id="es754-a-7000-name"><DocMagazine name="電気車の科学" date="1962年1月号" no={165} article="東京急行の7000形オールステンレス・カーについて (1)" authors={['白石安之']} pages={[10]} /></NoteRefContent>
+		<NoteRefContent id="es754-a-7000-name">
+			<DocMagazine name="電気車の科学" date="1962年1月号" no={165} article="東京急行の7000形オールステンレス・カーについて (1)" authors={['白石安之']} pages={[10]} />
+		</NoteRefContent>
 
-		<NoteRefContent id="mmc-htr-10a-name"><DocMagazine name="日立評論" date="1965年5月号" article="東京急行電鉄株式会社納7000形電車用停車用電力回生ブレーキ付電気品" authors={['今泉藤麿', '樋口徹', '神谷清']} pages={[45]} url="https://www.hitachihyoron.com/jp/archive/1960s/1965/05.html" /></NoteRefContent>
+		<NoteRefContent id="mmc-htr-10a-name">
+			<DocMagazine name="日立評論" date="1965年5月号" article="東京急行電鉄株式会社納7000形電車用停車用電力回生ブレーキ付電気品" authors={['今泉藤麿', '樋口徹', '神谷清']} pages={[45]} url="https://www.hitachihyoron.com/jp/archive/1960s/1965/05.html" />
+		</NoteRefContent>
 
 		<Note>機器形式は脚注のあるものを除き現車調査による。</Note>
 		<Note><q>東芝</q>は東京芝浦電気の略、<q>東洋</q>は東洋電機製造の略、<q>日立</q>は日立製作所の略、<q>三菱</q>は三菱電機の略。</Note>
@@ -254,23 +328,56 @@ const structuredData: StructuredData = {
 			</GridItem>
 		</Grid>
 
-		<p>黎明期の高性能車両として名高い旧5000系ですが、制御装置は東京芝浦電気<small>（現：東芝）</small>の MPE 型が使用されました。MPE 型制御装置はカム軸が抵抗短絡用と直並列切り換えや弱め界磁用などの2軸に分かれており、これらをフリーホイールを介し一つの電動機で操作するタイプであり、同じ年の京阪神急行電鉄<small>（現：阪急電鉄）</small>1000形にも導入されています。PE-11 型の運転上の主な特徴としては「弱め界磁」「マスコン操作による高加速」「発電ブレーキと制動ノッチ選択」が挙げられます。</p>
+		<p>
+			黎明期の高性能車両として名高い旧5000系ですが、制御装置は東京芝浦電気<small>（現：東芝）</small>の MPE 型が使用されました。MPE
+			型制御装置はカム軸が抵抗短絡用と直並列切り換えや弱め界磁用などの2軸に分かれており、これらをフリーホイールを介し一つの電動機で操作するタイプであり、同じ年の京阪神急行電鉄<small>（現：阪急電鉄）</small>1000形にも導入されています。PE-11
+			型の運転上の主な特徴としては「弱め界磁」「マスコン操作による高加速」「発電ブレーキと制動ノッチ選択」が挙げられます。
+		</p>
 
-		<p>弱め界磁機能は旧デハ3700形、デハ3800形に続き導入されたものですが、<a href="/tokyu/machine/cont_old#cs5">CS-5 型</a>とは異なり直巻電動機の回路に界磁分路を設けてその誘導抵抗（インダクティブ・シャント）により界磁を制御する方式で、その界磁分路抵抗器は主制御器箱の向かって左端の突き出た部分に格納されています。弱め界磁の実装は当時休止されていた東横線の急行運転復活を見越してのものでしたが<NoteRef type="ref" by="seiwa181" />、旧5000系では並列最終段に達した後の高速域だけでなく、起動時の力行1ノッチ段においても弱め界磁起動によるスムーズな発進が行われます。</p>
+		<p>
+			弱め界磁機能は旧デハ3700形、デハ3800形に続き導入されたものですが、<a href="/tokyu/machine/cont_old#cs5">CS-5 型</a>
+			とは異なり直巻電動機の回路に界磁分路を設けてその誘導抵抗（インダクティブ・シャント）により界磁を制御する方式で、その界磁分路抵抗器は主制御器箱の向かって左端の突き出た部分に格納されています。弱め界磁の実装は当時休止されていた東横線の急行運転復活を見越してのものでしたが
+			<NoteRef type="ref" by="seiwa181" />
+			、旧5000系では並列最終段に達した後の高速域だけでなく、起動時の力行1ノッチ段においても弱め界磁起動によるスムーズな発進が行われます。
+		</p>
 
-		<NoteRefContent id="seiwa181"><DocMagazine name="清和" date="1954年11月号" no={181} article="座談会　新造電車の特徴—TKK超軽量電車五〇〇〇形について—" authors={['田中勇', '白石安之', '古橋喜久雄', '鈴木慶治', '西出正雄', '浜章一郎', '金辺米一', '田辺増蔵', '渡辺房吉', '八木勇平', '河村弁治']} pages={[10]} /></NoteRefContent>
+		<NoteRefContent id="seiwa181">
+			<DocMagazine name="清和" date="1954年11月号" no={181} article="座談会　新造電車の特徴—TKK超軽量電車五〇〇〇形について—" authors={['田中勇', '白石安之', '古橋喜久雄', '鈴木慶治', '西出正雄', '浜章一郎', '金辺米一', '田辺増蔵', '渡辺房吉', '八木勇平', '河村弁治']} pages={[10]} />
+		</NoteRefContent>
 
-		<p>運転台のマスコンは4ノッチまで存在しますが、後の車両におけるスタンダードな区分と異なり、3ノッチで並列切り替えののち弱め界磁最終段まで進み、4ノッチは限流値を増加させて加速度を高める<dfn>高加速</dfn>モードとされているのが特徴です。高加速機能自体は目新しいものではなく、旧3000形グループでは運転台右上の押スイッチ操作によるものだったのが、旧5000系ではマスコン操作へ変更されたものとなります。ちなみに後年、8500系が地下鉄乗り入れのために高加速モードを装備した際は運転席背面の限流値増スイッチを操作する方式とされました。</p>
+		<p>
+			運転台のマスコンは4ノッチまで存在しますが、後の車両におけるスタンダードな区分と異なり、3ノッチで並列切り替えののち弱め界磁最終段まで進み、4ノッチは限流値を増加させて加速度を高める<dfn>高加速</dfn>モードとされているのが特徴です。高加速機能自体は目新しいものではなく、旧3000形グループでは運転台右上の押スイッチ操作によるものだったのが、旧5000系ではマスコン操作へ変更されたものとなります。ちなみに後年、8500系が地下鉄乗り入れのために高加速モードを装備した際は運転席背面の限流値増スイッチを操作する方式とされました。
+		</p>
 
-		<p>ブレーキは発電ブレーキが導入されましたが、惰行中にブレーキハンドルを “準備” 位置に移すと電気ブレーキ回路に微弱な電流を流し、そのときの速度に応じてカム軸位置を追従させることで発電ブレーキのスムーズな立ち上がりを実現、これが<dfn>ノッチ選択</dfn>機能と呼ばれますが、北米の PCC カーなどで導入されていた<dfn><span lang="en">spotting</span>（スポッティング）</dfn>と同じ機構です。また制動力不足の際の空気ブレーキ補足や低速域での電空切り替わりも自動で行われます。断流器は L1 〜 L3 に発電ブレーキ用の L4 が加えられ4個となりました。</p>
+		<p>
+			ブレーキは発電ブレーキが導入されましたが、惰行中にブレーキハンドルを “準備” 位置に移すと電気ブレーキ回路に微弱な電流を流し、そのときの速度に応じてカム軸位置を追従させることで発電ブレーキのスムーズな立ち上がりを実現、これが<dfn>ノッチ選択</dfn>機能と呼ばれますが、北米の PCC カーなどで導入されていた
+			<dfn>
+				<span lang="en">spotting</span>（スポッティング）
+			</dfn>
+			と同じ機構です。また制動力不足の際の空気ブレーキ補足や低速域での電空切り替わりも自動で行われます。断流器は L1 〜 L3 に発電ブレーキ用の L4 が加えられ4個となりました。
+		</p>
 
-		<p>主抵抗器は<a href="/tokyu/machine/aps#clg107">電動発電機（MG）</a>の両脇に配置されて送風機を介し強制空冷される方式で、同様のものは国鉄モハ90形（101系）でも採用されました。譲渡車ではこの部分を改造した例が多く、長野電鉄譲渡車では<AnchorPhoto image={image_MR_nagano2510} title="長野電鉄モハ2510"><!-- 撮影日: 2006-08-06 -->自然通風式の抵抗器</AnchorPhoto>に換装され MG も移設、また福島交通と熊本電気鉄道の譲渡車は降圧改造による MG 換装により送風機直結方式が取り止められました。</p>
+		<p>
+			主抵抗器は<a href="/tokyu/machine/aps#clg107">電動発電機（MG）</a>の両脇に配置されて送風機を介し強制空冷される方式で、同様のものは国鉄モハ90形（101系）でも採用されました。譲渡車ではこの部分を改造した例が多く、長野電鉄譲渡車では
+			<AnchorPhoto image={image_MR_nagano2510} title="長野電鉄モハ2510"><!-- 撮影日: 2006-08-06 -->自然通風式の抵抗器</AnchorPhoto>に換装され MG も移設、また福島交通と熊本電気鉄道の譲渡車は降圧改造による MG 換装により送風機直結方式が取り止められました。
+		</p>
 
-		<p>増備に伴う変更点として、主抵抗器の冷却は当初は室内から空気を取り入れていたのが<DateWareki value="1956" />の 5017F より外気からの取り入れに変更され<NoteRef type="ref" by="rml98" />、また同年の 5021F 以降は主制御器が改良された PE-11B 型となりました。</p>
+		<p>
+			増備に伴う変更点として、主抵抗器の冷却は当初は室内から空気を取り入れていたのが
+			<DateWareki value="1956" />の 5017F より外気からの取り入れに変更され
+			<NoteRef type="ref" by="rml98" />
+			、また同年の 5021F 以降は主制御器が改良された PE-11B 型となりました。
+		</p>
 
-		<NoteRefContent id="rml98"><DocBook name="RM LIBRARY 98 東京急行電鉄5000形" authors={['宮田道一', '守谷之男']} year={2007} pages={[45]} url="https://www.amazon.co.jp/dp/4777052206/" /></NoteRefContent>
+		<NoteRefContent id="rml98">
+			<DocBook name="RM LIBRARY 98 東京急行電鉄5000形" authors={['宮田道一', '守谷之男']} year={2007} pages={[45]} url="https://www.amazon.co.jp/dp/4777052206/" />
+		</NoteRefContent>
 
-		<p>現在は譲渡車で最後まで残った熊本電気鉄道モハ5101A が北熊本車庫で動態保存されており、前述のとおり降圧化改造により主抵抗器の冷却部分は改造がなされているものの主制御器自体は東急時代のものが引き続き使用されています。このほか静態保存で残っている個体もわずかながら存在し、そのうち松本電気鉄道モハ5005<small>（群馬県赤城南麓で保存）</small>と上田交通モハ5201<small>（総合車輌製作所横浜事業所で保存）</small>の2両は MG による冷却機構を含めて原形に近い貴重な存在です。また長野電鉄モハ2510<small>（総合車輌製作所横浜事業所で復原工事中）</small>は現存する唯一の PE-11A 型を搭載しています。</p>
+		<p>
+			現在は譲渡車で最後まで残った熊本電気鉄道モハ5101A
+			が北熊本車庫で動態保存されており、前述のとおり降圧化改造により主抵抗器の冷却部分は改造がなされているものの主制御器自体は東急時代のものが引き続き使用されています。このほか静態保存で残っている個体もわずかながら存在し、そのうち松本電気鉄道モハ5005<small>（群馬県赤城南麓で保存）</small>と上田交通モハ5201<small>（総合車輌製作所横浜事業所で保存）</small>の2両は
+			MG による冷却機構を含めて原形に近い貴重な存在です。また長野電鉄モハ2510<small>（総合車輌製作所横浜事業所で復原工事中）</small>は現存する唯一の PE-11A 型を搭載しています。
+		</p>
 	</Section>
 
 	<Section id="ab-54-6mdb">
@@ -284,21 +391,41 @@ const structuredData: StructuredData = {
 			</GridItem>
 		</Grid>
 
-		<p><DateWareki value="1955" />に登場した軌道線（玉川線）用デハ200形はそれまでの手動進段車とは一線を画し、間接制御による自動進段式となりました。</p>
+		<p>
+			<DateWareki value="1955" />
+			に登場した軌道線（玉川線）用デハ200形はそれまでの手動進段車とは一線を画し、間接制御による自動進段式となりました。
+		</p>
 
 		<p>2両連接の主電動機4台制御ですが、主回路は2個直列を2群に分けて並列繋ぎした永久直並列繋ぎとされ、直列⇔並列の切り替えはありません。マスコンは4ノッチまであり、2ノッチで最終段に達しますが、2〜4ノッチでは限流値を変えることで加速度が変化するのが路面電車らしいところです。</p>
 
-		<p>ブレーキは発電ブレーキを装備しており、ブレーキハンドル位置により3段階の減速度を調整できます。<a href="#pe-11">鉄道線の旧5000系</a>と同様にスポッティングの機能を装備しており、応答性の高さがアピールされていましたが、実際の運転ではデッドタイムが気になるという感想も見られ<NoteRef type="ref" by="setahaya-chinchin" />、必ずしも理屈どおりとはいかなかったようです。</p>
+		<p>
+			ブレーキは発電ブレーキを装備しており、ブレーキハンドル位置により3段階の減速度を調整できます。<a href="#pe-11">鉄道線の旧5000系</a>と同様にスポッティングの機能を装備しており、応答性の高さがアピールされていましたが、実際の運転ではデッドタイムが気になるという感想も見られ
+			<NoteRef type="ref" by="setahaya-chinchin" />
+			、必ずしも理屈どおりとはいかなかったようです。
+		</p>
 
-		<NoteRefContent id="setahaya-chinchin"><DocBook name="世田谷のちんちん電車≪玉電今昔≫" authors={['林順信']} year={1984} article="タルゴ君の夜話" pages={[153]} url="https://www.amazon.co.jp/dp/4811706056/" /></NoteRefContent>
+		<NoteRefContent id="setahaya-chinchin">
+			<DocBook name="世田谷のちんちん電車≪玉電今昔≫" authors={['林順信']} year={1984} article="タルゴ君の夜話" pages={[153]} url="https://www.amazon.co.jp/dp/4811706056/" />
+		</NoteRefContent>
 
-		<p>また、当初はブレーキハンドルを切位置に戻さないと力行が始まらなかったため、上り勾配での発進時に緩いブレーキを掛けながら力行を行う運転テクニック（現代の電車でいう<dfn>勾配起動</dfn>）が使えなかったものの、これは後の改造により改善されたようです<NoteRef type="ref" by="setagaya-tamaden" />。</p>
+		<p>
+			また、当初はブレーキハンドルを切位置に戻さないと力行が始まらなかったため、上り勾配での発進時に緩いブレーキを掛けながら力行を行う運転テクニック（現代の電車でいう<dfn>勾配起動</dfn>）が使えなかったものの、これは後の改造により改善されたようです
+			<NoteRef type="ref" by="setagaya-tamaden" />。
+		</p>
 
-		<NoteRefContent id="setagaya-tamaden"><DocBook name="世田谷・たまでん時代" authors={['宮脇俊三', '宮田道一']} year={1994} article="座談会　戦前戦後の玉電意外史" pages={[67]} url="https://www.amazon.co.jp/dp/4811706064/" /></NoteRefContent>
+		<NoteRefContent id="setagaya-tamaden">
+			<DocBook name="世田谷・たまでん時代" authors={['宮脇俊三', '宮田道一']} year={1994} article="座談会　戦前戦後の玉電意外史" pages={[67]} url="https://www.amazon.co.jp/dp/4811706064/" />
+		</NoteRefContent>
 
-		<p>超低床車体のボディーマウント構造なため、台車やパンタグラフ以外の室外機器の様子を伺うことはできませんが、新造時の見聞<NoteRef type="ref" by="denkisha88" />によると主制御器と断流器はパンタグラフのない第2位車（渋谷方の車体）の海側に、主抵抗器は同じく第2位車の屋根上（二重屋根の内部）に搭載されていたようです。</p>
+		<p>
+			超低床車体のボディーマウント構造なため、台車やパンタグラフ以外の室外機器の様子を伺うことはできませんが、新造時の見聞
+			<NoteRef type="ref" by="denkisha88" />
+			によると主制御器と断流器はパンタグラフのない第2位車（渋谷方の車体）の海側に、主抵抗器は同じく第2位車の屋根上（二重屋根の内部）に搭載されていたようです。
+		</p>
 
-		<NoteRefContent id="denkisha88"><DocMagazine name="電気車の科学" date="1955年8月号" no={88} article="お手並み拝見　東京玉川線に国産タルゴ現る" authors={['T記者']} pages={[58]} /></NoteRefContent>
+		<NoteRefContent id="denkisha88">
+			<DocMagazine name="電気車の科学" date="1955年8月号" no={88} article="お手並み拝見　東京玉川線に国産タルゴ現る" authors={['T記者']} pages={[58]} />
+		</NoteRefContent>
 
 		<p>世田谷線には引き継がれず玉川線廃止とともに引退し、現在は電車とバスの博物館にデハ204 が保存されていますが、機器が現存しているかどうかは不明です。</p>
 	</Section>
@@ -337,32 +464,78 @@ const structuredData: StructuredData = {
 			</GridItem>
 		</Grid>
 
-		<p><DateWareki value="1960" />に登場した旧6000系は主電動機に複巻電動機を使用した平坦線向け電力回生ブレーキ電車で、東急電鉄の鉄道線車両では初めて電動車が2両ユニット構成となりましたが、主電動機は<a href="/tokyu/truck/ts300#ts315">台車</a>の中央にひとつ搭載され2軸駆動を行うモノモータータイプのため、ユニット車でありながら主制御器が担当する主電動機は4台となります。また主電動機は永久直列とされ、組み合わせ制御は行われません。</p>
+		<p>
+			<DateWareki value="1960" />
+			に登場した旧6000系は主電動機に複巻電動機を使用した平坦線向け電力回生ブレーキ電車で、東急電鉄の鉄道線車両では初めて電動車が2両ユニット構成となりましたが、主電動機は<a href="/tokyu/truck/ts300#ts315">台車</a>
+			の中央にひとつ搭載され2軸駆動を行うモノモータータイプのため、ユニット車でありながら主制御器が担当する主電動機は4台となります。また主電動機は永久直列とされ、組み合わせ制御は行われません。
+		</p>
 
-		<p>電機品メーカーは東洋電機製造と東京芝浦電気<small>（現：東芝）</small>があり、落成順に東洋電機車はA編成、<a href="#mm-101a">東芝車</a>はB編成と呼称されました。翌年の増備車は東洋製のC編成となり、A編成と比べて主電動機出力が 100kW → 120kW へ増強されています。電機メーカーによる大きな違いは分巻界磁電流の制御にあり、東洋電機車では超多段の界磁調整器を使用しているのが何よりの特徴で、これは<a href="#tdk-fr">後述のコラム</a>にて詳説します。</p>
+		<p>
+			電機品メーカーは東洋電機製造と東京芝浦電気<small>（現：東芝）</small>があり、落成順に東洋電機車はA編成、<a href="#mm-101a">東芝車</a>はB編成と呼称されました。翌年の増備車は東洋製のC編成となり、A編成と比べて主電動機出力が 100kW → 120kW
+			へ増強されています。電機メーカーによる大きな違いは分巻界磁電流の制御にあり、東洋電機車では超多段の界磁調整器を使用しているのが何よりの特徴で、これは<a href="#tdk-fr">後述のコラム</a>にて詳説します。
+		</p>
 
-		<p>もう一つの特徴は、力行でカム軸が最終段に到達した後に惰行へ移行すると、断流器は閉じた状態、すなわち主回路を電車線に接続したまま主電動機の逆起電力が電車線電圧と同じになるよう分巻界磁電流を強めることで電機子電流をゼロにする<dfn>惰行制御</dfn>（あるいは<dfn><ruby>0A<rp>（</rp><rt>ゼロアンペア</rt><rp>）</rp></ruby>制御</dfn>とも）が行われることです。惰行中も走行抵抗や勾配により速度は変化しますが、主電動機の定格速度を下回るまでは常に 0A 状態を維持するよう追従し、これにより再力行あるいは電力回生ブレーキ投入の応答性が向上しています。この制御は類似システムを持つ旧7000系と7200系の東洋電機車はもちろん、界磁チョッパ制御の8000系グループまで続くことになります。</p>
+		<p>
+			もう一つの特徴は、力行でカム軸が最終段に到達した後に惰行へ移行すると、断流器は閉じた状態、すなわち主回路を電車線に接続したまま主電動機の逆起電力が電車線電圧と同じになるよう分巻界磁電流を強めることで電機子電流をゼロにする<dfn>惰行制御</dfn>（あるいは
+			<dfn>
+				<ruby>
+					0A<rp>（</rp>
+					<rt>ゼロアンペア</rt>
+					<rp>）</rp>
+				</ruby>
+				制御
+			</dfn>
+			とも）が行われることです。惰行中も走行抵抗や勾配により速度は変化しますが、主電動機の定格速度を下回るまでは常に 0A
+			状態を維持するよう追従し、これにより再力行あるいは電力回生ブレーキ投入の応答性が向上しています。この制御は類似システムを持つ旧7000系と7200系の東洋電機車はもちろん、界磁チョッパ制御の8000系グループまで続くことになります。
+		</p>
 
-		<p>さて、<DateWareki value="1969" />頃より電車の制御装置に IC を使用して無接点化を図ったものが登場し、有名どころでは国鉄103系の地下鉄乗り入れ車に搭載された CS40 型が挙げられますが、この旧6000系用の主制御器も<DateWareki value="1974" />より改修工事が行われ、左側の部屋に納められている各種増幅器が IC 化<NoteRef type="ref" by="toyo20" />、また同時期に主抵抗器や限流抵抗器も更新されました（上記掲載写真はいずれも更新後のもの）。</p>
+		<p>
+			さて、
+			<DateWareki value="1969" />
+			頃より電車の制御装置に IC を使用して無接点化を図ったものが登場し、有名どころでは国鉄103系の地下鉄乗り入れ車に搭載された CS40 型が挙げられますが、この旧6000系用の主制御器も
+			<DateWareki value="1974" />
+			より改修工事が行われ、左側の部屋に納められている各種増幅器が IC 化<NoteRef type="ref" by="toyo20" />
+			、また同時期に主抵抗器や限流抵抗器も更新されました（上記掲載写真はいずれも更新後のもの）。
+		</p>
 
-		<NoteRefContent id="toyo20"><DocMagazine name="東洋電機技報" date="1974年7月号" no={20} article="東京急行電鉄6000形，7000形電車の制御装置の更新" authors={['野坂卓見', '三富忠造', '渡辺悦郎']} pages={[10, 16]} /></NoteRefContent>
+		<NoteRefContent id="toyo20">
+			<DocMagazine name="東洋電機技報" date="1974年7月号" no={20} article="東京急行電鉄6000形，7000形電車の制御装置の更新" authors={['野坂卓見', '三富忠造', '渡辺悦郎']} pages={[10, 16]} />
+		</NoteRefContent>
 
 		<p>現在は弘南鉄道大鰐線にC編成が1編成のみが残っていますが、本線で動くことはまずありません。</p>
 
 		<Section id="tdk-fr" depth={2} box={true}>
 			<Fragment slot="heading">磁気増幅器制御の整流子型界磁調整器による弱め界磁制御</Fragment>
 
-			<p>抵抗制御車の力行において、速度上昇に伴い主電動機の回転が速くなるにつれ逆起電力が増加してゆきますが、低速域では抵抗を徐々に減らしてゆくことで主電動機に流れる電流を調整し、一定の加速度を維持します。すべての抵抗が短絡した後は、本来であれば回転力の伸びが大幅に低下し加速度が落ちてゆくところ、界磁に流れる電流を弱めて逆起電力を減らすことでその低下度を抑えることができ、これを<dfn>弱め界磁制御</dfn>と呼びます。</p>
+			<p>
+				抵抗制御車の力行において、速度上昇に伴い主電動機の回転が速くなるにつれ逆起電力が増加してゆきますが、低速域では抵抗を徐々に減らしてゆくことで主電動機に流れる電流を調整し、一定の加速度を維持します。すべての抵抗が短絡した後は、本来であれば回転力の伸びが大幅に低下し加速度が落ちてゆくところ、界磁に流れる電流を弱めて逆起電力を減らすことでその低下度を抑えることができ、これを<dfn>弱め界磁制御</dfn>と呼びます。
+			</p>
 
-			<p>界磁電流を弱める制御にはいくつかの方法があり、後年はサイリスタチョッパを使用した<dfn>界磁チョッパ制御</dfn>が8000系に採用されたのが有名ですが、それ以前の旧6000系〜7200系では電機メーカーにより異なる制御が行われており、このうち東洋電機車では超多段式の可変抵抗器である<dfn>界磁調整器（FR）</dfn>が使用されました。</p>
+			<p>
+				界磁電流を弱める制御にはいくつかの方法があり、後年はサイリスタチョッパを使用した<dfn>界磁チョッパ制御</dfn>が8000系に採用されたのが有名ですが、それ以前の旧6000系〜7200系では電機メーカーにより異なる制御が行われており、このうち東洋電機車では超多段式の可変抵抗器である<dfn>界磁調整器（FR）</dfn>が使用されました。
+			</p>
 
-			<p>これは PCC カーの超多段式制御装置に着想を得て<NoteRef type="ref" by="rm2008-04" />、<DateWareki value="1959" />の京阪電気鉄道1651-1652（スーパーカー試験車）および2000系（スーパーカー量産車）に採用されていたもので、機器の下部に円盤状の整流子があり、その外周部を磁気増幅器で制御されたサーボモーター駆動による接触子が回転しながら摺動することで200段を超える抵抗制御を実現しています。前述のとおり惰行中も主回路は接続されたままですから、運転士のマスコンないしブレーキハンドル操作に応じてこの装置で界磁電流を調整するだけで再力行と電力回生ブレーキを実現しているものとなります。</p>
+			<p>
+				これは PCC カーの超多段式制御装置に着想を得て
+				<NoteRef type="ref" by="rm2008-04" />、<DateWareki value="1959" />
+				の京阪電気鉄道1651-1652（スーパーカー試験車）および2000系（スーパーカー量産車）に採用されていたもので、機器の下部に円盤状の整流子があり、その外周部を磁気増幅器で制御されたサーボモーター駆動による接触子が回転しながら摺動することで200段を超える抵抗制御を実現しています。前述のとおり惰行中も主回路は接続されたままですから、運転士のマスコンないしブレーキハンドル操作に応じてこの装置で界磁電流を調整するだけで再力行と電力回生ブレーキを実現しているものとなります。
+			</p>
 
-			<NoteRefContent id="rm2008-04"><DocMagazine name="R&m" date="2008年4月号" article="自動制御・低速運転制御　誕生の頃—永渕澄夫氏（東洋電機製造OB）に聞く—" authors={['福原俊一']} pages={[55]} /></NoteRefContent>
+			<NoteRefContent id="rm2008-04">
+				<DocMagazine name="R&m" date="2008年4月号" article="自動制御・低速運転制御　誕生の頃—永渕澄夫氏（東洋電機製造OB）に聞く—" authors={['福原俊一']} pages={[55]} />
+			</NoteRefContent>
 
-			<p>同時期の旧7000系〜7200系にて、日立車がカム軸による弱め界磁制御をしていたのを比べると野心的なシステムではあったのでしょうが、鉄道事業者によっては故障に泣かされたようで、旧7000系の東洋電機車が譲渡された福島交通では晩年、保守に苦労していたことが語られています<NoteRef type="ref" by="rj626" />。それでも旧6000系と同じ年に同様のシステムを導入した京阪神急行電鉄<small>（現：阪急電鉄）</small>京都線の2300系が冷房改造時に界磁チョッパ方式に改造されたのと比べると、東急電鉄では7200系東洋電機車が<DateWareki value="2000" />に引退するまで使われ続け、今なお弘南鉄道や豊橋鉄道など複数の譲渡先で現役であるのは長寿の部類にあると言えるのかもしれません。</p>
+			<p>
+				同時期の旧7000系〜7200系にて、日立車がカム軸による弱め界磁制御をしていたのを比べると野心的なシステムではあったのでしょうが、鉄道事業者によっては故障に泣かされたようで、旧7000系の東洋電機車が譲渡された福島交通では晩年、保守に苦労していたことが語られています
+				<NoteRef type="ref" by="rj626" />
+				。それでも旧6000系と同じ年に同様のシステムを導入した京阪神急行電鉄<small>（現：阪急電鉄）</small>京都線の2300系が冷房改造時に界磁チョッパ方式に改造されたのと比べると、東急電鉄では7200系東洋電機車が
+				<DateWareki value="2000" />
+				に引退するまで使われ続け、今なお弘南鉄道や豊橋鉄道など複数の譲渡先で現役であるのは長寿の部類にあると言えるのかもしれません。
+			</p>
 
-			<NoteRefContent id="rj626"><DocMagazine name="鉄道ジャーナル" date="2018年12月号" no={626} article="譲渡車両の知られざる現実　福島交通飯坂線1000系導入秘話" authors={['三浦祥兒']} pages={[58]} url="https://www.amazon.co.jp/dp/B07HSK3H4M/" /></NoteRefContent>
+			<NoteRefContent id="rj626">
+				<DocMagazine name="鉄道ジャーナル" date="2018年12月号" no={626} article="譲渡車両の知られざる現実　福島交通飯坂線1000系導入秘話" authors={['三浦祥兒']} pages={[58]} url="https://www.amazon.co.jp/dp/B07HSK3H4M/" />
+			</NoteRefContent>
 
 			<Grid column={2}>
 				<GridItem>
@@ -394,34 +567,81 @@ const structuredData: StructuredData = {
 			</GridItem>
 		</Grid>
 
-		<p>旧6000系は<a href="#es753-a">前述</a>のとおり電機品メーカーにより制御方式に違いがあり、東洋電機車（A, C編成）では分巻界磁電流を界磁調整器で制御していたのに対し、東芝車（B編成）では<a href="/tokyu/machine/aps#clg320">電動発電機（MG）</a>の軸端に設置されたブースターによる制御が行われていた違いがあります。このブースターはアンプリスタット（磁気増幅器）によってその界磁電流が制御されます。</p>
+		<p>
+			旧6000系は<a href="#es753-a">前述</a>のとおり電機品メーカーにより制御方式に違いがあり、東洋電機車（A, C編成）では分巻界磁電流を界磁調整器で制御していたのに対し、東芝車（B編成）では<a href="/tokyu/machine/aps#clg320">電動発電機（MG）</a>
+			の軸端に設置されたブースターによる制御が行われていた違いがあります。このブースターはアンプリスタット（磁気増幅器）によってその界磁電流が制御されます。
+		</p>
 
 		<p>構造上の違いとしては、断流器を横付けしたために東洋電機車と比べ大型（横長）の箱となりました。</p>
 
-		<p>東急電鉄に続き京阪神急行電鉄<small>（現：阪急電鉄）</small>神宝線の2000系、2100系でも同様のシステムが採用されましたが、どちらも保守には手を焼いていたようで、東急6000系は<DateWareki value="1969" />に電力回生ブレーキを停止<NoteRef type="ref" by="pic269" />、京阪神も昇圧工事の際にやはり機能を撤去され<NoteRef type="ref" by="pic663" />、この方式は電気鉄道で主流になることなく終わりました。</p>
+		<p>
+			東急電鉄に続き京阪神急行電鉄<small>（現：阪急電鉄）</small>神宝線の2000系、2100系でも同様のシステムが採用されましたが、どちらも保守には手を焼いていたようで、東急6000系は
+			<DateWareki value="1969" />
+			に電力回生ブレーキを停止
+			<NoteRef type="ref" by="pic269" />
+			、京阪神も昇圧工事の際にやはり機能を撤去され
+			<NoteRef type="ref" by="pic663" />
+			、この方式は電気鉄道で主流になることなく終わりました。
+		</p>
 
-		<NoteRefContent id="pic269"><DocMagazine name="鉄道ピクトリアル" date="1972年9月号" no={269} article="私鉄車両めぐり〔93〕東京急行電鉄の車両" authors={['荻原二郎', '久原秀雄', '宮田道一']} pages={[73]} /></NoteRefContent>
+		<NoteRefContent id="pic269">
+			<DocMagazine name="鉄道ピクトリアル" date="1972年9月号" no={269} article="私鉄車両めぐり〔93〕東京急行電鉄の車両" authors={['荻原二郎', '久原秀雄', '宮田道一']} pages={[73]} />
+		</NoteRefContent>
 
-		<NoteRefContent id="pic663"><DocMagazine name="鉄道ピクトリアル" date="1998年12月臨時増刊号" no={663} article="阪急　車両技術発達史" authors={['篠原丞']} pages={[195]} /></NoteRefContent>
+		<NoteRefContent id="pic663">
+			<DocMagazine name="鉄道ピクトリアル" date="1998年12月臨時増刊号" no={663} article="阪急　車両技術発達史" authors={['篠原丞']} pages={[195]} />
+		</NoteRefContent>
 
-		<p>旧6000系B編成は晩年 VVVF インバーター制御の試験車として改造され、この制御装置は<DateWareki value="1984" />に消滅しました。</p>
+		<p>
+			旧6000系B編成は晩年 VVVF インバーター制御の試験車として改造され、この制御装置は
+			<DateWareki value="1984" />
+			に消滅しました。
+		</p>
 
 		<Section id="mcm" depth={2} box={true}>
 			<Fragment slot="heading">東芝 MCM パッケージ型主制御器</Fragment>
 
-			<p>旧6000系B編成の主制御器は東芝の資料によると <dfn>MCM 型</dfn>として区分されていますが<NoteRef type="ref" by="toshiba127" />、本来の MCM 型の特徴とはかなり違いがあります。</p>
+			<p>
+				旧6000系B編成の主制御器は東芝の資料によると <dfn>MCM 型</dfn>として区分されていますが
+				<NoteRef type="ref" by="toshiba127" />
+				、本来の MCM 型の特徴とはかなり違いがあります。
+			</p>
 
-			<NoteRefContent id="toshiba127"><DocMagazine name="東芝レビュー" date="1960年8月号" no={127} article="新製品紹介" pages={[949]} url="https://dl.ndl.go.jp/pid/3253820/1/53" /></NoteRefContent>
+			<NoteRefContent id="toshiba127">
+				<DocMagazine name="東芝レビュー" date="1960年8月号" no={127} article="新製品紹介" pages={[949]} url="https://dl.ndl.go.jp/pid/3253820/1/53" />
+			</NoteRefContent>
 
-			<p>もともと MCM とはアメリカ <span lang="en">General Electric</span> 社による制御装置の区分であり、1950年代初頭に電動カム軸式で主抵抗器など関連する機器を一つの箱に収めた<dfn><span lang="en">package type</span>（パッケージ型）</dfn>として登場したものです。日本の電車に関係する契機は、<DateWareki value="1955" />にシカゴの高架鉄道 Chicago "L" 6000シリーズにおける試験において軽量化、高速化の点で画期的な結果を残したことに東京芝浦電気が注目し、名称もそのままに東芝の MCM 型として採用された経緯があります<NoteRef type="ref" by="toshiba80" />。</p>
+			<p>
+				もともと MCM とはアメリカ <span lang="en">General Electric</span> 社による制御装置の区分であり、1950年代初頭に電動カム軸式で主抵抗器など関連する機器を一つの箱に収めた
+				<dfn>
+					<span lang="en">package type</span>（パッケージ型）
+				</dfn>
+				として登場したものです。日本の電車に関係する契機は、
+				<DateWareki value="1955" />
+				にシカゴの高架鉄道 Chicago "L" 6000シリーズにおける試験において軽量化、高速化の点で画期的な結果を残したことに東京芝浦電気が注目し、名称もそのままに東芝の MCM 型として採用された経緯があります
+				<NoteRef type="ref" by="toshiba80" />。
+			</p>
 
-			<NoteRefContent id="toshiba80"><DocMagazine name="東芝レビュー" date="1956年9月号" no={80} article="電気鉄道技術における最近の傾向と問題(2)" authors={['森佐一郎', '鳥居泰之助', '脇屋秋夫', '内田曙男']} pages={[1071, 1072]} url="https://dl.ndl.go.jp/pid/3253771/1/45" /></NoteRefContent>
+			<NoteRefContent id="toshiba80">
+				<DocMagazine name="東芝レビュー" date="1956年9月号" no={80} article="電気鉄道技術における最近の傾向と問題(2)" authors={['森佐一郎', '鳥居泰之助', '脇屋秋夫', '内田曙男']} pages={[1071, 1072]} url="https://dl.ndl.go.jp/pid/3253771/1/45" />
+			</NoteRefContent>
 
-			<p><DateWareki value="1956" />に最初に採用されたのは阪神電気鉄道のジェットカー試験車、および神戸市電の新造車です。構造は GE 社のものとほぼ同じで、中央部に強制通風式の主抵抗器と、その両側に2台の電動カム軸すなわち抵抗制御用の<dfn>KMR</dfn>と力行／ブレーキ、前進／後進など回路切り換え用の<dfn>KMC</dfn>を配し、機器の脇からは主抵抗器冷却用のダクトが出ているのが外観の特徴ともなっています。</p>
+			<p>
+				<DateWareki value="1956" />
+				に最初に採用されたのは阪神電気鉄道のジェットカー試験車、および神戸市電の新造車です。構造は GE
+				社のものとほぼ同じで、中央部に強制通風式の主抵抗器と、その両側に2台の電動カム軸すなわち抵抗制御用の<dfn>KMR</dfn>と力行／ブレーキ、前進／後進など回路切り換え用の<dfn>KMC</dfn>を配し、機器の脇からは主抵抗器冷却用のダクトが出ているのが外観の特徴ともなっています。
+			</p>
 
-			<p><DateWareki value="1958" />の名古屋鉄道5500系では KMR、KMC の2種類のカム軸を一つの電動機で操作する方式となり、後に改良型が7000系（パノラマカー）や7700系にも大量採用されて名鉄線内で一世を風靡します。</p>
+			<p>
+				<DateWareki value="1958" />
+				の名古屋鉄道5500系では KMR、KMC の2種類のカム軸を一つの電動機で操作する方式となり、後に改良型が7000系（パノラマカー）や7700系にも大量採用されて名鉄線内で一世を風靡します。
+			</p>
 
-			<p>一方、<DateWareki value="1959" />の阪神5101形、5201形（ジェットカーの量産車）では主抵抗器一体型を止めごく一般的なタイプとなりました。型式も MC ではなく MM とされ、こうなると GE 社から派生した当初の面影はなくなったように思えますが、それでもあくまで MCM 型の一員であったようです。</p>
+			<p>
+				一方、
+				<DateWareki value="1959" />
+				の阪神5101形、5201形（ジェットカーの量産車）では主抵抗器一体型を止めごく一般的なタイプとなりました。型式も MC ではなく MM とされ、こうなると GE 社から派生した当初の面影はなくなったように思えますが、それでもあくまで MCM 型の一員であったようです。
+			</p>
 
 			<p>同年の東急6000系向けでは断流器を横付けする大きな変化があったためか、型番が MM-101 と3桁数字になったものの、その後の製品は MM-11, MM-12, ……と2桁に戻っています。ここまでの採用例を一覧にしてみましょう。</p>
 
@@ -489,9 +709,18 @@ const structuredData: StructuredData = {
 
 			<Note>東芝レビュー <Anchor href="https://dl.ndl.go.jp/pid/3253779">1957年4月号（No.87）</Anchor>、<Anchor href="https://dl.ndl.go.jp/pid/3253802">1959年3月号（No.110）</Anchor>、<Anchor href="https://dl.ndl.go.jp/pid/3253815">1960年3月号（No.122）</Anchor>のそれぞれ「<cite>電気鉄道</cite>」の章に記載されたデータを元に作成。</Note>
 
-			<p>上表では省略しましたが<DateWareki value="1960" />以降もほとんどは MM タイプの採用であり、MC タイプは名鉄が7000系や7700系で MC-11C〜E 型を採用したのが唯一の例となります。多くの鉄道事業者では限定的な採用に留まり、ある程度の量産が行われた阪神電鉄も1960年代の昇圧改造で制御器が交換されてしまったのに対し、名鉄が MCM 型それも初期型の MC タイプを大量採用し、ブロアーの交換程度で大きな改造もなく晩年まで使用された<NoteRef type="ref" by="gijyutushi28" />のは日本の鉄道事業者では特異なことです。</p>
+			<p>
+				上表では省略しましたが
+				<DateWareki value="1960" />
+				以降もほとんどは MM タイプの採用であり、MC タイプは名鉄が7000系や7700系で MC-11C〜E 型を採用したのが唯一の例となります。多くの鉄道事業者では限定的な採用に留まり、ある程度の量産が行われた阪神電鉄も1960年代の昇圧改造で制御器が交換されてしまったのに対し、名鉄が MCM 型それも初期型の MC
+				タイプを大量採用し、ブロアーの交換程度で大きな改造もなく晩年まで使用された
+				<NoteRef type="ref" by="gijyutushi28" />
+				のは日本の鉄道事業者では特異なことです。
+			</p>
 
-			<NoteRefContent id="gijyutushi28"><Anchor href="https://shiraimuseum.nagoyara.com/gijyutushi28.htm"><cite>電鉄技術史情報２８</cite>（白井昭）</Anchor></NoteRefContent>
+			<NoteRefContent id="gijyutushi28">
+				<Anchor href="https://shiraimuseum.nagoyara.com/gijyutushi28.htm"><cite>電鉄技術史情報２８</cite>（白井昭）</Anchor>
+			</NoteRefContent>
 
 			<Grid column={2}>
 				<GridItem>
@@ -539,7 +768,11 @@ const structuredData: StructuredData = {
 			</GridItem>
 		</Grid>
 
-		<p><DateWareki value="1962" />に登場したオールステンレスカー・旧7000系は1〜2次車の時点では旧6000系東洋電機車のシステムが踏襲されています。主電動機は永久直列（直並列制御なし）で分巻界磁電流の制御は界磁調整器（FR）で行うといった基本的な制御方式は変わっていませんが、旧6000系は1電動機2軸駆動方式だったのに対し、旧7000系は<a href="/tokyu/truck/ts700#ts701">パイオニアⅢ台車</a>を履用し主電動機は1軸ごとにある一般的な方式のため、ひとつの主制御器には8台の主電動機が接続されます。</p>
+		<p>
+			<DateWareki value="1962" />
+			に登場したオールステンレスカー・旧7000系は1〜2次車の時点では旧6000系東洋電機車のシステムが踏襲されています。主電動機は永久直列（直並列制御なし）で分巻界磁電流の制御は界磁調整器（FR）で行うといった基本的な制御方式は変わっていませんが、旧6000系は1電動機2軸駆動方式だったのに対し、旧7000系は
+			<a href="/tokyu/truck/ts700#ts701">パイオニアⅢ台車</a>を履用し主電動機は1軸ごとにある一般的な方式のため、ひとつの主制御器には8台の主電動機が接続されます。
+		</p>
 
 		<p>当初は旧6000系と同じ ACRF-H 系の 754A 型でしたが、3次車からは改良された 757A 型となり、また旧6000系と同様に1970年代には各種増幅器の IC 化と主抵抗器&amp;限流抵抗器の更新が行われました。</p>
 
@@ -580,19 +813,47 @@ const structuredData: StructuredData = {
 			</GridItem>
 		</Grid>
 
-		<p>旧7000系は当初は電機品が東洋電機製造によるものでしたが、<DateWareki value="1963" />の5次車より日立製作所が参入し、以降は東洋電機車とともに増備が行われました。</p>
+		<p>
+			旧7000系は当初は電機品が東洋電機製造によるものでしたが、
+			<DateWareki value="1963" />
+			の5次車より日立製作所が参入し、以降は東洋電機車とともに増備が行われました。
+		</p>
 
-		<p>日立のカム軸式制御器は<DateWareki value="1937" />に<a href="/tokyu/machine/cont_old#hitachi-mc">多段式の MMC 式</a>が開発されて以来、カム軸を直列制御で1回転ののち並列切り換えを行いさらに1回転する<dfn>一方向2回転式</dfn>が長らく用いられていましたが、本タイプでは直列と並列、さらに弱め界磁を含めたすべての制御を1回転で行う<dfn>1回転式</dfn>が採用されました。</p>
+		<p>
+			日立のカム軸式制御器は
+			<DateWareki value="1937" />に<a href="/tokyu/machine/cont_old#hitachi-mc">多段式の MMC 式</a>
+			が開発されて以来、カム軸を直列制御で1回転ののち並列切り換えを行いさらに1回転する<dfn>一方向2回転式</dfn>が長らく用いられていましたが、本タイプでは直列と並列、さらに弱め界磁を含めたすべての制御を1回転で行う<dfn>1回転式</dfn>が採用されました。
+		</p>
 
-		<p>東洋電機車との違いとして直並列制御が行われており、抵抗損失の低下による節電効果のほか、電力回生ブレーキ時にも並直列制御を行うことで定格速度の半分である約 18km/h の低速域まで回生が効くようになっています<NoteRef type="ref" by="hitachi1965-05" />。また弱め界磁は界磁電流をカム軸によって制御されますが、複巻電動機の直巻界磁を制御する方式とされ、このため力行時の主電動機は直巻特性を持つものとなっています。これらのメーカーによる機構の違いは外観的には断流器箱で顕著に感じることができ、東洋電機製と比べると直並列切り替え用（S, P, G）とブレーキ時に直巻界磁を短絡する F16, F26 のスイッチが増えたことで、断流器箱のアーク流しが8個となっているのが特徴です。なお、直並列切り替え用の3つのスイッチは組み合わせ制御を行っていた従来車、すなわち旧3000系の日立 MMC-H-10 型や旧5000系の<a href="#pe-11">東芝 PE-11 型</a>では主制御器の内部に納められていたのが、旧7000系で断流器箱に移動されたものとなります。</p>
+		<p>
+			東洋電機車との違いとして直並列制御が行われており、抵抗損失の低下による節電効果のほか、電力回生ブレーキ時にも並直列制御を行うことで定格速度の半分である約 18km/h の低速域まで回生が効くようになっています
+			<NoteRef type="ref" by="hitachi1965-05" />
+			。また弱め界磁は界磁電流をカム軸によって制御されますが、複巻電動機の直巻界磁を制御する方式とされ、このため力行時の主電動機は直巻特性を持つものとなっています。これらのメーカーによる機構の違いは外観的には断流器箱で顕著に感じることができ、東洋電機製と比べると直並列切り替え用（S, P,
+			G）とブレーキ時に直巻界磁を短絡する F16, F26 のスイッチが増えたことで、断流器箱のアーク流しが8個となっているのが特徴です。なお、直並列切り替え用の3つのスイッチは組み合わせ制御を行っていた従来車、すなわち旧3000系の日立 MMC-H-10 型や旧5000系の<a href="#pe-11">東芝 PE-11 型</a>
+			では主制御器の内部に納められていたのが、旧7000系で断流器箱に移動されたものとなります。
+		</p>
 
-		<NoteRefContent id="hitachi1965-05"><DocMagazine name="日立評論" date="1965年5月号" article="東京急行電鉄株式会社納7000形電車用停車用電力回生ブレーキ付電気品" authors={['今泉藤麿', '樋口徹', '神谷清']} pages={[47]} url="https://www.hitachihyoron.com/jp/archive/1960s/1965/05.html" /></NoteRefContent>
+		<NoteRefContent id="hitachi1965-05">
+			<DocMagazine name="日立評論" date="1965年5月号" article="東京急行電鉄株式会社納7000形電車用停車用電力回生ブレーキ付電気品" authors={['今泉藤麿', '樋口徹', '神谷清']} pages={[47]} url="https://www.hitachihyoron.com/jp/archive/1960s/1965/05.html" />
+		</NoteRefContent>
 
-		<p>このように旧7000系は東洋電機車と日立車で運転特性が異なるため、混結は極力避けられていましたが、<DateWareki value="1979" />の田玉線運転系統一本化&amp;大井町線分離の際、8500系と入れ替わりに旧7000系の全134両が東横線に集結した結果、7005F（東洋電機車4両）+ 7033F（日立車2両）の混結6両編成が誕生し<NoteRef type="ref" by="rf223" />、その後も断続的に東横線と大井町線で混結編成が存在したようです。</p>
+		<p>
+			このように旧7000系は東洋電機車と日立車で運転特性が異なるため、混結は極力避けられていましたが、
+			<DateWareki value="1979" />
+			の田玉線運転系統一本化&amp;大井町線分離の際、8500系と入れ替わりに旧7000系の全134両が東横線に集結した結果、7005F（東洋電機車4両）+ 7033F（日立車2両）の混結6両編成が誕生し
+			<NoteRef type="ref" by="rf223" />
+			、その後も断続的に東横線と大井町線で混結編成が存在したようです。
+		</p>
 
-		<NoteRefContent id="rf223"><DocMagazine name="鉄道ファン" date="1979年11月号" no={223} article="多摩田園都市が都心に直結—東急田園都市線↔新玉川線全列車直通運転開始—" authors={['宮田道一']} pages={[56]} /></NoteRefContent>
+		<NoteRefContent id="rf223">
+			<DocMagazine name="鉄道ファン" date="1979年11月号" no={223} article="多摩田園都市が都心に直結—東急田園都市線↔新玉川線全列車直通運転開始—" authors={['宮田道一']} pages={[56]} />
+		</NoteRefContent>
 
-		<p>旧7000系日立車は弘南鉄道大鰐線と北陸鉄道石川線に譲渡されましたが、北陸鉄道譲渡車は譲渡時に機器を換装されたため、現在このシステムは弘南鉄道大鰐線でのみに見ることができます。またこどもの国線で<DateWareki value="2000" />まで活躍していた 7057F ワンマンカーは東急車輛製造<small>（現：総合車両製作所）</small>に譲渡され、現在はデハ7052 が同社の横浜事業所で静態保存されています。</p>
+		<p>
+			旧7000系日立車は弘南鉄道大鰐線と北陸鉄道石川線に譲渡されましたが、北陸鉄道譲渡車は譲渡時に機器を換装されたため、現在このシステムは弘南鉄道大鰐線でのみに見ることができます。またこどもの国線で
+			<DateWareki value="2000" />
+			まで活躍していた 7057F ワンマンカーは東急車輛製造<small>（現：総合車両製作所）</small>に譲渡され、現在はデハ7052 が同社の横浜事業所で静態保存されています。
+		</p>
 	</Section>
 
 	<Section id="mmc-htr-10b">
@@ -629,15 +890,28 @@ const structuredData: StructuredData = {
 			</GridItem>
 		</Grid>
 
-		<p><DateWareki value="1967" />に登場した7200系は、旧7000系と同じく電機メーカーが日立製作所の車両と東洋電機製造の車両が存在します。日立車のシステム自体は旧7000系日立車を踏襲していますが、ユニット車ではなく 1M 方式に戻ったため主電動機は4台制御となりました。</p>
+		<p>
+			<DateWareki value="1967" />
+			に登場した7200系は、旧7000系と同じく電機メーカーが日立製作所の車両と東洋電機製造の車両が存在します。日立車のシステム自体は旧7000系日立車を踏襲していますが、ユニット車ではなく 1M 方式に戻ったため主電動機は4台制御となりました。
+		</p>
 
 		<p>主制御器は旧7000系とほぼ同一なものの、断流器箱や抵抗器は大きく変わっており、とくに断流器箱のうち向かって右側の区画（直巻界磁用の F16、F26 および分巻界磁用の FS）は他車種には見られない独特な形状をしています。</p>
 
-		<p><DateWareki value="1991" />にはアルミ車のデハ7200、クハ7500がそれぞれ動力車（デハ7200、後にデヤ7200）、電気検測車（デヤ7290）に改造されましたが、その際電力回生ブレーキ機能は撤去されたとのことです<NoteRef type="ref" by="rj294" />。</p>
+		<p>
+			<DateWareki value="1991" />
+			にはアルミ車のデハ7200、クハ7500がそれぞれ動力車（デハ7200、後にデヤ7200）、電気検測車（デヤ7290）に改造されましたが、その際電力回生ブレーキ機能は撤去されたとのことです
+			<NoteRef type="ref" by="rj294" />。
+		</p>
 
-		<NoteRefContent id="rj294"><DocMagazine name="鉄道ジャーナル" date="1991年4月号" no={294} article="東急の新しい電気検測車 – デヤ7290形" pages={[110]} /></NoteRefContent>
+		<NoteRefContent id="rj294">
+			<DocMagazine name="鉄道ジャーナル" date="1991年4月号" no={294} article="東急の新しい電気検測車 – デヤ7290形" pages={[110]} />
+		</NoteRefContent>
 
-		<p>東急線からは<DateWareki value="2012" />のデヤ7200、デヤ7290 引退に伴い消滅しましたが、豊橋鉄道、大井川鐵道の譲渡先で活躍しています。</p>
+		<p>
+			東急線からは
+			<DateWareki value="2012" />
+			のデヤ7200、デヤ7290 引退に伴い消滅しましたが、豊橋鉄道、大井川鐵道の譲渡先で活躍しています。
+		</p>
 	</Section>
 
 	<Section id="es764-a">
@@ -676,7 +950,11 @@ const structuredData: StructuredData = {
 
 		<p>7200系の東洋電機製造車は、弱め界磁制御に界磁調整器（FR）を用いた方式は踏襲しつつも、旧7000系までの永久直列制御から日立車と同じく直並列制御を行うように変更されています。</p>
 		{/* <p>旧7000系と異なり日立車と東洋電機車の混結は日常的に行われ、現在も大井川鐵道で見られます。</p> */}
-		<p>東急線からは<DateWareki value="2000" />の7200系旅客車引退に伴い消滅しましたが、豊橋鉄道、大井川鐵道の譲渡先で活躍しています。</p>
+		<p>
+			東急線からは
+			<DateWareki value="2000" />
+			の7200系旅客車引退に伴い消滅しましたが、豊橋鉄道、大井川鐵道の譲渡先で活躍しています。
+		</p>
 	</Section>
 
 	<Section id="cs-20a">
@@ -715,9 +993,15 @@ const structuredData: StructuredData = {
 
 		<p>旧7000系のうち北陸鉄道石川線に譲渡された車両は台車や床下機器、集電装置など主要機器の多くが換装され、主制御器は JR 103系初期車（試作車を除く）の CS20A 型となりました。</p>
 
-		<p>主制御器箱の前面蓋にはメーカーの社紋が刻印されていますが、これは日立製作所（モハ7001<!-- 2006-11, 2007-08, 2009-11 -->, 7201<!-- 2007-08, 2009-11, 2011-10, 2023-10 -->, 7202<!-- 2007-08, 2009-11, 2011-10, 2023-03, 2023-10 -->）、東京芝浦電気<small>（現：東芝）</small>（モハ7101<!-- 2007-08, 2011-10, 2023-10 -->）、東洋電機製造（モハ7102<!-- 2007-03, 2007-08, 2020-11, 2023-10 -->）の3社を確認しています。</p>
+		<p>
+			主制御器箱の前面蓋にはメーカーの社紋が刻印されていますが、これは日立製作所（モハ7001<!-- 2006-11, 2007-08, 2009-11 -->, 7201<!-- 2007-08, 2009-11, 2011-10, 2023-10 -->,
+			7202<!-- 2007-08, 2009-11, 2011-10, 2023-03, 2023-10 -->）、東京芝浦電気<small>（現：東芝）</small>（モハ7101<!-- 2007-08, 2011-10, 2023-10 -->）、東洋電機製造（モハ7102<!-- 2007-03, 2007-08, 2020-11, 2023-10 -->）の3社を確認しています。
+		</p>
 
-		<p>断流器箱も103系用の CB25 型を搭載しています。国鉄ではそれまでの101系において、断流器箱はM車とM′車に分かれて搭載されていたのが103系では一体型となったもので、6つの遮断器（向かって左側から L1, L4, L3, K1, L5, L2）が納められています。このうち左端の L1 は高速度遮断器でやや大きめなのが特徴で、また4番目の K1 は直並列切り替えの際に投入される遮断器です。近年になりカバーの交換が行われて上記写真のタイプは消滅しましたが、過渡期には2分割されたカバーの片側だけ交換された車両も存在しました。</p>
+		<p>
+			断流器箱も103系用の CB25 型を搭載しています。国鉄ではそれまでの101系において、断流器箱はM車とM′車に分かれて搭載されていたのが103系では一体型となったもので、6つの遮断器（向かって左側から L1, L4, L3, K1, L5, L2）が納められています。このうち左端の L1 は高速度遮断器でやや大きめなのが特徴で、また4番目の K1
+			は直並列切り替えの際に投入される遮断器です。近年になりカバーの交換が行われて上記写真のタイプは消滅しましたが、過渡期には2分割されたカバーの片側だけ交換された車両も存在しました。
+		</p>
 
 		<p>主抵抗器は自然通風タイプが主制御器、断流器箱とは逆側（鶴来方を向いて左側）に搭載、その左側には弱め界磁リアクトルが配置されています。</p>
 	</Section>

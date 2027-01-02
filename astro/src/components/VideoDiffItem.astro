@@ -16,20 +16,16 @@ const timeEndDisplay = timeStart.format('H') === '0' ? timeEnd?.format('m′s″
 ---
 
 <div>
-	{
-		timeEnd === undefined && (
-			<dt>
-				<time datetime={timeStart.format('HH:mm:ss')}>{timeStartDisplay}</time>
-			</dt>
-		)
-	}
-	{
-		timeEnd !== undefined && (
-			<dt>
-				<time datetime={timeStart.format('HH:mm:ss')}>{timeStartDisplay}</time> 〜 <time datetime={timeEnd.format('HH:mm:ss')}>{timeEndDisplay}</time>
-			</dt>
-		)
-	}
+	{timeEnd === undefined && (
+		<dt>
+			<time datetime={timeStart.format('HH:mm:ss')}>{timeStartDisplay}</time>
+		</dt>
+	)}
+	{timeEnd !== undefined && (
+		<dt>
+			<time datetime={timeStart.format('HH:mm:ss')}>{timeStartDisplay}</time> 〜 <time datetime={timeEnd.format('HH:mm:ss')}>{timeEndDisplay}</time>
+		</dt>
+	)}
 	<dd>
 		<slot />
 	</dd>

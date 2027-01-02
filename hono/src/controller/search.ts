@@ -1,5 +1,5 @@
-import { Hono } from 'hono';
 import { escape } from '@w0s/html-escape';
+import { Hono } from 'hono';
 import type { Variables } from '../app.ts';
 import { type Engine, type Site, param as validatorParam } from '../validator/search.ts';
 

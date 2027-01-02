@@ -32,7 +32,7 @@ test('normal', async () => {
 	expect($$listItem.at(0)?.querySelector('.no')?.textContent.trim()).toBe('1.');
 	expect($$listItem.at(1)?.querySelector('.content')?.id).toBe('prefix2');
 	expect($$listItem.at(2)?.querySelector('.content > p')?.innerHTML.trim()).toMatch(
-		/three<em>em<\/em>\n\t+<a href="#refprefix3" class="backref astro-[a-z0-9]+">\n\t+↩ 戻る\n\t+<\/a>/v,
+		/three<em>em<\/em><a href="#refprefix3" class="backref astro-[a-z0-9]+">↩ 戻る<\/a>/v,
 	);
 });
 

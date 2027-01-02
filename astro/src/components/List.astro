@@ -5,25 +5,32 @@
 <style>
 	@layer component {
 		.list {
-			margin-inline-start: 2ch;
-			list-style-type: disc;
-
-			& > :global(li > ul) {
-				margin-inline-start: 2ch;
-				list-style-type: circle;
-				font-size: calc(100% / pow(var(--font-ratio), 1));
-			}
-
-			& > :global(li > ul > li > ul) {
-				margin-inline-start: 2ch;
-				list-style-type: square;
-				font-size: calc(100% / pow(var(--font-ratio), 1));
-			}
-
-			& > :global(li + li),
-			& > :global(li > ul > li),
-			& > :global(li > ul > li > ul > li) {
+			& :global(li + li),
+			& :global(ul) {
 				margin-block-start: 0.25em;
+			}
+
+			&,
+			& :global(ul) {
+				padding-inline-start: 1em;
+			}
+		}
+
+		@scope (.list) to (:global(ul)) {
+			:global(:scope) {
+				list-style-type: disc;
+			}
+		}
+
+		@scope (.list > :global(li > ul)) to (:global(ul)) {
+			:global(:scope) {
+				list-style-type: circle;
+			}
+		}
+
+		@scope (.list > :global(li > ul > li > ul)) to (:global(ul)) {
+			:global(:scope) {
+				list-style-type: square;
 			}
 		}
 	}

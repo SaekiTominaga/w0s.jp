@@ -6,28 +6,38 @@ interface BlogNewlyJson {
 /**
  * 日記の新着情報を取得し、サイドバーに挿入する
  *
- * @param $template - 挿入するページに存在する <tempalte> 要素
+ * @param element - HTML 要素
+ * @param element.preloadSelector - JSON ファイルを指定した <link rel="preload"> 要素のセレクター
+ * @param element.templateSelector - 挿入するページに存在する <tempalte> 要素のセレクター
+ * @param element.titleInsertSelector - テンプレートの中で記事タイトルを挿入する要素のセレクター
  */
-export const blogNewly = async ($template: HTMLElement | undefined | null): Promise<void> => {
-	if ($template === null || $template === undefined) {
-		return;
-	} else if (!($template instanceof HTMLTemplateElement)) {
-		throw new TypeError(`\`${$template.tagName.toLowerCase()}#${$template.id}\` is not HTMLTemplateElement`);
-	}
-
-	const $preload = document.querySelector('#blog-newly-json');
+export const blogNewly = async (
+	element: Readonly<{
+		preloadSelector: string;
+		templateSelector: string;
+		titleInsertSelector: string;
+	}>,
+): Promise<void> => {
+	const $preload = document.querySelector(element.preloadSelector);
 	if ($preload === null) {
 		return;
 	} else if (!($preload instanceof HTMLLinkElement)) {
 		throw new TypeError(`\`${$preload.tagName.toLowerCase()}#${$preload.id}\` is not HTMLLinkElement`);
 	}
 
-	const endpoint = $preload.href;
+	const $template = document.querySelector(element.templateSelector);
+	if ($template === null) {
+		return;
+	} else if (!($template instanceof HTMLTemplateElement)) {
+		throw new TypeError(`\`${$template.tagName.toLowerCase()}#${$template.id}\` is not HTMLTemplateElement`);
+	}
+
+	const endPoint = $preload.href;
 
 	/* エンドポイントから JSON ファイルを取得する */
 	let response: Response;
 	try {
-		response = await fetch(endpoint);
+		response = await fetch(endPoint);
 	} catch (error) {
 		if (error instanceof TypeError) {
 			return; // ユーザー側要因であり得るエラーなので報告しない
@@ -51,7 +61,7 @@ export const blogNewly = async ($template: HTMLElement | undefined | null): Prom
 		const $a = $templateClone.querySelector('a');
 		if ($a !== null) {
 			$a.href = `https://blog.w0s.jp/entry/${String(entry.id)}`;
-			$a.insertAdjacentHTML('afterbegin', entry.title);
+			$templateClone.querySelector(element.titleInsertSelector)?.setHTMLUnsafe(entry.title);
 		}
 
 		$fragment.append($templateClone);

@@ -22,8 +22,13 @@ switch (type) {
 
 <footnote-reference ignore=".backref" popover-label="脚注">
 	<template class:list={['astro-noteref', `-${type}`]} data-by={by}>
-		<a slot="anchor">[{typeLabel}<astro-number></astro-number>]</a>
-		<template slot="popover__hide"><img src="/assets/image/footnote-popover-close.svg" alt="閉じる" width="12" height="12" /></template>
+		<a slot="anchor">
+			[{typeLabel}
+			<astro-number></astro-number>]
+		</a>
+		<template slot="popover__hide">
+			<img src="/assets/image/footnote-popover-close.svg" alt="閉じる" width="12" height="12" />
+		</template>
 	</template>
 </footnote-reference>
 
@@ -125,7 +130,7 @@ switch (type) {
 			}
 
 			&::part(popover__hide):hover {
-				background-color: oklch(from var(--color-black) l c h / 10%);
+				background-color: alpha(from var(--color-black) / 10%);
 			}
 
 			&::part(popover__hide):focus {

@@ -1,32 +1,28 @@
 ---
 interface Props {
-	top: boolean;
-	href: string;
 	name: string;
 	summary: string;
+	sitePath: string;
+	pagePath: string;
 }
 
-const { top, href, name, summary } = Astro.props;
+const { name, summary, sitePath, pagePath } = Astro.props;
 ---
 
-{
-	top && (
-		<hgroup class="site">
-			<h1 class="name">{name}</h1>
-			<p class="summary">{summary}</p>
-		</hgroup>
-	)
-}
-{
-	!top && (
-		<div class="site">
-			<div class="name">
-				<a href={href}>{name}</a>
-			</div>
-			<p class="summary">{summary}</p>
+{pagePath === sitePath && (
+	<hgroup class="site">
+		<h1 class="name">{name}</h1>
+		<p class="summary">{summary}</p>
+	</hgroup>
+)}
+{pagePath !== sitePath && (
+	<div class="site">
+		<div class="name">
+			<a href={sitePath}>{name}</a>
 		</div>
-	)
-}
+		<p class="summary">{summary}</p>
+	</div>
+)}
 
 <style>
 	@layer component {
@@ -34,6 +30,7 @@ const { top, href, name, summary } = Astro.props;
 			display: block flex;
 			flex-direction: column;
 			gap: 0.25em;
+			line-height: var(--line-height-narrow);
 		}
 
 		.name {

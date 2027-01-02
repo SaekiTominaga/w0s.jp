@@ -10,13 +10,11 @@ const { linkHref, title, description } = Astro.props;
 
 <li class="box">
 	<a href={linkHref}>
-		{
-			Astro.slots.has('image') && (
-				<div class="image">
-					<slot name="image" />
-				</div>
-			)
-		}
+		{Astro.slots.has('image') && (
+			<div class="image">
+				<slot name="image" />
+			</div>
+		)}
 		<div class="title">{title}</div>
 		<p class="description">{description}</p>
 	</a>
@@ -29,8 +27,7 @@ const { linkHref, title, description } = Astro.props;
 			flex-wrap: nowrap;
 
 			& > :global(a) {
-				flex-basis: 0;
-				flex-grow: 1;
+				flex: 1 0px;
 				outline-offset: -1px;
 				outline-width: var(--outline-width-bold);
 				border: 1px solid var(--border-color-light);

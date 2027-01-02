@@ -1,22 +1,19 @@
 ---
-import Layout from '@layouts/Site.astro';
-import BookItem from '@components/BookItem.astro';
-import Embedded from '@components/Embedded.astro';
-import Grid from '@components/Grid.astro';
-import GridItem from '@components/GridItem.astro';
-import ListDescription from '@components/ListDescription.astro';
-import Section from '@components/Section.astro';
-import Table from '@components/Table.astro';
 import Anchor from '@components/+phrasing/Anchor.astro';
 import AnchorIcon from '@components/+phrasing/AnchorIcon.astro';
 import MyImage from '@components/+phrasing/MyImage.astro';
-import ImageAmazon from '@components/+phrasing/ImageAmazon.astro';
 import TickAndCross from '@components/+phrasing/TickAndCross.astro';
-import image_info_profile from '@image/info_profile.jpg';
-import image_tamagawa1067_cover from '@image/tokyu/book/tamagawa1067_cover.jpg';
-import image_7700_cover from '@image/tokyu/book/7700_cover.jpg';
-import image_tetsupic749_cover from '@image/tokyu/book/tetsupic749_cover.jpg';
+import Book from '@components/Book.astro';
+import Embedded from '@components/Embedded.astro';
+import ListDescription from '@components/ListDescription.astro';
+import Section from '@components/Section.astro';
+import Table from '@components/Table.astro';
 import image_info_monimode3_cover from '@image/info_moni-mode3_cover.png';
+import image_info_profile from '@image/info_profile.jpg';
+import image_7700_cover from '@image/tokyu/book/7700_cover.jpg';
+import image_tamagawa1067_cover from '@image/tokyu/book/tamagawa1067_cover.jpg';
+import image_tetsupic749_cover from '@image/tokyu/book/tetsupic749_cover.jpg';
+import Layout from '@layouts/Site.astro';
 import type { StructuredData } from '../../@types/util.d.ts';
 
 const structuredData: StructuredData = {
@@ -38,7 +35,14 @@ const structuredData: StructuredData = {
 	<Section id="name">
 		<Fragment slot="heading">名前</Fragment>
 
-		<p><ruby>富永 冴樹<rp>（</rp><rt>とみなが さえき</rt><rp>）</rp></ruby> / トミー</p>
+		<p>
+			<ruby>
+				富永 冴樹<rp>（</rp>
+				<rt>とみなが さえき</rt>
+				<rp>）</rp>
+			</ruby>{' '}
+			/ トミー
+		</p>
 
 		<Embedded border={true}>
 			<MyImage image={image_info_profile} alt="正方形のアイコン画像: 下っぱスーツでテンパる坪内地丹の顔が描かれたデザインカプチーノ" width={120} height={120} slot="media" />
@@ -79,71 +83,171 @@ const structuredData: StructuredData = {
 			</thead>
 			<tbody>
 				<tr>
-					<th scope="row"><AnchorIcon fileName="mastodon.svg" /> Mastodon</th>
-					<th scope="row"><Anchor href="https://fedibird.com/@SaekiTominaga" icon={false}><code>@SaekiTominaga@fedibird.com</code></Anchor></th>
-					<td class="u-cell -center"><TickAndCross type="tick">活用</TickAndCross></td>
-					<td class="u-cell -center"><TickAndCross type="cross">不活用</TickAndCross></td>
-					<td class="u-cell -center"><TickAndCross type="cross">不活用</TickAndCross></td>
+					<th scope="row">
+						<AnchorIcon fileName="mastodon.svg" /> Mastodon
+					</th>
+					<th scope="row">
+						<Anchor href="https://fedibird.com/@SaekiTominaga" icon={false}>
+							<code>@SaekiTominaga@fedibird.com</code>
+						</Anchor>
+					</th>
+					<td class="u-cell -center">
+						<TickAndCross type="tick">活用</TickAndCross>
+					</td>
+					<td class="u-cell -center">
+						<TickAndCross type="cross">不活用</TickAndCross>
+					</td>
+					<td class="u-cell -center">
+						<TickAndCross type="cross">不活用</TickAndCross>
+					</td>
 				</tr>
 				<tr>
-					<th scope="row"><AnchorIcon fileName="bluesky.svg" /> Bluesky</th>
-					<th scope="row"><Anchor href="https://bsky.app/profile/w0s.jp" icon={false}><code>@w0s.jp</code></Anchor></th>
-					<td class="u-cell -center"><TickAndCross type="cross">不活用</TickAndCross></td>
-					<td class="u-cell -center"><TickAndCross type="tick">活用</TickAndCross></td>
-					<td class="u-cell -center"><TickAndCross type="tick">活用</TickAndCross></td>
+					<th scope="row">
+						<AnchorIcon fileName="bluesky.svg" /> Bluesky
+					</th>
+					<th scope="row">
+						<Anchor href="https://bsky.app/profile/w0s.jp" icon={false}>
+							<code>@w0s.jp</code>
+						</Anchor>
+					</th>
+					<td class="u-cell -center">
+						<TickAndCross type="cross">不活用</TickAndCross>
+					</td>
+					<td class="u-cell -center">
+						<TickAndCross type="tick">活用</TickAndCross>
+					</td>
+					<td class="u-cell -center">
+						<TickAndCross type="tick">活用</TickAndCross>
+					</td>
 				</tr>
 				<tr>
-					<th scope="row"><AnchorIcon fileName="instagram.png" /> Instagram</th>
-					<th scope="row"><Anchor href="https://www.instagram.com/saekitominaga/" icon={false}><code>@saekitominaga</code></Anchor></th>
-					<td class="u-cell -center"><TickAndCross type="cross">不活用</TickAndCross></td>
-					<td class="u-cell -center"><TickAndCross type="tick">活用</TickAndCross></td>
-					<td class="u-cell -center"><TickAndCross type="tick">活用</TickAndCross></td>
+					<th scope="row">
+						<AnchorIcon fileName="instagram.png" /> Instagram
+					</th>
+					<th scope="row">
+						<Anchor href="https://www.instagram.com/saekitominaga/" icon={false}>
+							<code>@saekitominaga</code>
+						</Anchor>
+					</th>
+					<td class="u-cell -center">
+						<TickAndCross type="cross">不活用</TickAndCross>
+					</td>
+					<td class="u-cell -center">
+						<TickAndCross type="tick">活用</TickAndCross>
+					</td>
+					<td class="u-cell -center">
+						<TickAndCross type="tick">活用</TickAndCross>
+					</td>
 				</tr>
 				<tr>
-					<th scope="row"><AnchorIcon fileName="youtube.svg" /> YouTube</th>
-					<th scope="row"><Anchor href="https://www.youtube.com/@SaekiTominaga" icon={false}><code>@SaekiTominaga</code></Anchor></th>
-					<td class="u-cell -center"><TickAndCross type="cross">不活用</TickAndCross></td>
-					<td class="u-cell -center"><TickAndCross type="tick">活用</TickAndCross></td>
-					<td class="u-cell -center"><TickAndCross type="tick">活用</TickAndCross></td>
+					<th scope="row">
+						<AnchorIcon fileName="youtube.svg" /> YouTube
+					</th>
+					<th scope="row">
+						<Anchor href="https://www.youtube.com/@SaekiTominaga" icon={false}>
+							<code>@SaekiTominaga</code>
+						</Anchor>
+					</th>
+					<td class="u-cell -center">
+						<TickAndCross type="cross">不活用</TickAndCross>
+					</td>
+					<td class="u-cell -center">
+						<TickAndCross type="tick">活用</TickAndCross>
+					</td>
+					<td class="u-cell -center">
+						<TickAndCross type="tick">活用</TickAndCross>
+					</td>
 				</tr>
 				<tr>
-					<th scope="row"><AnchorIcon fileName="x.png" /> X</th>
-					<th scope="row"><Anchor href="https://x.com/SaekiTominaga" icon={false}><code>@SaekiTominaga</code></Anchor></th>
-					<td class="u-cell -center"><TickAndCross type="cross">不活用</TickAndCross></td>
-					<td class="u-cell -center"><TickAndCross type="cross">不活用</TickAndCross></td>
-					<td class="u-cell -center"><TickAndCross type="cross">不活用</TickAndCross></td>
+					<th scope="row">
+						<AnchorIcon fileName="x.png" /> X
+					</th>
+					<th scope="row">
+						<Anchor href="https://x.com/SaekiTominaga" icon={false}>
+							<code>@SaekiTominaga</code>
+						</Anchor>
+					</th>
+					<td class="u-cell -center">
+						<TickAndCross type="cross">不活用</TickAndCross>
+					</td>
+					<td class="u-cell -center">
+						<TickAndCross type="cross">不活用</TickAndCross>
+					</td>
+					<td class="u-cell -center">
+						<TickAndCross type="cross">不活用</TickAndCross>
+					</td>
 				</tr>
 			</tbody>
 			<tbody>
 				<tr>
-					<th scope="row"><AnchorIcon fileName="github.svg" /> GitHub</th>
-					<th scope="row"><Anchor href="https://github.com/SaekiTominaga" icon={false}><code>@SaekiTominaga</code></Anchor></th>
-					<td class="u-cell -center"><TickAndCross type="tick">活用</TickAndCross></td>
+					<th scope="row">
+						<AnchorIcon fileName="github.svg" /> GitHub
+					</th>
+					<th scope="row">
+						<Anchor href="https://github.com/SaekiTominaga" icon={false}>
+							<code>@SaekiTominaga</code>
+						</Anchor>
+					</th>
+					<td class="u-cell -center">
+						<TickAndCross type="tick">活用</TickAndCross>
+					</td>
 					<td class="u-cell -center">―</td>
 					<td class="u-cell -center">―</td>
 				</tr>
 				<tr>
-					<th scope="row"><AnchorIcon fileName="npm.png" /> npm</th>
-					<th scope="row"><Anchor href="https://www.npmjs.com/~saekitominaga" icon={false}><code>~saekitominaga</code></Anchor></th>
-					<td class="u-cell -center"><TickAndCross type="tick">活用</TickAndCross></td>
+					<th scope="row">
+						<AnchorIcon fileName="npm.png" /> npm
+					</th>
+					<th scope="row">
+						<Anchor href="https://www.npmjs.com/~saekitominaga" icon={false}>
+							<code>~saekitominaga</code>
+						</Anchor>
+					</th>
+					<td class="u-cell -center">
+						<TickAndCross type="tick">活用</TickAndCross>
+					</td>
 					<td class="u-cell -center">―</td>
 					<td class="u-cell -center">―</td>
 				</tr>
 			</tbody>
 			<tbody>
 				<tr>
-					<th scope="row"><AnchorIcon fileName="amazon.png" /> Amazon</th>
-					<th scope="row"><Anchor href="https://www.amazon.co.jp/~/e/B07FBRDDJN" icon={false}><code>B07FBRDDJN</code></Anchor></th>
-					<td class="u-cell -center"><TickAndCross type="cross">未出版</TickAndCross></td>
-					<td class="u-cell -center"><TickAndCross type="tick">商業/個人</TickAndCross></td>
-					<td class="u-cell -center"><TickAndCross type="cross">未出版</TickAndCross></td>
+					<th scope="row">
+						<AnchorIcon fileName="amazon.png" /> Amazon
+					</th>
+					<th scope="row">
+						<Anchor href="https://www.amazon.co.jp/~/e/B07FBRDDJN" icon={false}>
+							<code>B07FBRDDJN</code>
+						</Anchor>
+					</th>
+					<td class="u-cell -center">
+						<TickAndCross type="cross">未出版</TickAndCross>
+					</td>
+					<td class="u-cell -center">
+						<TickAndCross type="tick">商業/個人</TickAndCross>
+					</td>
+					<td class="u-cell -center">
+						<TickAndCross type="cross">未出版</TickAndCross>
+					</td>
 				</tr>
 				<tr>
-					<th scope="row"><AnchorIcon fileName="booth.png" /> BOOTH</th>
-					<th scope="row"><Anchor href="https://w0s.booth.pm/" icon={false}><code>w0s.jp</code></Anchor></th>
-					<td class="u-cell -center"><TickAndCross type="cross">未出版</TickAndCross></td>
-					<td class="u-cell -center"><TickAndCross type="tick">商業/個人</TickAndCross></td>
-					<td class="u-cell -center"><TickAndCross type="cross">未出版</TickAndCross></td>
+					<th scope="row">
+						<AnchorIcon fileName="booth.png" /> BOOTH
+					</th>
+					<th scope="row">
+						<Anchor href="https://w0s.booth.pm/" icon={false}>
+							<code>w0s.jp</code>
+						</Anchor>
+					</th>
+					<td class="u-cell -center">
+						<TickAndCross type="cross">未出版</TickAndCross>
+					</td>
+					<td class="u-cell -center">
+						<TickAndCross type="tick">商業/個人</TickAndCross>
+					</td>
+					<td class="u-cell -center">
+						<TickAndCross type="cross">未出版</TickAndCross>
+					</td>
 				</tr>
 			</tbody>
 		</Table>
@@ -155,54 +259,79 @@ const structuredData: StructuredData = {
 		<Section id="write-tokyu" depth={2}>
 			<Fragment slot="heading">東急電車</Fragment>
 
-			<Grid column={2}>
-				<GridItem>
-					<BookItem sectionDepth={3} title="私鉄車両ディテールガイド　東急9000系・1000系・2000系" summary="イカロス・ムック、2025年11月発売" link="https://www.amazon.co.jp/dp/4802216769/">
-						<ImageAmazon slot="image" src="https://m.media-amazon.com/images/I/811MJUZeFoL._SL160_.jpg" alt="表紙: 上部に黒文字で書名、下部に赤帯を巻いた9000系の先頭部写真 " width={115} height={160} />
-						<Fragment slot="details">
-							<p>東急9000系、1000系、2000系のデビュー以来の動向、形態分類、設計者インタビューなどを担当しました。</p>
-						</Fragment>
-					</BookItem>
-				</GridItem>
-				<GridItem>
-					<BookItem sectionDepth={3} title="公文書と統計資料でたどる玉川電気鉄道狭軌時代の車両" summary="自費出版、2024年12月発売" link="/tokyu/book/tamagawa1067">
-						<MyImage slot="image" image={image_tamagawa1067_cover} alt="表紙: クリーム色の背景に縦書きの書名、左下に公文書の本文（一部分）と青焼き図面の写真が1枚ずつ" width={112} height={160} />
-						<Fragment slot="details">
-							<p>資料や写真が少なく謎に包まれている玉川電気鉄道の狭軌時代の車両について、公文書や統計資料などをもとに解明を試みました。</p>
-						</Fragment>
-					</BookItem>
-				</GridItem>
-				<GridItem>
-					<BookItem sectionDepth={3} title="東急7700系形態分類" summary="自費出版、2019年8月発売" link="/tokyu/book/7700">
-						<MyImage slot="image" image={image_7700_cover} alt="表紙: 上部に赤文字で書名、下部に7700系の正面写真が12枚並んでいる" width={114} height={160} />
-						<Fragment slot="details">
-							<p>池上線、東急多摩川線で活躍した東急7700系の形態バリエーションについて、2010年時点の在籍車36両を徹底解析しました。</p>
-						</Fragment>
-					</BookItem>
-				</GridItem>
-				<GridItem>
-					<BookItem sectionDepth={3} title="鉄道ピクトリアル" link="/tokyu/book/#tetsupic">
-						<MyImage slot="image" image={image_tetsupic749_cover} alt="表紙: 上部に誌名と特集名、下部に5050系の正面がちの走行写真" width={114} height={160} />
-						<Fragment slot="details">
-							<p>ときどき東急電車や譲渡車両に関する記事を書いています。</p>
-						</Fragment>
-					</BookItem>
-				</GridItem>
-			</Grid>
+			<Book
+				sectionDepth={3}
+				items={[
+					{
+						title: '私鉄車両ディテールガイド　東急9000系・1000系・2000系',
+						summary: 'イカロス・ムック、2025年11月発売',
+						details: '東急9000系、1000系、2000系のデビュー以来の動向、形態分類、設計者インタビューなどを担当しました。',
+						link: 'https://www.amazon.co.jp/dp/4802216769/',
+						image: {
+							src: 'https://m.media-amazon.com/images/I/811MJUZeFoL._SL160_.jpg',
+							alt: '表紙: 上部に黒文字で書名、下部に赤帯を巻いた9000系の先頭部写真',
+							width: 115,
+							height: 160,
+						},
+					},
+					{
+						title: '公文書と統計資料でたどる玉川電気鉄道狭軌時代の車両',
+						summary: '自費出版、2024年12月発売',
+						details: '資料や写真が少なく謎に包まれている玉川電気鉄道の狭軌時代の車両について、公文書や統計資料などをもとに解明を試みました。',
+						link: '/tokyu/book/tamagawa1067',
+						image: {
+							src: image_tamagawa1067_cover,
+							alt: '表紙: クリーム色の背景に縦書きの書名、左下に公文書の本文（一部分）と青焼き図面の写真が1枚ずつ',
+							width: 112,
+							height: 160,
+						},
+					},
+					{
+						title: '東急7700系形態分類',
+						summary: '自費出版、2019年8月発売',
+						details: '池上線、東急多摩川線で活躍した東急7700系の形態バリエーションについて、2010年時点の在籍車36両を徹底解析しました。',
+						link: '/tokyu/book/7700',
+						image: {
+							src: image_7700_cover,
+							alt: '表紙: 上部に赤文字で書名、下部に7700系の正面写真が12枚並んでいる',
+							width: 114,
+							height: 160,
+						},
+					},
+					{
+						title: '鉄道ピクトリアル',
+						details: 'ときどき東急電車や譲渡車両に関する記事を書いています。',
+						link: '/tokyu/book/#tetsupic',
+						image: {
+							src: image_tetsupic749_cover,
+							alt: '表紙: 上部に誌名と特集名、下部に5050系の正面がちの走行写真',
+							width: 114,
+							height: 160,
+						},
+					},
+				]}
+			/>
 		</Section>
 		<Section id="write-kumeta" depth={2}>
 			<Fragment slot="heading">久米田康治作品</Fragment>
 
-			<Grid column={2}>
-				<GridItem>
-					<BookItem sectionDepth={3} title="もにも〜ど3" summary="シャフト批評合同誌（同人誌）、2025年11月発刊" link="https://blog.w0s.jp/entry/753">
-						<MyImage slot="image" image={image_info_monimode3_cover} alt="表紙: 黄緑色の背景、中央部に「GO!!・50!!」の文字とそれを囲む正円形の装飾、右下には羽ばたく鳥が複数舞っている" width={114} height={160} />
-						<Fragment slot="details">
-							<p>「<cite>インタビューと制作資料で振り返るシャフト×久米田康治作品</cite>」と題して『<cite>さよなら絶望先生</cite>』や『<cite>かってに改蔵</cite>』などのアニメ関連資料を紹介する記事を寄稿しました。</p>
-						</Fragment>
-					</BookItem>
-				</GridItem>
-			</Grid>
+			<Book
+				sectionDepth={3}
+				items={[
+					{
+						title: 'もにも〜ど3',
+						summary: 'シャフト批評合同誌（同人誌）、2025年11月発刊',
+						details: '「インタビューと制作資料で振り返るシャフト×久米田康治作品」と題して『さよなら絶望先生』や『かってに改蔵』などのアニメ関連資料を紹介する記事を寄稿しました。',
+						link: 'https://blog.w0s.jp/entry/753',
+						image: {
+							src: image_info_monimode3_cover,
+							alt: '表紙: 黄緑色の背景、中央部に「GO!!・50!!」の文字とそれを囲む正円形の装飾、右下には羽ばたく鳥が複数舞っている',
+							width: 114,
+							height: 160,
+						},
+					},
+				]}
+			/>
 		</Section>
 	</Section>
 </Layout>

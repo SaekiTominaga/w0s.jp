@@ -12,7 +12,9 @@ const labelId = getHTMLId('dialog-overlay');
 ---
 
 <dialog class="dialog-overlay" id={id} aria-labelledby={labelId} aria-describedby={labelId}>
-	<p><img src="/assets/image/loading.svg" alt="" width="38" height="38" /></p>
+	<p>
+		<img src="/assets/image/loading.svg" alt="" width="38" height="38" />
+	</p>
 	<p id={labelId}>{label}</p>
 </dialog>
 
@@ -38,7 +40,7 @@ const labelId = getHTMLId('dialog-overlay');
 			}
 
 			&::backdrop {
-				background-color: oklch(from var(--color-black) l c h / 80%);
+				background-color: alpha(from var(--color-black) / 80%);
 			}
 		}
 	}

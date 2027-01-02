@@ -1,5 +1,5 @@
-import { defineConfig } from 'astro/config';
 import node from '@astrojs/node';
+import { defineConfig } from 'astro/config';
 
 /* https://docs.astro.build/en/reference/configuration-reference/ */
 export default defineConfig({
@@ -11,7 +11,6 @@ export default defineConfig({
 	srcDir: 'src',
 	publicDir: '../frontend/.dist',
 	outDir: 'dist',
-	compressHTML: false,
 	scopedStyleStrategy: 'where',
 	vite: {
 		/* https://vite.dev/config/build-options.html */

@@ -1,12 +1,12 @@
 ---
-import GithubSlugger from 'github-slugger';
-import Layout from '@layouts/Kumeta.astro';
 import Anchor from '@components/+phrasing/Anchor.astro';
 import LibBook from '@components/LibBook.astro';
 import LibContent from '@components/LibContent.astro';
 import LibItem from '@components/LibItem.astro';
 import Note from '@components/Note.astro';
 import Section from '@components/Section.astro';
+import Layout from '@layouts/Kumeta.astro';
+import GithubSlugger from 'github-slugger';
 import type { StructuredData } from '../../../../@types/util.d.ts';
 
 const structuredData: StructuredData = {
@@ -199,7 +199,9 @@ const slugger = new GithubSlugger();
 				<LibItem pages={[32, 33]}>『<cite>じょしらく</cite>』山本希望×小岩井ことりインタビュー</LibItem>
 			</LibContent>
 
-			<Note><Anchor href="https://weekly.ascii.jp/elem/000/002/611/2611297/">紹介ページ</Anchor></Note>
+			<Note>
+				<Anchor href="https://weekly.ascii.jp/elem/000/002/611/2611297/">紹介ページ</Anchor>
+			</Note>
 		</LibBook>
 	</Section>
 

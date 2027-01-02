@@ -142,7 +142,11 @@ if ('reportError' in globalThis) {
 
 	try {
 		/* 日記新着記事 */
-		await blogNewly(document.querySelector('#sidebar-blog-newly-template'));
+		await blogNewly({
+			preloadSelector: '#blog-newly-json',
+			templateSelector: '#sidebar-blog-newly-template',
+			titleInsertSelector: '[class^="text astro-"]',
+		});
 	} catch (error) {
 		reportError(error);
 	}

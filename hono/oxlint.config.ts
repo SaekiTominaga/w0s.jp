@@ -1,5 +1,5 @@
-import { defineConfig } from 'oxlint';
 import config from '@w0s/oxlint-config/node';
+import { defineConfig } from 'oxlint';
 
 export default defineConfig({
 	extends: [config],
@@ -15,6 +15,12 @@ export default defineConfig({
 			rules: {
 				'node/callback-return': 'off',
 				'promise/prefer-await-to-callbacks': 'off',
+			},
+		},
+		{
+			files: ['src/logger.ts'],
+			rules: {
+				'typescript/no-unsafe-class-instance-assignment': 'off',
 			},
 		},
 	],

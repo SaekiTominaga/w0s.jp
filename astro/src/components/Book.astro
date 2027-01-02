@@ -1,0 +1,44 @@
+---
+import BookItem from './BookItem.astro';
+
+export interface BookImage {
+	src: ImageMetadata | string;
+	alt: string;
+	width: number;
+	height: number;
+}
+
+interface Book {
+	title: string;
+	summary?: string;
+	details: string;
+	link: string;
+	image: BookImage;
+}
+
+interface Props {
+	sectionDepth: 1 | 2 | 3 | 4 | 5;
+	items: Book[];
+	pagePath?: string;
+}
+
+const { sectionDepth, items, pagePath } = Astro.props;
+---
+
+<div class="book">
+	{items.map(async ({ title, summary, details, link, image }) => (
+		<>{link !== pagePath && <BookItem sectionDepth={sectionDepth} title={title} summary={summary} details={details} link={link} image={image} />}</>
+	))}
+</div>
+
+<style>
+	@layer component {
+		.book {
+			display: block grid;
+			container: book / inline-size;
+			grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+			gap: 2em 40px;
+			line-height: var(--line-height-narrow);
+		}
+	}
+</style>

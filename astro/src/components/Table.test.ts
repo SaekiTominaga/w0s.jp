@@ -29,6 +29,7 @@ describe('attribute', () => {
 				id: 'id',
 				full: true,
 				scroll: true,
+				stickyColumn: true,
 				font: 'small',
 			},
 			slots: {
@@ -41,7 +42,7 @@ describe('attribute', () => {
 		const $wrapper = $root.querySelector('.table-wrapper');
 
 		expect($wrapper?.getAttribute('id')).toBe('id');
-		expect($wrapper?.getAttribute('class')).match(/table-wrapper -full -scroll -font-small astro-[a-z0-9]+/u);
+		expect($wrapper?.getAttribute('class')).match(/table-wrapper -full -scroll -sticky-column -font-small astro-[a-z0-9]+/u);
 	});
 });
 
@@ -95,7 +96,7 @@ describe('element', () => {
 		const $$tbody = $root.querySelectorAll('tbody');
 		const $tfoot = $root.querySelector('tfoot');
 
-		expect($caption?.innerHTML.trim()).match(/<div class="caption-inner astro-[a-z0-9]+">\n\t+caption\n\t+<\/div>/u);
+		expect($caption?.innerHTML.trim()).match(/<div class="caption-inner astro-[a-z0-9]+">caption<\/div>/u);
 		expect($thead).not.toBeNull();
 		expect($$tbody.length).toBe(2);
 		expect($tfoot).not.toBeNull();

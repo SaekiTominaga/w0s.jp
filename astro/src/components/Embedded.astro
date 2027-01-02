@@ -12,13 +12,11 @@ const { width, border, captionMeta } = Astro.props;
 	<div class="embedded">
 		<slot name="media" />
 	</div>
-	{
-		Astro.slots.has('caption') && (
-			<figcaption class:list={[{ '-meta': captionMeta }]}>
-				<slot name="caption" />
-			</figcaption>
-		)
-	}
+	{Astro.slots.has('caption') && (
+		<figcaption class:list={[{ '-meta': captionMeta }]}>
+			<slot name="caption" />
+		</figcaption>
+	)}
 </figure>
 
 <style>
@@ -55,7 +53,7 @@ const { width, border, captionMeta } = Astro.props;
 			& > :global(:any-link::before) {
 				display: block flow;
 				position: absolute;
-				background-color: oklch(from var(--color-black) l c h / 75%);
+				background-color: alpha(from var(--color-black) / 75%);
 				background-image: url('/assets/image/media-expansion.svg');
 				background-origin: content-box;
 				background-position: center;

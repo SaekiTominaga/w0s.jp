@@ -1,0 +1,28 @@
+---
+import Book from '@components/Book.astro';
+import Cm from '@components/cm/Cm.astro';
+
+interface Props {
+	books: {
+		title: string;
+		summary: string;
+		details: string;
+		link: string;
+		image: {
+			src: ImageMetadata | string;
+			alt: string;
+			width: number;
+			height: number;
+		};
+	}[];
+	pagePath: string;
+}
+
+const { books, pagePath } = Astro.props;
+---
+
+<div id="cm" class="l-cm">
+	<Cm>
+		<Book sectionDepth={2} items={books} pagePath={pagePath} />
+	</Cm>
+</div>

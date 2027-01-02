@@ -4,11 +4,11 @@ import FooterNav from '@components/footer/Nav.astro';
 import FooterSocial from '@components/footer/Social.astro';
 
 interface Props {
-	pagePath: string;
 	ad?: boolean;
+	pagePath: string;
 }
 
-const { pagePath, ad = true } = Astro.props;
+const { ad = true, pagePath } = Astro.props;
 ---
 
 <footer id="footer" class="l-footer">
@@ -20,11 +20,9 @@ const { pagePath, ad = true } = Astro.props;
 		<FooterSocial pagePath={pagePath} />
 	</div>
 
-	{
-		ad && (
-			<div class="l-footer__ads">
-				<FooterAds />
-			</div>
-		)
-	}
+	{ad && (
+		<div class="l-footer__ads">
+			<FooterAds />
+		</div>
+	)}
 </footer>

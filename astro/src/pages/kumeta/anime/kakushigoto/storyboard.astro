@@ -1,5 +1,6 @@
 ---
-import Layout from '@layouts/Kumeta.astro';
+import MyImage from '@components/+phrasing/MyImage.astro';
+import TickAndCross from '@components/+phrasing/TickAndCross.astro';
 import Embedded from '@components/Embedded.astro';
 import Grid from '@components/Grid.astro';
 import GridItem from '@components/GridItem.astro';
@@ -7,38 +8,37 @@ import Note from '@components/Note.astro';
 import Section from '@components/Section.astro';
 import Stack from '@components/Stack.astro';
 import Table from '@components/Table.astro';
-import MyImage from '@components/+phrasing/MyImage.astro';
-import TickAndCross from '@components/+phrasing/TickAndCross.astro';
-import image_tv1_bd_000527 from '@image/kumeta/anime/kakushigoto/storyboard/tv1_bd_00-05-27.jpg';
 import image_movie_bd_000443 from '@image/kumeta/anime/kakushigoto/storyboard/movie_bd_00-04-43.jpg';
-import image_tv1_bd_000541 from '@image/kumeta/anime/kakushigoto/storyboard/tv1_bd_00-05-41.jpg';
 import image_movie_bd_000456 from '@image/kumeta/anime/kakushigoto/storyboard/movie_bd_00-04-56.jpg';
-import image_tv1_bd_000840 from '@image/kumeta/anime/kakushigoto/storyboard/tv1_bd_00-08-40.jpg';
 import image_movie_bd_000754 from '@image/kumeta/anime/kakushigoto/storyboard/movie_bd_00-07-54.jpg';
-import image_tv1_bd_000935 from '@image/kumeta/anime/kakushigoto/storyboard/tv1_bd_00-09-35.jpg';
 import image_movie_bd_000849 from '@image/kumeta/anime/kakushigoto/storyboard/movie_bd_00-08-49.jpg';
-import image_tv1_bd_001310 from '@image/kumeta/anime/kakushigoto/storyboard/tv1_bd_00-13-10.jpg';
 import image_movie_bd_001315 from '@image/kumeta/anime/kakushigoto/storyboard/movie_bd_00-13-15.jpg';
-import image_tv1_bd_002139 from '@image/kumeta/anime/kakushigoto/storyboard/tv1_bd_00-21-39.jpg';
 import image_movie_bd_001945 from '@image/kumeta/anime/kakushigoto/storyboard/movie_bd_00-19-45.jpg';
-import image_tv6_bd_000948 from '@image/kumeta/anime/kakushigoto/storyboard/tv6_bd_00-09-48.jpg';
 import image_movie_bd_002800 from '@image/kumeta/anime/kakushigoto/storyboard/movie_bd_00-28-00.jpg';
-import image_tv6_bd_001013 from '@image/kumeta/anime/kakushigoto/storyboard/tv6_bd_00-10-13.jpg';
 import image_movie_bd_002843 from '@image/kumeta/anime/kakushigoto/storyboard/movie_bd_00-28-43.jpg';
-import image_tv6_bd_001456 from '@image/kumeta/anime/kakushigoto/storyboard/tv6_bd_00-14-56.jpg';
 import image_movie_bd_003220 from '@image/kumeta/anime/kakushigoto/storyboard/movie_bd_00-32-20.jpg';
-import image_tv6_bd_002124 from '@image/kumeta/anime/kakushigoto/storyboard/tv6_bd_00-21-24.jpg';
 import image_movie_bd_003855 from '@image/kumeta/anime/kakushigoto/storyboard/movie_bd_00-38-55.jpg';
-import image_tv10_bd_001723 from '@image/kumeta/anime/kakushigoto/storyboard/tv10_bd_00-17-23.jpg';
 import image_movie_bd_004727 from '@image/kumeta/anime/kakushigoto/storyboard/movie_bd_00-47-27.jpg';
-import image_tv10_bd_002056 from '@image/kumeta/anime/kakushigoto/storyboard/tv10_bd_00-20-56.jpg';
 import image_movie_bd_004848 from '@image/kumeta/anime/kakushigoto/storyboard/movie_bd_00-48-48.jpg';
-import image_tv10_bd_002121 from '@image/kumeta/anime/kakushigoto/storyboard/tv10_bd_00-21-21.jpg';
 import image_movie_bd_004909 from '@image/kumeta/anime/kakushigoto/storyboard/movie_bd_00-49-09.jpg';
-import image_tv1_bd_000009 from '@image/kumeta/anime/kakushigoto/storyboard/tv1_bd_00-00-09.jpg';
 import image_movie_bd_005009 from '@image/kumeta/anime/kakushigoto/storyboard/movie_bd_00-50-09.jpg';
 import image_movie_bd_010330 from '@image/kumeta/anime/kakushigoto/storyboard/movie_bd_01-03-30.jpg';
+import image_tv1_bd_000009 from '@image/kumeta/anime/kakushigoto/storyboard/tv1_bd_00-00-09.jpg';
+import image_tv1_bd_000527 from '@image/kumeta/anime/kakushigoto/storyboard/tv1_bd_00-05-27.jpg';
+import image_tv1_bd_000541 from '@image/kumeta/anime/kakushigoto/storyboard/tv1_bd_00-05-41.jpg';
+import image_tv1_bd_000840 from '@image/kumeta/anime/kakushigoto/storyboard/tv1_bd_00-08-40.jpg';
+import image_tv1_bd_000935 from '@image/kumeta/anime/kakushigoto/storyboard/tv1_bd_00-09-35.jpg';
+import image_tv1_bd_001310 from '@image/kumeta/anime/kakushigoto/storyboard/tv1_bd_00-13-10.jpg';
+import image_tv1_bd_002139 from '@image/kumeta/anime/kakushigoto/storyboard/tv1_bd_00-21-39.jpg';
+import image_tv6_bd_000948 from '@image/kumeta/anime/kakushigoto/storyboard/tv6_bd_00-09-48.jpg';
+import image_tv6_bd_001013 from '@image/kumeta/anime/kakushigoto/storyboard/tv6_bd_00-10-13.jpg';
+import image_tv6_bd_001456 from '@image/kumeta/anime/kakushigoto/storyboard/tv6_bd_00-14-56.jpg';
+import image_tv6_bd_002124 from '@image/kumeta/anime/kakushigoto/storyboard/tv6_bd_00-21-24.jpg';
+import image_tv10_bd_001723 from '@image/kumeta/anime/kakushigoto/storyboard/tv10_bd_00-17-23.jpg';
+import image_tv10_bd_002056 from '@image/kumeta/anime/kakushigoto/storyboard/tv10_bd_00-20-56.jpg';
+import image_tv10_bd_002121 from '@image/kumeta/anime/kakushigoto/storyboard/tv10_bd_00-21-21.jpg';
 import image_tv12_bd_002226 from '@image/kumeta/anime/kakushigoto/storyboard/tv12_bd_00-22-26.jpg';
+import Layout from '@layouts/Kumeta.astro';
 import type { StructuredData } from '../../../../../@types/util.d.ts';
 
 const structuredData: StructuredData = {
@@ -95,7 +95,9 @@ const structuredData: StructuredData = {
 					<td>32</td>
 					<td>
 						<Stack>
-							<p>絵コンテに<q>左足貧乏ゆすり</q>と書かれているが実際はない<small>（TV 版、劇場版とも）</small></p>
+							<p>
+								絵コンテに<q>左足貧乏ゆすり</q>と書かれているが実際はない<small>（TV 版、劇場版とも）</small>
+							</p>
 						</Stack>
 					</td>
 					<td></td>
@@ -107,13 +109,17 @@ const structuredData: StructuredData = {
 							<p>黒塗りカットでフィルムガタ追加</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>45</td>
 					<td>
 						<Stack>
-							<p>壁掛け時計の針が削除<small>（TV 版は 17:10 頃を差していた、絵コンテ修正指示なし）</small>、<q>それから10年</q>テロップ追加</p>
+							<p>
+								壁掛け時計の針が削除<small>（TV 版は 17:10 頃を差していた、絵コンテ修正指示なし）</small>、<q>それから10年</q>テロップ追加
+							</p>
 						</Stack>
 					</td>
 					<td>テロップのみ</td>
@@ -122,7 +128,9 @@ const structuredData: StructuredData = {
 					<td>54</td>
 					<td>
 						<Stack>
-							<p>志治の名前紹介テロップが小さくなり、表示方法も変更<small>（絵コンテには IN の記載のみだが、実際は OUT も変更）</small></p>
+							<p>
+								志治の名前紹介テロップが小さくなり、表示方法も変更<small>（絵コンテには IN の記載のみだが、実際は OUT も変更）</small>
+							</p>
 						</Stack>
 					</td>
 					<td>元々の記載</td>
@@ -131,7 +139,9 @@ const structuredData: StructuredData = {
 					<td>55</td>
 					<td>
 						<Stack>
-							<p>芥子の名前紹介テロップが小さくなり、表示方法も変更<small>（絵コンテには OUT の記載のみだが、実際は IN も変更）</small></p>
+							<p>
+								芥子の名前紹介テロップが小さくなり、表示方法も変更<small>（絵コンテには OUT の記載のみだが、実際は IN も変更）</small>
+							</p>
 						</Stack>
 					</td>
 					<td>元々の記載</td>
@@ -140,7 +150,9 @@ const structuredData: StructuredData = {
 					<td>60</td>
 					<td>
 						<Stack>
-							<p>校舎外壁の時計の針が削除<small>（TV 版は 15:35 頃を差していた）</small></p>
+							<p>
+								校舎外壁の時計の針が削除<small>（TV 版は 15:35 頃を差していた）</small>
+							</p>
 
 							<Grid column={3}>
 								<GridItem>
@@ -158,7 +170,9 @@ const structuredData: StructuredData = {
 							</Grid>
 						</Stack>
 					</td>
-					<td><TickAndCross type="cross">なし</TickAndCross></td>
+					<td>
+						<TickAndCross type="cross">なし</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>61</td>
@@ -167,13 +181,17 @@ const structuredData: StructuredData = {
 							<p>姫を少し引いた構図に変更</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>62</td>
 					<td>
 						<Stack>
-							<p>鉄棒付近に置かれていたランドセルが削除<small>（原作は下校途中なので TV 版はそれに合わせたが、劇場版では休み時間という設定か?）</small></p>
+							<p>
+								鉄棒付近に置かれていたランドセルが削除<small>（原作は下校途中なので TV 版はそれに合わせたが、劇場版では休み時間という設定か?）</small>
+							</p>
 
 							<Grid column={3}>
 								<GridItem>
@@ -191,13 +209,17 @@ const structuredData: StructuredData = {
 							</Grid>
 						</Stack>
 					</td>
-					<td><TickAndCross type="cross">なし</TickAndCross></td>
+					<td>
+						<TickAndCross type="cross">なし</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>64</td>
 					<td>
 						<Stack>
-							<p>一子の名前紹介テロップが小さくなり、表示方法も変更<small>（絵コンテには<q>スクリーントーン61番ぽい色味</q>等の指示があるが、志治や芥子と同じ表現）</small></p>
+							<p>
+								一子の名前紹介テロップが小さくなり、表示方法も変更<small>（絵コンテには<q>スクリーントーン61番ぽい色味</q>等の指示があるが、志治や芥子と同じ表現）</small>
+							</p>
 						</Stack>
 					</td>
 					<td>元々の記載</td>
@@ -209,7 +231,9 @@ const structuredData: StructuredData = {
 							<p>鉄棒付近に置かれていたランドセルが削除</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="cross">なし</TickAndCross></td>
+					<td>
+						<TickAndCross type="cross">なし</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>77</td>
@@ -218,31 +242,43 @@ const structuredData: StructuredData = {
 							<p>作品ロゴ削除</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>80</td>
 					<td>
 						<Stack>
-							<p>壁掛け時計の時刻を 17:10 頃→ 13:00 頃に修正<small>（TV 版では BD 修正時も見過ごされていた）</small></p>
+							<p>
+								壁掛け時計の時刻を 17:10 頃→ 13:00 頃に修正<small>（TV 版では BD 修正時も見過ごされていた）</small>
+							</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>91</td>
 					<td>
 						<Stack>
-							<p>十丸院の名前紹介テロップが小さくなり、表示方法も変更<small>（絵コンテには指示がないが、他キャラと同じ変更を実施）</small></p>
+							<p>
+								十丸院の名前紹介テロップが小さくなり、表示方法も変更<small>（絵コンテには指示がないが、他キャラと同じ変更を実施）</small>
+							</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="cross">なし</TickAndCross></td>
+					<td>
+						<TickAndCross type="cross">なし</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>96</td>
 					<td>
 						<Stack>
-							<p>可久士の表情修正<small>（TV 版は<q>久米田作品ぽくなってない</q>との理由）</small></p>
+							<p>
+								可久士の表情修正<small>（TV 版は<q>久米田作品ぽくなってない</q>との理由）</small>
+							</p>
 
 							<Grid column={3}>
 								<GridItem>
@@ -260,7 +296,9 @@ const structuredData: StructuredData = {
 							</Grid>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>104</td>
@@ -269,13 +307,17 @@ const structuredData: StructuredData = {
 							<p>姫の口パク増加</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>108</td>
 					<td>
 						<Stack>
-							<p><q>やり直せ</q>のタイミングでズーム処理&amp;そこで初めて集中線が出るように&amp;可久士に影追加<small>（絵コンテのイラストは左右逆）</small></p>
+							<p>
+								<q>やり直せ</q>のタイミングでズーム処理&amp;そこで初めて集中線が出るように&amp;可久士に影追加<small>（絵コンテのイラストは左右逆）</small>
+							</p>
 
 							<Grid column={3}>
 								<GridItem>
@@ -293,7 +335,9 @@ const structuredData: StructuredData = {
 							</Grid>
 						</Stack>
 					</td>
-					<td><TickAndCross type="cross">なし</TickAndCross></td>
+					<td>
+						<TickAndCross type="cross">なし</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>117</td>
@@ -302,7 +346,9 @@ const structuredData: StructuredData = {
 							<p>画面全体にパンアップ処理追加</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>119</td>
@@ -311,7 +357,9 @@ const structuredData: StructuredData = {
 							<p>カケアミによるパラ追加、トラックアップ追加</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>138</td>
@@ -326,7 +374,9 @@ const structuredData: StructuredData = {
 					<td>143–145</td>
 					<td>
 						<Stack>
-							<p>新規カット<small>（原作単行本2巻カラーページより）</small></p>
+							<p>
+								新規カット<small>（原作単行本2巻カラーページより）</small>
+							</p>
 						</Stack>
 					</td>
 					<td></td>
@@ -338,7 +388,9 @@ const structuredData: StructuredData = {
 							<p>5話Bパート18歳編のカットのパン方向を上下反転して流用</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>153</td>
@@ -347,7 +399,9 @@ const structuredData: StructuredData = {
 							<p>可久士を少し引いた構図に変更</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>175</td>
@@ -356,7 +410,9 @@ const structuredData: StructuredData = {
 							<p>セリフのタイミングを前倒し</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>176</td>
@@ -386,7 +442,9 @@ const structuredData: StructuredData = {
 					<td>178</td>
 					<td>
 						<Stack>
-							<p>亜美登場時のカメラワークをパンアップ→トラックアップに変更、名前紹介テロップが小さくなり、表示方法も変更<small>（絵コンテには指示がないが、他キャラと同じ変更を実施）</small></p>
+							<p>
+								亜美登場時のカメラワークをパンアップ→トラックアップに変更、名前紹介テロップが小さくなり、表示方法も変更<small>（絵コンテには指示がないが、他キャラと同じ変更を実施）</small>
+							</p>
 						</Stack>
 					</td>
 					<td>カメラワークのみ</td>
@@ -395,10 +453,14 @@ const structuredData: StructuredData = {
 					<td>179</td>
 					<td>
 						<Stack>
-							<p>羅砂の名前紹介テロップが小さくなり、表示方法も変更<small>（絵コンテには<q>墨を垂らしたように</q>と指示があるが、他キャラと変わらない表現になっている）</small></p>
+							<p>
+								羅砂の名前紹介テロップが小さくなり、表示方法も変更<small>（絵コンテには<q>墨を垂らしたように</q>と指示があるが、他キャラと変わらない表現になっている）</small>
+							</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>183</td>
@@ -413,10 +475,14 @@ const structuredData: StructuredData = {
 					<td>186–187</td>
 					<td>
 						<Stack>
-							<p>亜美&amp;可久士のセリフ変更: <q>やはりここは漫豪しかないかと</q>→<q>泣いてるんですか</q>ほか<small>（劇場版では“漫豪”未登場なため?）</small></p>
+							<p>
+								亜美&amp;可久士のセリフ変更: <q>やはりここは漫豪しかないかと</q>→<q>泣いてるんですか</q>ほか<small>（劇場版では“漫豪”未登場なため?）</small>
+							</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>187</td>
@@ -425,7 +491,9 @@ const structuredData: StructuredData = {
 							<p>11話Aパートの学校廊下のカットのパン方向を左右反転して流用</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>215</td>
@@ -434,13 +502,17 @@ const structuredData: StructuredData = {
 							<p>マリオ登場時、暗くして目が赤く光る処理を追加</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>221</td>
 					<td>
 						<Stack>
-							<p>マリオの<q>あ、すごい</q>のセリフは絵コンテには描かれていない<small>（台本にも記載はないので、現場指示か浪川さんのアドリブと思われる）</small></p>
+							<p>
+								マリオの<q>あ、すごい</q>のセリフは絵コンテには描かれていない<small>（台本にも記載はないので、現場指示か浪川さんのアドリブと思われる）</small>
+							</p>
 						</Stack>
 					</td>
 					<td></td>
@@ -467,7 +539,9 @@ const structuredData: StructuredData = {
 							</Grid>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>259</td>
@@ -494,7 +568,9 @@ const structuredData: StructuredData = {
 							<p>4話アバン（18歳編）のカットをパンアップスピードを低下して流用</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>264</td>
@@ -503,7 +579,9 @@ const structuredData: StructuredData = {
 							<p>2話Bパート（18歳編）のカットを流用、木の葉の陰を変更、姫の影を削除</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>265–271</td>
@@ -512,7 +590,9 @@ const structuredData: StructuredData = {
 							<p>2話Bパートのカットに回想用エフェクトを掛けて流用</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>272</td>
@@ -521,7 +601,9 @@ const structuredData: StructuredData = {
 							<p>4話アバン（18歳編）のカットに回想用エフェクトを掛けて流用、箱に添える姫の手を削除</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>273–278</td>
@@ -530,7 +612,9 @@ const structuredData: StructuredData = {
 							<p>4話アバン（18歳編）のカットに回想用エフェクトを掛けて流用</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>285</td>
@@ -539,7 +623,9 @@ const structuredData: StructuredData = {
 							<p>2話Bパート（18歳編）のカットに日差しエフェクトを追加して流用、絵コンテに<q>姫セル位置上にズラす</q>と書かれているが実際は TV 版から変更なし</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>286</td>
@@ -548,7 +634,9 @@ const structuredData: StructuredData = {
 							<p>2話Bパート（18歳編）のカットを引いた構図にして流用、姫の髪がなびくタイミングを変更</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>288</td>
@@ -566,13 +654,17 @@ const structuredData: StructuredData = {
 							<p>4話アバン（18歳編）のカットの箱の文字を<q>18才</q>→<q>17才</q>に変更して流用</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>292–299a</td>
 					<td>
 						<Stack>
-							<p>新規カット<small>（このシーンは当初「<cite>君は天然色〜めぐろ川たんていじむしょver.〜</cite>」を流す予定だったことが2021年7月11日10:00回の舞台挨拶で村野監督の口から語られた）</small></p>
+							<p>
+								新規カット<small>（このシーンは当初「<cite>君は天然色〜めぐろ川たんていじむしょver.〜</cite>」を流す予定だったことが2021年7月11日10:00回の舞台挨拶で村野監督の口から語られた）</small>
+							</p>
 						</Stack>
 					</td>
 					<td></td>
@@ -584,7 +676,9 @@ const structuredData: StructuredData = {
 							<p>絵コンテに<q>セリフシート修正したいです</q>と書かれているが、実際は TV 版から変更なし</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>307</td>
@@ -593,7 +687,9 @@ const structuredData: StructuredData = {
 							<p>絵コンテに<q>セリフシート修正したいです</q>と書かれているが、実際は TV 版から変更なし</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>309</td>
@@ -602,16 +698,22 @@ const structuredData: StructuredData = {
 							<p>シャッターを切ると暗転するように変更</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>310</td>
 					<td>
 						<Stack>
-							<p>1話アバンのカットを明るくして流用<small>（絵コンテでは<q>新規描き起こしカット</q>を示す紫色のマークとなっているが、実際は再撮と思われる）</small></p>
+							<p>
+								1話アバンのカットを明るくして流用<small>（絵コンテでは<q>新規描き起こしカット</q>を示す紫色のマークとなっているが、実際は再撮と思われる）</small>
+							</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>311</td>
@@ -620,7 +722,9 @@ const structuredData: StructuredData = {
 							<p>絵コンテに<q>セリフシート修正したいです</q>と書かれているが、実際は TV 版から変更なし</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>317</td>
@@ -638,7 +742,9 @@ const structuredData: StructuredData = {
 							<p>芥子の口パクタイミングをセリフに合わせて修正</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>323–324</td>
@@ -647,25 +753,35 @@ const structuredData: StructuredData = {
 							<p>背景色が暗くなった</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>327–328</td>
 					<td>
 						<Stack>
-							<p>可久士&amp;亜美のセリフ変更: <q>どさくさに紛れて OK してしまったのか、この漫畜生が!</q>→<q>サイン会なんてやるのか!? 俺が!? 十丸院の野郎! 何勝手に OK 出してんだ!</q>ほか、それに伴い口パクのタイミングなどを修正<small>（劇場版では“漫畜”シーンカットのため?）</small></p>
+							<p>
+								可久士&amp;亜美のセリフ変更: <q>どさくさに紛れて OK してしまったのか、この漫畜生が!</q>→<q>サイン会なんてやるのか!? 俺が!? 十丸院の野郎! 何勝手に OK 出してんだ!</q>ほか、それに伴い口パクのタイミングなどを修正<small>（劇場版では“漫畜”シーンカットのため?）</small>
+							</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>333</td>
 					<td>
 						<Stack>
-							<p>亜美セリフ変更: <q>しかしなんで先生、こんな急にいい人になっちゃったんだろう</q>→<q>しかし先生、最近なんか元気ないね</q></p>
+							<p>
+								亜美セリフ変更: <q>しかしなんで先生、こんな急にいい人になっちゃったんだろう</q>→<q>しかし先生、最近なんか元気ないね</q>
+							</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>335</td>
@@ -674,7 +790,9 @@ const structuredData: StructuredData = {
 							<p>背景の動き方変更</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>340</td>
@@ -692,16 +810,22 @@ const structuredData: StructuredData = {
 							<p>TV 版では車がある程度去った途中からトラックバック処理が始まっていたが、カットはじめから動くように変更</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>348</td>
 					<td>
 						<Stack>
-							<p>このカットだけ4話Aパートから流用<small>（TV 版は建物外観 → 劇場版は室内）</small></p>
+							<p>
+								このカットだけ4話Aパートから流用<small>（TV 版は建物外観 → 劇場版は室内）</small>
+							</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>353</td>
@@ -716,7 +840,13 @@ const structuredData: StructuredData = {
 					<td>354</td>
 					<td>
 						<Stack>
-							<p>可久士作画し直し<small>（絵コンテには<q>羅砂SLIN追加</q><q>それに伴い羅砂も作画修正した方がバランスいいです</q>とあるが、実際は変更なし）</small></p>
+							<p>
+								可久士作画し直し
+								<small>
+									（絵コンテには<q>羅砂SLIN追加</q>
+									<q>それに伴い羅砂も作画修正した方がバランスいいです</q>とあるが、実際は変更なし）
+								</small>
+							</p>
 
 							<Grid column={3}>
 								<GridItem>
@@ -734,16 +864,22 @@ const structuredData: StructuredData = {
 							</Grid>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>358</td>
 					<td>
 						<Stack>
-							<p><q>そして日曜日</q>テロップ追加</p>
+							<p>
+								<q>そして日曜日</q>テロップ追加
+							</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>359</td>
@@ -752,7 +888,9 @@ const structuredData: StructuredData = {
 							<p>開始フレーム変更</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>361</td>
@@ -761,13 +899,17 @@ const structuredData: StructuredData = {
 							<p>姫の歩き方変更</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>362</td>
 					<td>
 						<Stack>
-							<p>振り向く前の可久士を目を瞑っている表情に変更<small>（カット順序変更に伴う前カットとの表情整合性確保のため）</small></p>
+							<p>
+								振り向く前の可久士を目を瞑っている表情に変更<small>（カット順序変更に伴う前カットとの表情整合性確保のため）</small>
+							</p>
 
 							<Grid column={3}>
 								<GridItem>
@@ -785,7 +927,9 @@ const structuredData: StructuredData = {
 							</Grid>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>365</td>
@@ -794,7 +938,9 @@ const structuredData: StructuredData = {
 							<p>可久士の口パクタイミングをセリフに合わせて修正</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>368</td>
@@ -803,16 +949,22 @@ const structuredData: StructuredData = {
 							<p>可久士の左手に指の動きを追加</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>369</td>
 					<td>
 						<Stack>
-							<p><q>根拠なし</q>のテロップが小型化&amp;ルビ追加</p>
+							<p>
+								<q>根拠なし</q>のテロップが小型化&amp;ルビ追加
+							</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>370</td>
@@ -821,7 +973,9 @@ const structuredData: StructuredData = {
 							<p>可久士と羅砂の歩き方変更</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>372</td>
@@ -830,7 +984,9 @@ const structuredData: StructuredData = {
 							<p>羅砂と亜美の口パクタイミングをセリフに合わせて修正</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>378</td>
@@ -839,7 +995,9 @@ const structuredData: StructuredData = {
 							<p>斜線表現が揺れるようになった</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>411</td>
@@ -890,7 +1048,9 @@ const structuredData: StructuredData = {
 							<p>可久士を少し引いた構図に変更</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>422</td>
@@ -899,7 +1059,9 @@ const structuredData: StructuredData = {
 							<p>姫を少し引いた構図に変更</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>424</td>
@@ -908,7 +1070,9 @@ const structuredData: StructuredData = {
 							<p>可久士を少し引いた構図に変更</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>429</td>
@@ -926,7 +1090,9 @@ const structuredData: StructuredData = {
 							<p>十丸院が喋り終わった後に口が開いたままになっていたのを閉じるように修正</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="cross">なし</TickAndCross></td>
+					<td>
+						<TickAndCross type="cross">なし</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>432</td>
@@ -935,7 +1101,9 @@ const structuredData: StructuredData = {
 							<p>十丸院の口パクタイミングをセリフに合わせて修正</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>435</td>
@@ -944,7 +1112,9 @@ const structuredData: StructuredData = {
 							<p>可久士沈黙の後、羅砂が<q>本当に……</q>と言うところで口を閉じたままになっていたのを口パクするよう修正</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>443</td>
@@ -953,7 +1123,9 @@ const structuredData: StructuredData = {
 							<p>可久士の顔アップの背景が黒一色から直前の親子のイラスト（アンダーエフェクト掛け）に変更</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>447</td>
@@ -962,7 +1134,9 @@ const structuredData: StructuredData = {
 							<p>可久士を少し引いた構図に変更</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>457</td>
@@ -971,7 +1145,9 @@ const structuredData: StructuredData = {
 							<p>カケアミによるパラ追加、トラックアップ追加、顔を上げるタイミングを少し遅らせた</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>460</td>
@@ -980,7 +1156,9 @@ const structuredData: StructuredData = {
 							<p>可久士を少し引いた構図に変更</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>464</td>
@@ -989,7 +1167,9 @@ const structuredData: StructuredData = {
 							<p>クイックトラックバック処理をやめ、一子がスライドインするよう変更</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>465</td>
@@ -998,7 +1178,9 @@ const structuredData: StructuredData = {
 							<p>トラックバック処理を高速化</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>468</td>
@@ -1007,7 +1189,9 @@ const structuredData: StructuredData = {
 							<p>姫を少し引いた構図に変更</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>478</td>
@@ -1016,7 +1200,9 @@ const structuredData: StructuredData = {
 							<p>可久士を少し引いた構図に変更</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>483</td>
@@ -1088,7 +1274,9 @@ const structuredData: StructuredData = {
 							<p>1話アバン（18歳編）から姫を抜いた背景のみを再撮→新規カットの流れ</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>491–493</td>
@@ -1106,7 +1294,9 @@ const structuredData: StructuredData = {
 							<p>6話Bパート（18歳編）のカットに影が動く処理を追加して流用</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>497</td>
@@ -1115,13 +1305,17 @@ const structuredData: StructuredData = {
 							<p>箱の蓋を開けてから手前にパンするタイミングを変更</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>499</td>
 					<td>
 						<Stack>
-							<p>漫画の内容を変更<small>（TV 版は原作単行本4巻カラーページ準拠 → 劇場版は原作最終話で姫が“色を点けた”ページ）</small></p>
+							<p>
+								漫画の内容を変更<small>（TV 版は原作単行本4巻カラーページ準拠 → 劇場版は原作最終話で姫が“色を点けた”ページ）</small>
+							</p>
 
 							<Grid column={3}>
 								<GridItem>
@@ -1139,7 +1333,9 @@ const structuredData: StructuredData = {
 							</Grid>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>501</td>
@@ -1157,7 +1353,9 @@ const structuredData: StructuredData = {
 							<p>10歳編の各シーンを回想エフェクトを掛けて流用</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 			</tbody>
 		</Table>
@@ -1179,7 +1377,9 @@ const structuredData: StructuredData = {
 					<td>537</td>
 					<td>
 						<Stack>
-							<p>冒頭にフェードイン効果追加、姫のセリフ<q>福引で当たった旅行券で……</q>削除<small>（福引のエピソードがカットされたため）</small></p>
+							<p>
+								冒頭にフェードイン効果追加、姫のセリフ<q>福引で当たった旅行券で……</q>削除<small>（福引のエピソードがカットされたため）</small>
+							</p>
 						</Stack>
 					</td>
 					<td>フェードインのみ</td>
@@ -1188,7 +1388,9 @@ const structuredData: StructuredData = {
 					<td>538</td>
 					<td>
 						<Stack>
-							<p>絵コンテでは原作と同じく<q>後部座席に座る姫</q>と描かれているが、実際は助手席に座っている<small>（TV 版、劇場版とも）</small></p>
+							<p>
+								絵コンテでは原作と同じく<q>後部座席に座る姫</q>と描かれているが、実際は助手席に座っている<small>（TV 版、劇場版とも）</small>
+							</p>
 						</Stack>
 					</td>
 					<td></td>
@@ -1197,7 +1399,9 @@ const structuredData: StructuredData = {
 					<td>539</td>
 					<td>
 						<Stack>
-							<p>絵コンテでは<q>窓開けて</q>と描かれているが、実際は最初から開いている<small>（TV 版、劇場版とも）</small></p>
+							<p>
+								絵コンテでは<q>窓開けて</q>と描かれているが、実際は最初から開いている<small>（TV 版、劇場版とも）</small>
+							</p>
 						</Stack>
 					</td>
 					<td></td>
@@ -1206,10 +1410,14 @@ const structuredData: StructuredData = {
 					<td>543</td>
 					<td>
 						<Stack>
-							<p>可久士のセリフ<q>ごめんください</q>削除とそれに伴い尺調整、絵コンテでは<q>入口に正月飾り</q>と描かれているが、実際は季節関係ない植木<small>（TV 版、劇場版とも）</small></p>
+							<p>
+								可久士のセリフ<q>ごめんください</q>削除とそれに伴い尺調整、絵コンテでは<q>入口に正月飾り</q>と描かれているが、実際は季節関係ない植木<small>（TV 版、劇場版とも）</small>
+							</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>556</td>
@@ -1218,7 +1426,9 @@ const structuredData: StructuredData = {
 							<p>ロクの鳴き声追加</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>575</td>
@@ -1227,7 +1437,9 @@ const structuredData: StructuredData = {
 							<p>作品ロゴ削除</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="cross">なし</TickAndCross></td>
+					<td>
+						<TickAndCross type="cross">なし</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>576</td>
@@ -1236,7 +1448,9 @@ const structuredData: StructuredData = {
 							<p>カット削除</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>597</td>
@@ -1245,7 +1459,9 @@ const structuredData: StructuredData = {
 							<p>カット削除</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>637</td>
@@ -1269,7 +1485,9 @@ const structuredData: StructuredData = {
 							</Grid>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>638</td>
@@ -1278,16 +1496,22 @@ const structuredData: StructuredData = {
 							<p>キラキラのフィルター追加</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>651</td>
 					<td>
 						<Stack>
-							<p>亜美セリフ追加<q>先生は何かを…隠している</q></p>
+							<p>
+								亜美セリフ追加<q>先生は何かを…隠している</q>
+							</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>652</td>
@@ -1296,7 +1520,9 @@ const structuredData: StructuredData = {
 							<p>TV 版では鎌倉の旧自宅のイメージから中目黒の自宅へ切り替わる演出があったが（家具とともに姫も現れる）、劇場版では最初から中目黒の自宅となった。</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="cross">なし</TickAndCross></td>
+					<td>
+						<TickAndCross type="cross">なし</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>654</td>
@@ -1320,7 +1546,9 @@ const structuredData: StructuredData = {
 							</Grid>
 						</Stack>
 					</td>
-					<td><TickAndCross type="cross">なし</TickAndCross></td>
+					<td>
+						<TickAndCross type="cross">なし</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>655–656</td>
@@ -1329,7 +1557,9 @@ const structuredData: StructuredData = {
 							<p>姫のセリフ<q>なんでやめちゃったんだろう</q>削除とそれに伴い尺調整</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>656–657</td>
@@ -1344,7 +1574,9 @@ const structuredData: StructuredData = {
 					<td>658</td>
 					<td>
 						<Stack>
-							<p>絵コンテには8話Bパート（18歳編）で使用された逗子マリーナの写真が貼られているが、実際はテーブル上の小物を写した構図になっている<small>（TV 版10話の同カットを意識して描き直されているが、「<cite>消えた漫画家</cite>」の本が置かれるなどの変更点がある）</small></p>
+							<p>
+								絵コンテには8話Bパート（18歳編）で使用された逗子マリーナの写真が貼られているが、実際はテーブル上の小物を写した構図になっている<small>（TV 版10話の同カットを意識して描き直されているが、「<cite>消えた漫画家</cite>」の本が置かれるなどの変更点がある）</small>
+							</p>
 
 							<Grid column={3}>
 								<GridItem>
@@ -1362,16 +1594,22 @@ const structuredData: StructuredData = {
 							</Grid>
 						</Stack>
 					</td>
-					<td><TickAndCross type="cross">なし</TickAndCross></td>
+					<td>
+						<TickAndCross type="cross">なし</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>659</td>
 					<td>
 						<Stack>
-							<p>テーブル上の小物が変更<small>（「<cite>消えた漫画家</cite>」の本が追加、ドリンクが TV 版は空に対して劇場版は満杯）</small></p>
+							<p>
+								テーブル上の小物が変更<small>（「<cite>消えた漫画家</cite>」の本が追加、ドリンクが TV 版は空に対して劇場版は満杯）</small>
+							</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="cross">なし</TickAndCross></td>
+					<td>
+						<TickAndCross type="cross">なし</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>666–670</td>
@@ -1395,7 +1633,9 @@ const structuredData: StructuredData = {
 					<td>672</td>
 					<td>
 						<Stack>
-							<p>1話アバン（18歳編）のカットを流用しているが、線路の橋の右側の草が江ノ電の車両の手前に来るようになった<small>（明らかに不自然で編集ミスと思われる）</small></p>
+							<p>
+								1話アバン（18歳編）のカットを流用しているが、線路の橋の右側の草が江ノ電の車両の手前に来るようになった<small>（明らかに不自然で編集ミスと思われる）</small>
+							</p>
 
 							<Grid column={3}>
 								<GridItem>
@@ -1413,7 +1653,9 @@ const structuredData: StructuredData = {
 							</Grid>
 						</Stack>
 					</td>
-					<td><TickAndCross type="cross">なし</TickAndCross></td>
+					<td>
+						<TickAndCross type="cross">なし</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>673</td>
@@ -1431,7 +1673,9 @@ const structuredData: StructuredData = {
 							<p>1話アバン（18歳編）のカットになんとかェ門を描き足し、姫を抜いて流用</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>687</td>
@@ -1440,7 +1684,9 @@ const structuredData: StructuredData = {
 							<p>12話Aパートのカットを尺を伸ばして流用</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>690</td>
@@ -1449,7 +1695,9 @@ const structuredData: StructuredData = {
 							<p>劇場版カット 143 をパンなしのフィックスにして流用</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>703</td>
@@ -1458,7 +1706,9 @@ const structuredData: StructuredData = {
 							<p>新規カット（単行本7巻カラーページの家系図）</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>704</td>
@@ -1467,7 +1717,9 @@ const structuredData: StructuredData = {
 							<p>12話Aパートのカットをフィックスにして流用</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>773</td>
@@ -1476,7 +1728,9 @@ const structuredData: StructuredData = {
 							<p>劇場版カット 30 （1話アバン（18歳編）のカットと同一）を流用</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>774</td>
@@ -1485,22 +1739,31 @@ const structuredData: StructuredData = {
 							<p>羅砂が電話を受けたときのセリフ<q>えっ?</q>は劇場版で削除</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="cross">なし</TickAndCross></td>
+					<td>
+						<TickAndCross type="cross">なし</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>836–837</td>
 					<td>
 						<Stack>
-							<p>可久士セリフ変更：<q>家事手伝いのナディアさんが……</q>→<q>家事手伝いの人が……</q><small>（実際は<q>娘の姫が心配だ</q>から録り直しており、 TV 版よりも抑揚の付いた演技となっている）</small></p>
+							<p>
+								可久士セリフ変更：<q>家事手伝いのナディアさんが……</q>→<q>家事手伝いの人が……</q>
+								<small>（実際は<q>娘の姫が心配だ</q>から録り直しており、 TV 版よりも抑揚の付いた演技となっている）</small>
+							</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>868</td>
 					<td>
 						<Stack>
-							<p>絵コンテには<q>僅かに肩が震えてる姫（泣いてる）</q>とあるが、実際は震えていない<small>（TV 版、劇場版とも）</small></p>
+							<p>
+								絵コンテには<q>僅かに肩が震えてる姫（泣いてる）</q>とあるが、実際は震えていない<small>（TV 版、劇場版とも）</small>
+							</p>
 
 							<Grid column={3}>
 								<GridItem>
@@ -1512,7 +1775,9 @@ const structuredData: StructuredData = {
 							</Grid>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>869–891</td>
@@ -1530,16 +1795,22 @@ const structuredData: StructuredData = {
 							<p>亜美の新録セリフに合わせて口パクを追加</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>915</td>
 					<td>
 						<Stack>
-							<p>カット 654 と同じ変更<small>（影を描き直し&amp;ボカし表現&amp;揺れ方変更、入射光表現追加）</small></p>
+							<p>
+								カット 654 と同じ変更<small>（影を描き直し&amp;ボカし表現&amp;揺れ方変更、入射光表現追加）</small>
+							</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="cross">なし</TickAndCross></td>
+					<td>
+						<TickAndCross type="cross">なし</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>926</td>
@@ -1548,7 +1819,9 @@ const structuredData: StructuredData = {
 							<p>TV 版では次のカットへの切り替わり時にホワイトアウトが掛かっていたが、削除</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="cross">なし</TickAndCross></td>
+					<td>
+						<TickAndCross type="cross">なし</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>997–1008</td>
@@ -1557,13 +1830,17 @@ const structuredData: StructuredData = {
 							<p>TV シリーズではここからキャスト・スタッフクレジットが挟まれていたが、劇場版では削除</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="cross">なし</TickAndCross></td>
+					<td>
+						<TickAndCross type="cross">なし</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>1001</td>
 					<td>
 						<Stack>
-							<p>モブ女生徒をミハルに差し替え<small>（首から上のみを描き直している）</small></p>
+							<p>
+								モブ女生徒をミハルに差し替え<small>（首から上のみを描き直している）</small>
+							</p>
 
 							<Grid column={3}>
 								<GridItem>
@@ -1577,7 +1854,9 @@ const structuredData: StructuredData = {
 							<Note>差し替え後のイラストは劇場編集版本編でご確認ください</Note>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>1004–1005</td>
@@ -1604,7 +1883,9 @@ const structuredData: StructuredData = {
 							<p>2話Bパート（18歳編）のカットを箱の張り紙<q>18才</q>→<q>19才</q>に変更、引戸を開ける速度を高めて流用</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>1015–1024</td>
@@ -1622,7 +1903,9 @@ const structuredData: StructuredData = {
 							<p>9話Bパート（18歳編）のカットを左右反転、セミ削除、光のエフェクトを変更して流用</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>1027</td>
@@ -1631,7 +1914,9 @@ const structuredData: StructuredData = {
 							<p>9話Bパート（18歳編）のカットを流用</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>1028–1031</td>
@@ -1640,7 +1925,9 @@ const structuredData: StructuredData = {
 							<p>絵コンテではカット 1030 以外は再撮扱いとなっているが、キャラも背景も異なるため、構図の参考のみで新規カットと思われる</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>1032</td>
@@ -1649,7 +1936,9 @@ const structuredData: StructuredData = {
 							<p>絵コンテでは12話Aパートのカット 34 の流用とされているが、実際は劇場版のカット 8 を流用</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>1033</td>
@@ -1658,22 +1947,30 @@ const structuredData: StructuredData = {
 							<p>絵コンテでは12話Aパートのカット 31B の流用とされているが、実際は新規カット</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>1034</td>
 					<td>
 						<Stack>
-							<p>新規カット<small>（劇場版カット 885 流用）</small></p>
+							<p>
+								新規カット<small>（劇場版カット 885 流用）</small>
+							</p>
 						</Stack>
 					</td>
-					<td><TickAndCross type="tick">あり</TickAndCross></td>
+					<td>
+						<TickAndCross type="tick">あり</TickAndCross>
+					</td>
 				</tr>
 				<tr>
 					<td>1035</td>
 					<td>
 						<Stack>
-							<p>新規カット<small>（原作最終話最終ページ準拠）</small></p>
+							<p>
+								新規カット<small>（原作最終話最終ページ準拠）</small>
+							</p>
 						</Stack>
 					</td>
 					<td></td>

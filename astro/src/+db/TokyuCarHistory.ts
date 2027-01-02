@@ -1,10 +1,10 @@
 import path from 'node:path';
 import { inspect } from 'node:util';
+import { jsToSQLiteComparison, sqliteToJS } from '@w0s/sqlite-utility';
 import SQLite from 'better-sqlite3';
 import dayjs from 'dayjs';
 import { Kysely, SqliteDialect } from 'kysely';
 import type { Logger } from 'winston';
-import { jsToSQLiteComparison, sqliteToJS } from '@w0s/sqlite-utility';
 import type { DB } from '../../../@types/dbTokyuCarHistory.d.ts';
 import { getLogger } from '../logger.ts';
 

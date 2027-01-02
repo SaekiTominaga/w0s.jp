@@ -1,21 +1,43 @@
 ---
+import AnchorButton from '@components/+phrasing/AnchorButton.astro';
+import HeaderGlobalNav from '@components/header/GlobalNav.astro';
 import HeaderSearchForm from '@components/header/SearchForm.astro';
 import HeaderSite from '@components/header/Site.astro';
 
 interface Props {
-	top: boolean;
+	site: {
+		name: string;
+		summary: string;
+		path: string;
+	};
+	feed?: {
+		path: string;
+	};
+	globalNav?: {
+		name: string;
+		path: string;
+	}[];
+	pagePath: string;
 }
 
-const { top } = Astro.props;
+const { site, feed, globalNav, pagePath } = Astro.props;
 ---
 
 <header id="header" class="l-header">
 	<div class="l-header__site">
-		<HeaderSite top={top} href="/" name="w0s.jp" summary="富永冴樹の個人サイト" />
+		<HeaderSite name={site.name} summary={site.summary} sitePath={site.path} pagePath={pagePath} />
 	</div>
-	<div class="l-header__utility">
-		<div class="l-header__search">
-			<HeaderSearchForm />
+	{feed !== undefined && (
+		<div class="l-header__feed">
+			<AnchorButton href={feed.path} type="atom">新着フィード</AnchorButton>
 		</div>
+	)}
+	<div class="l-header__search">
+		<HeaderSearchForm />
 	</div>
+	{globalNav !== undefined && (
+		<div class="l-header__gnav">
+			<HeaderGlobalNav data={globalNav} pagePath={pagePath} />
+		</div>
+	)}
 </header>

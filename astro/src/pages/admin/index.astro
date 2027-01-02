@@ -1,6 +1,6 @@
 ---
-import Layout from '@layouts/Admin.astro';
 import ListLink from '@components/ListLink.astro';
+import Layout from '@layouts/Admin.astro';
 import type { StructuredData } from '../../../@types/util.d.ts';
 
 const structuredData: StructuredData = {
@@ -10,7 +10,11 @@ const structuredData: StructuredData = {
 
 <Layout astroFilePath={Astro.self.moduleId} structuredData={structuredData}>
 	<ListLink index={true}>
-		<li><a href="/admin/crawler-news/">ウェブ巡回・ニュース</a></li>
-		<li><a href="/admin/crawler-resource/">ウェブ巡回・リソース</a></li>
+		<li>
+			<a href="/admin/crawler-news/">ウェブ巡回・ニュース</a>
+		</li>
+		<li>
+			<a href="/admin/crawler-resource/">ウェブ巡回・リソース</a>
+		</li>
 	</ListLink>
 </Layout>

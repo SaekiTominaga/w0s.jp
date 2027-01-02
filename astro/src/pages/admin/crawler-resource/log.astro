@@ -1,7 +1,7 @@
 ---
 import fs from 'node:fs';
-import { env } from '@w0s/env-value-type';
 import Layout from '@layouts/Admin.astro';
+import { env } from '@w0s/env-value-type';
 import type { StructuredData } from '../../../../@types/util.d.ts';
 
 export const prerender = false;
@@ -25,5 +25,7 @@ if (requestParamDir !== undefined && requestParamFile !== undefined) {
 ---
 
 <Layout astroFilePath={Astro.self.moduleId} structuredData={structuredData}>
-	<p><strong>データがありません。</strong></p>
+	<p>
+		<strong>データがありません。</strong>
+	</p>
 </Layout>

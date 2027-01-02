@@ -1,35 +1,36 @@
 ---
 interface Props {
+	data: {
+		name: string;
+		path: string;
+	}[];
 	pagePath: string;
-	data: { path: string; name: string }[];
 }
 
-const { pagePath, data } = Astro.props;
+const { data, pagePath } = Astro.props;
 ---
 
 <nav aria-label="サイト">
 	<ul class="global-nav">
-		{
-			data.map((page) => (
-				<li>
-					{page.path === pagePath && (
-						<a aria-current="page" class="link">
-							{page.name}
-						</a>
-					)}
-					{page.path !== pagePath && pagePath.startsWith(page.path) && (
-						<a href={page.path} aria-current="true" class="link">
-							{page.name}
-						</a>
-					)}
-					{page.path !== pagePath && !pagePath.startsWith(page.path) && (
-						<a href={page.path} class="link">
-							{page.name}
-						</a>
-					)}
-				</li>
-			))
-		}
+		{data.map((page) => (
+			<li>
+				{page.path === pagePath && (
+					<a aria-current="page" class="link">
+						{page.name}
+					</a>
+				)}
+				{page.path !== pagePath && pagePath.startsWith(page.path) && (
+					<a href={page.path} aria-current="true" class="link">
+						{page.name}
+					</a>
+				)}
+				{page.path !== pagePath && !pagePath.startsWith(page.path) && (
+					<a href={page.path} class="link">
+						{page.name}
+					</a>
+				)}
+			</li>
+		))}
 	</ul>
 </nav>
 
@@ -39,15 +40,31 @@ const { pagePath, data } = Astro.props;
 			--_border-width: 1px;
 
 			display: block flex;
-			flex-wrap: wrap;
-			margin-block: calc(0px - var(--_border-width) / 2);
-			margin-inline: calc(var(--_border-width) / 2);
+			flex-wrap: wrap balance;
+			line-height: var(--line-height-narrow);
+
+			@supports not (flex-wrap: balance) {
+				flex-wrap: wrap;
+			}
+
+			@supports (rule: 0) {
+				gap: var(--_border-width);
+				rule: var(--_border-width) solid var(--border-color-light);
+				border-inline: var(--_border-width) solid var(--border-color-light);
+			}
+
+			@supports not (rule: 0) {
+				margin-block: calc(0px - var(--_border-width) / 2);
+				margin-inline: calc(var(--_border-width) / 2);
+			}
 
 			& > :global(li) {
-				flex-basis: auto;
-				flex-grow: 1;
-				margin: calc(0px - var(--_border-width) / 2);
-				border: var(--_border-width) solid var(--border-color-light);
+				flex: 1 auto;
+
+				@supports not (rule: 0) {
+					margin: calc(0px - var(--_border-width) / 2);
+					border: var(--_border-width) solid var(--border-color-light);
+				}
 			}
 		}
 

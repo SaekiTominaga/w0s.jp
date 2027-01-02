@@ -21,27 +21,45 @@ const supportCompressionEncoding = (acceptEncoding: string | undefined, searchCo
 };
 
 /**
- * `Content-Security-Policy`, `Content-Security-Policy-Report-Only`
+ * [リクエストヘッダー] `X-Forwarded-For` フィールドの値を解析する
+ *
+ * @param value - `X-Forwarded-For` フィールドの値
+ *
+ * @returns `X-Forwarded-For` フィールドの値
+ */
+const parseXForwardedFor = (value: string | undefined): string[] | undefined => {
+	if (value === undefined) {
+		return undefined;
+	}
+
+	return value
+		.split(',')
+		.map((ip) => ip.trim())
+		.filter((ip) => ip.length > 0);
+};
+
+/**
+ * [レスポンスヘッダー] `Content-Security-Policy`, `Content-Security-Policy-Report-Only` フィールドの値を生成する
  *
  * @param object - オブジェクトで構造化されたデータ
  *
- * @returns ヘッダー値
+ * @returns フィールド値
  */
-const csp = (object: Readonly<Record<string, readonly string[]>>): string =>
+const getCsp = (object: Readonly<Record<string, readonly string[]>>): string =>
 	Object.entries(object)
 		.map(([key, values]) => `${key} ${values.join(' ')}`)
 		.join(';');
 
 /**
- * `Reporting-Endpoints`
+ * [レスポンスヘッダー] `Reporting-Endpoints` フィールドの値を生成する
  *
  * @param object - オブジェクトで構造化されたデータ
  *
- * @returns ヘッダー値
+ * @returns フィールド値
  */
-const reportingEndpoints = (object: Readonly<Record<string, string>>): string =>
+const getReportingEndpoints = (object: Readonly<Record<string, string>>): string =>
 	Object.entries(object)
 		.map(([key, value]) => `${key}="${value}"`)
 		.join(',');
 
-export { supportCompressionEncoding, csp, reportingEndpoints };
+export { supportCompressionEncoding, parseXForwardedFor, getCsp, getReportingEndpoints };

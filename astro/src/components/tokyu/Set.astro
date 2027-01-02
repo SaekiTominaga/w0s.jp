@@ -12,37 +12,33 @@ const { period, note, invDate, invCar } = Astro.props;
 ---
 
 <div class="set">
-	{
-		(period !== undefined || note !== undefined) && (
-			<div class="header">
-				{period !== undefined && <p class="period">{period}</p>}
-				{note !== undefined && <p class="note">{note}</p>}
-			</div>
-		)
-	}
+	{(period !== undefined || note !== undefined) && (
+		<div class="header">
+			{period !== undefined && <p class="period">{period}</p>}
+			{note !== undefined && <p class="note">{note}</p>}
+		</div>
+	)}
 
 	<div class="main">
 		<slot />
 	</div>
 
-	{
-		invDate !== undefined && invCar !== undefined && (
-			<div class="footer">
-				<dl class="data">
-					<div>
-						<dt>調査日</dt>
-						<dd>
-							<Date value={invDate} />
-						</dd>
-					</div>
-					<div>
-						<dt>調査車両</dt>
-						<dd>{invCar}</dd>
-					</div>
-				</dl>
-			</div>
-		)
-	}
+	{invDate !== undefined && invCar !== undefined && (
+		<div class="footer">
+			<dl class="data">
+				<div>
+					<dt>調査日</dt>
+					<dd>
+						<Date value={invDate} />
+					</dd>
+				</div>
+				<div>
+					<dt>調査車両</dt>
+					<dd>{invCar}</dd>
+				</div>
+			</dl>
+		</div>
+	)}
 </div>
 
 <style>

@@ -1,5 +1,5 @@
-import { defineConfig } from 'oxlint';
 import config from '@w0s/oxlint-config/node';
+import { defineConfig } from 'oxlint';
 
 export default defineConfig({
 	extends: [config],
@@ -101,7 +101,7 @@ export default defineConfig({
 			},
 		},
 		{
-			files: ['src/components/**/*.test.ts'],
+			files: ['src/components/**/*.test.ts', 'src/layouts/**/*.test.ts'],
 			rules: {
 				'typescript/ban-ts-comment': [
 					'error',
@@ -143,6 +143,7 @@ export default defineConfig({
 			files: ['src/logger.ts'],
 			rules: {
 				'node/no-process-env': 'off',
+				'typescript/no-unsafe-class-instance-assignment': 'off',
 			},
 		},
 		{

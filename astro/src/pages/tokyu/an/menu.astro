@@ -1,6 +1,4 @@
 ---
-import GithubSlugger from 'github-slugger';
-import Layout from '@layouts/Tokyu.astro';
 import Anchor from '@components/+phrasing/Anchor.astro';
 import Box from '@components/Box.astro';
 import Grid from '@components/Grid.astro';
@@ -8,12 +6,15 @@ import GridItem from '@components/GridItem.astro';
 import ListLink from '@components/ListLink.astro';
 import Note from '@components/Note.astro';
 import Section from '@components/Section.astro';
+import Layout from '@layouts/Tokyu.astro';
+import GithubSlugger from 'github-slugger';
 import type { StructuredData } from '../../../../@types/util.d.ts';
 
 const structuredData: StructuredData = {
 	title: '東急電車　メニュー放送一覧',
 	heading: 'メニュー放送一覧',
-	description: '東急線列車の自動放送では、一部区間で優先席や足組みなどの注意喚起を行う各種運動放送が行われていますが、ワンマン運転を行う目黒線、池上線、東急多摩川線ではこれに加えて「メニュー放送」が用意され、列車遅延時や交通運動期間などは通常時と異なる放送が流れます。ここでは定められた期間内なら毎日聴くことができる、各種交通運動に関する放送を集めてみました。',
+	description:
+		'東急線列車の自動放送では、一部区間で優先席や足組みなどの注意喚起を行う各種運動放送が行われていますが、ワンマン運転を行う目黒線、池上線、東急多摩川線ではこれに加えて「メニュー放送」が用意され、列車遅延時や交通運動期間などは通常時と異なる放送が流れます。ここでは定められた期間内なら毎日聴くことができる、各種交通運動に関する放送を集めてみました。',
 	breadcrumb: [
 		{ path: '/tokyu/', name: '東急電車資料室' },
 		{ path: '/tokyu/an/', name: '自動放送' },
@@ -42,7 +43,9 @@ const slugger = new GithubSlugger();
 					<Fragment slot="heading">目黒線</Fragment>
 
 					<Box>
-						<p><b>池上、多摩川線と同内容</b></p>
+						<p>
+							<b>池上、多摩川線と同内容</b>
+						</p>
 					</Box>
 				</Section>
 			</GridItem>
@@ -108,7 +111,9 @@ const slugger = new GithubSlugger();
 					<Fragment slot="heading">池上、多摩川線</Fragment>
 
 					<Box>
-						<p><b>設定なし</b>（通常時の放送が流れる）</p>
+						<p>
+							<b>設定なし</b>（通常時の放送が流れる）
+						</p>
 					</Box>
 				</Section>
 			</GridItem>
@@ -155,8 +160,12 @@ const slugger = new GithubSlugger();
 		<Fragment slot="heading">参考リンク</Fragment>
 
 		<ListLink>
-			<li><Anchor href="http://www.mlit.go.jp/list/anzen_04.html">国土交通省／政策分野別情報／安全４</Anchor></li>
-			<li><Anchor href="http://www.fdma.go.jp/">総務省消防庁</Anchor></li>
+			<li>
+				<Anchor href="http://www.mlit.go.jp/list/anzen_04.html">国土交通省／政策分野別情報／安全４</Anchor>
+			</li>
+			<li>
+				<Anchor href="http://www.fdma.go.jp/">総務省消防庁</Anchor>
+			</li>
 		</ListLink>
 	</Section>
 </Layout>

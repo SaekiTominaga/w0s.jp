@@ -19,6 +19,7 @@ const { column, sectionDepth } = Astro.props;
 			--_column: attr(data-column type(<number>));
 
 			display: block grid;
+			/* stylelint-disable-next-line defensive-css/require-grid-minmax */
 			grid-template-columns: repeat(auto-fill, minmax(min(calc((var(--page-content-width) - var(--_gap-column) * var(--_column)) / (var(--_column) + 1) + 1px), 100%), 1fr));
 			gap: var(--_gap-row) var(--_gap-column);
 

@@ -1,6 +1,6 @@
 import { strict as assert } from 'node:assert';
 import { test } from 'node:test';
-import { csp, reportingEndpoints, supportCompressionEncoding } from './httpHeader.ts';
+import { getCsp, getReportingEndpoints, parseXForwardedFor, supportCompressionEncoding } from './httpHeader.ts';
 
 await test('supportCompressionEncoding', async (t) => {
 	await t.test('undefined', () => {
@@ -28,10 +28,10 @@ await test('supportCompressionEncoding', async (t) => {
 	});
 });
 
-await test('csp', async (t) => {
+await test('getCsp', async (t) => {
 	await t.test('no type', () => {
 		assert.equal(
-			csp({
+			getCsp({
 				'frame-ancestors': ["'self'"],
 				'report-to': ['default'],
 			}),
@@ -40,9 +40,23 @@ await test('csp', async (t) => {
 	});
 });
 
-await test('reportingEndpoints', () => {
+await test('parseXForwardedFor', async (t) => {
+	await t.test('client only', () => {
+		assert.deepEqual(parseXForwardedFor('1.2.3.4'), ['1.2.3.4']);
+	});
+
+	await t.test('proxy address', () => {
+		assert.deepEqual(parseXForwardedFor('1.2.3.4, 5.6.7.8'), ['1.2.3.4', '5.6.7.8']);
+	});
+
+	await t.test('empty value', () => {
+		assert.deepEqual(parseXForwardedFor('1.2.3.4, 5.6.7.8,'), ['1.2.3.4', '5.6.7.8']);
+	});
+});
+
+await test('getReportingEndpoints', () => {
 	assert.equal(
-		reportingEndpoints({
+		getReportingEndpoints({
 			default: 'http://report.example.com/report',
 			report1: 'http://report.example.com/report1',
 		}),

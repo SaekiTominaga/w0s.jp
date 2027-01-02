@@ -1,21 +1,22 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { Hono } from 'hono';
-import { compress } from 'hono/compress';
-import { HTTPException } from 'hono/http-exception';
 import { type HttpBindings, serve } from '@hono/node-server';
 import { serveStatic } from '@hono/node-server/serve-static';
 import { RESPONSE_ALREADY_SENT } from '@hono/node-server/utils/response';
-import type { Logger } from 'winston';
 import { env } from '@w0s/env-value-type';
 import { escape } from '@w0s/html-escape';
+import { Hono } from 'hono';
+import { compress } from 'hono/compress';
+import { HTTPException } from 'hono/http-exception';
+import ipRangeCheck from 'ip-range-check';
+import type { Logger } from 'winston';
 // @ts-expect-error: ts(7016)
 import { handler as ssrHandler } from '../../astro/dist/server/entry.mjs';
-import { getLogger } from './logger.ts';
 import config from './config/hono.ts';
 import { searchApp } from './controller/search.ts';
+import loggerBase from './logger.ts';
 import { basicAuth } from './util/auth.ts';
-import { csp as cspHeader, reportingEndpoints as reportingEndpointsHeader } from './util/httpHeader.ts';
+import { getCsp as cspHeader, parseXForwardedFor, getReportingEndpoints as reportingEndpointsHeader } from './util/httpHeader.ts';
 
 interface Variables {
 	logger: Logger;
@@ -43,7 +44,48 @@ const app = new Hono<{ Variables: Variables; Bindings: HttpBindings }>();
 
 /* Logger */
 app.use(async (context, next) => {
-	context.set('logger', getLogger(context.req.path));
+	const { req } = context;
+
+	context.set('logger', loggerBase.child({ label: req.path }));
+
+	await next();
+});
+
+/* Access control */
+app.use(async (context, next) => {
+	const { req } = context;
+
+	const referrer = req.header('Referer');
+	const userAgent = req.header('User-agent');
+	const forwarded = req.header('X-Forwarded-For');
+
+	const ipAddress = parseXForwardedFor(forwarded)?.pop();
+
+	/* IP アドレス */
+	if (ipAddress !== undefined) {
+		if (ipRangeCheck(ipAddress, env('ACCESS_IPS', 'string[]', { separator: '\n' }))) {
+			throw new HTTPException(403, { message: `Disallowed IP address: ${ipAddress}` });
+		}
+	}
+
+	/* リファラー */
+	if (referrer !== undefined) {
+		if (!URL.canParse(referrer)) {
+			throw new HTTPException(400, { message: `Invalid \`Referer\` header: ${referrer}` });
+		}
+
+		if (env('ACCESS_REFERRER_ORIGINS', 'string[]', { separator: '\n' }).includes(new URL(referrer).origin)) {
+			throw new HTTPException(403, { message: `Disallowed \`Referer\` header: ${referrer}` });
+		}
+	}
+
+	/* UA 文字列 */
+	if (userAgent !== undefined) {
+		if (env('ACCESS_UAS', 'string[]', { separator: '\n' }).some((ignore) => ignore !== '' && new RegExp(ignore, 'u').test(userAgent))) {
+			throw new HTTPException(403, { message: `Disallowed \`User-agent\` header: ${userAgent}` });
+		}
+	}
+
 	await next();
 });
 
@@ -210,6 +252,12 @@ app.onError(async (err, context) => {
 					}
 					break;
 				}
+				case 403: {
+					/* new HTTPException(403) が指定された場合 */
+					htmlFilePath = config.errorpage.forbidden;
+					logger.info(err.message);
+					break;
+				}
 				default: {
 					htmlFilePath = config.errorpage.clientError;
 					logger.info(`${String(err.status)} ${err.message}`);
@@ -228,8 +276,8 @@ app.onError(async (err, context) => {
 	return context.html(html, status, Object.fromEntries(headers.entries()));
 });
 
-if (process.env['TEST'] !== 'test') {
-	const logger = getLogger(path.basename(import.meta.url));
+if (env('NODE_ENV') !== 'test') {
+	const logger = loggerBase.child({});
 
 	serve(
 		{

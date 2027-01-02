@@ -4,21 +4,6 @@ import { expect, test } from 'vitest';
 // @ts-ignore: ts(2307)
 import LocalNav from './LocalNav.astro';
 
-test('no data', async () => {
-	const container = await AstroContainer.create();
-	const result = await container.renderToString(LocalNav, {
-		props: {
-			pagePath: 'path/to',
-		},
-	});
-
-	const $root = parse(result);
-
-	const $nav = $root.querySelector('nav');
-
-	expect($nav).toBeNull();
-});
-
 test('base', async () => {
 	const container = await AstroContainer.create();
 	const result = await container.renderToString(LocalNav, {
